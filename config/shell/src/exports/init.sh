@@ -57,7 +57,7 @@ if [ -n "$TMUX" ]; then
   # export TERM="screen-256color"
   # export TERM="tmux-256color" # Either this or alacritty works on alacritty
   # export TERM="xterm-256color"
-  # export TERM=alacritty
+  export TERM=alacritty
   # export TERM=rxvt-256color
   # export TERM="xterm-256color"
 fi
@@ -100,17 +100,13 @@ export ANSIBLE_CONFIG="$XDG_CONFIG_HOME/ansible/ansible.cfg"
 export UNISON="$XDG_DATA_HOME/unison"
 export MBSYNCRC="$XDG_CONFIG_HOME/mbsync/config"
 export ELECTRUMDIR="$XDG_DATA_HOME/electrum"
-export PYTHONSTARTUP="$XDG_CONFIG_HOME/python/pythonrc"
-export PYTHONUSERBASE="$XDG_DATA_HOME/python/modules/"
+# export PYTHONSTARTUP="$XDG_CONFIG_HOME/python/pythonrc"
 export SQLITE_HISTORY="$XDG_DATA_HOME/sqlite_history"
 
 # Other program settings:
 export DICS="/usr/share/stardict/dic/"
 export SUDO_ASKPASS="$HOME/.local/bin/dmenupass"
 
-export MOZ_USE_XINPUT2="1" # Mozilla smooth scrolling/touchpads.
-export AWT_TOOLKIT="MToolkit wmname LG3D" # May have to install wmname
-export _JAVA_AWT_WM_NONREPARENTING=1 # Fix for Java applications in dwm
 export ANDROID_USER_HOME="$XDG_DATA_HOME/android"
 export ANDROID_HOME="$XDG_DATA_HOME/android/sdk"
 
@@ -141,7 +137,6 @@ export DOTNET_CLI_HOME="$XDG_DATA_HOME/dotnet"
 export GOPATH="$XDG_DATA_HOME/go"
 export NODE_REPL_HISTORY="$XDG_DATA_HOME/node_repl_history"
 export NUGET_PACKAGES="$XDG_CACHE_HOME/NuGetPackages"
-export _JAVA_OPTIONS=-Djava.util.prefs.userRoot="$XDG_CONFIG_HOME/java"
 export KERAS_HOME="${XDG_STATE_HOME}/keras"
 export PYTHONSTARTUP="$HOME/python/pythonrc"
 

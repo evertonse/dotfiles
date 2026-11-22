@@ -31,10 +31,11 @@ static bool vk_is_extended(BYTE vk) {
       case VK_PRIOR:    case VK_NEXT:   // Page Up / Page Down
       case VK_UP:       case VK_DOWN:
       case VK_LEFT:     case VK_RIGHT:
+
       // Extended modifier/control keys
       case VK_RCONTROL:
       case VK_RMENU:
-      case VK_RSHIFT:   // actually NOT extended, same scancode as LSHIFT
+      // case VK_RSHIFT:   // actually NOT extended, same scancode as LSHIFT
       // Numlock/divide on numpad
       case VK_NUMLOCK:
       case VK_DIVIDE:   // numpad /
@@ -266,7 +267,8 @@ void init_input_sender(void) {
 
 // #define VK_CHAMPION_ONLY VK_OEM_PERIOD
 // #define VK_CHAMPION_ONLY VK_SCROLL
-#define VK_CHAMPION_ONLY VK_F6
+// #define VK_CHAMPION_ONLY VK_F6
+#define VK_CHAMPION_ONLY VK_F9
 // #define VK_CHAMPION_ONLY VK_INSERT it needs KEYEVENTF_EXTENDEDKEY to be set in 'flags'
 static int champion_only_count = 0;
 static void send_scancode_champion_only_down(WORD vk_sorta_XD) {
@@ -298,8 +300,9 @@ LRESULT CALLBACK mouse_procedure(int code, WPARAM wParam, LPARAM lParam) {
       return CallNextHookEx(NULL, code, wParam, lParam);
    }
 
-   if (code == HC_ACTION) {
+   if (HC_ACTION == code) {
 
+      // MessageBeep(MB_OK);
       if (wParam == WM_RBUTTONDOWN) {
          send_scancode_champion_only_down('B');
 
@@ -313,7 +316,7 @@ LRESULT CALLBACK mouse_procedure(int code, WPARAM wParam, LPARAM lParam) {
          return 1; // swallow right click
       }
 
-      if (wParam == WM_RBUTTONUP) {
+      if (WM_RBUTTONUP == wParam) {
          send_scancode('C', KeyDown);
          send_scancode('C', KeyUp);
 
@@ -368,7 +371,6 @@ static KeyRemap symbol_remaps[] = {
    { {VK_LCONTROL, VK_RMENU, 'J', 0},            {L'=', 0} },
    { {VK_LCONTROL, VK_RMENU, VK_LSHIFT, 'H', 0}, {L'\\', 0} },
    { {VK_LCONTROL, VK_RMENU, 'H', 0},            {L'/', 0} },
-   { {VK_LCONTROL, 'H', 0},                      {L'|', 0} },
    { {VK_LCONTROL, VK_RMENU, 'Z', 0},            {L'|', 0} },
    { {VK_LCONTROL, VK_RMENU, VK_LSHIFT, 'K', 0}, {L'-', 0} },
    { {VK_LCONTROL, VK_RMENU, 'K', 0},            {L'_', 0} },
@@ -486,9 +488,10 @@ static bool try_symbol_remap(BYTE key) {
          // The last should dictate the state of all this
          if (!(KEY_RELEASED == last_ks)) {
             r->active = true;
-            send_scancode(VK_LSHIFT,   shift ? KeyDown : KeyUp);
-            send_scancode(VK_LCONTROL, ctrl  ? KeyDown : KeyUp);
-            send_scancode(VK_RMENU,    altgr ? KeyDown : KeyUp);
+            send_scancode(VK_RSHIFT,   shift          ? KeyDown : KeyUp);
+            send_scancode(VK_LSHIFT,   shift          ? KeyDown : KeyUp);
+            send_scancode(VK_LCONTROL, (altgr||ctrl)  ? KeyDown : KeyUp);
+            send_scancode(VK_RMENU,    altgr          ? KeyDown : KeyUp);
 
             send_scancode(vk, KeyDown);
          } else {
@@ -496,9 +499,10 @@ static bool try_symbol_remap(BYTE key) {
 
             send_scancode(vk, KeyUp);
 
-            if (altgr) send_scancode(VK_RMENU,    KeyUp);
-            if (ctrl)  send_scancode(VK_LCONTROL, KeyUp);
-            if (shift) send_scancode(VK_LSHIFT,   KeyUp);
+            if (altgr)         send_scancode(VK_RMENU,    KeyUp);
+            if ((altgr||ctrl)) send_scancode(VK_LCONTROL, KeyUp);
+            if (shift)         send_scancode(VK_LSHIFT,   KeyUp);
+            if (shift)         send_scancode(VK_RSHIFT,   KeyUp);
          }
 
       }

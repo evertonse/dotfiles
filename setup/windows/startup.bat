@@ -1,288 +1,201 @@
 @echo off
-REM start "" "C:\ahk\league.ahk"
+setlocal
+
+REM ============================================================
+REM  startup.bat - Deadlock / low-latency tuning
+REM  PC: Ryzen 5 4600G, GTX 1660, 8GB + 32GB RAM
+REM  Must run as Administrator. Use Task Scheduler with
+REM  "Run with highest privileges" for automatic start at logon.
+REM  A reboot is needed for: bcdedit, memory compression,
+REM  network adapter properties.
+REM ============================================================
+
+REM ---------------- USER SETTINGS ----------------
+REM Folder of the game (used for the Defender exclusion)
+set "GAME_DIR=C:\Program Files (x86)\Steam\steamapps\common\Deadlock"
+
+REM 1 = turn Defender off via policy. Does nothing while Tamper Protection is on.
+REM 0 = keep Defender on and only exclude the game folder (recommended).
+set "DISABLE_DEFENDER=1"
+
+REM 1 = disable the Windows Update service permanently (no security patches).
+REM 0 = only stop it for this session.
+set "DISABLE_WUPDATE_PERMANENT=1"
+
+REM 1 = turn off RAM compression (saves CPU and memory bandwidth, uses more RAM)
+set "DISABLE_MEMCOMPRESSION=1"
+
+REM Auto = hypervisor on (needed for WSL2/Hyper-V/VBS, costs a few percent CPU)
+REM Off  = hypervisor off (slightly faster games, WSL2 will not start)
+set "HYPERVISOR=Auto"
+REM -----------------------------------------------
+
+REM ---- Admin check ----
+net session >nul 2>&1
+if errorlevel 1 (
+    echo This script must be run as Administrator.
+    pause
+    exit /b 1
+)
+
+REM ============================================================
+REM  Helper programs
+REM ============================================================
 start "" "C:\ahk\mouse.ahk"
 
-taskkill /f /im 'C:\ahk\remaps.exe' >nul 2>&1
-REM powershell -Command "Start-Process 'C:\ahk\remaps.exe' -Verb RunAs"
+taskkill /f /im remaps.exe >nul 2>&1
 start "" /min "C:\ahk\remaps.exe"
 
-
-
-powershell -Command "New-NetQosPolicy -Name 'LeagueGameQoS' -AppPathNameMatchCondition 'League of Legends.exe' -DSCPAction 46" >nul 2>&1
-powershell -Command "New-NetQosPolicy -Name 'LeagueClientQoS' -AppPathNameMatchCondition 'LeagueClientUx.exe' -DSCPAction 46" >nul 2>&1
-
-powershell -Command "Enable-MMAgent -ApplicationLaunchPrefetching" >nul 2>&1
-
-
-REM HPET disable it
-bcdedit /deletevalue useplatformclock
-bcdedit /set disabledynamictick yes
-
-
-REM Keyboard Stuff
-REM powershell -ExecutionPolicy Bypass -File "C:\ahk\keyboard-rate.ps1"
-REM Or this from cmd mermo
-reg add "HKCU\Control Panel\Accessibility\Keyboard Response" /v AutoRepeatDelay       /t REG_SZ /d 160 /f
-reg add "HKCU\Control Panel\Accessibility\Keyboard Response" /v AutoRepeatRate        /t REG_SZ /d 40  /f
-reg add "HKCU\Control Panel\Accessibility\Keyboard Response" /v DelayBeforeAcceptance /t REG_SZ /d 0   /f
-reg add "HKCU\Control Panel\Accessibility\Keyboard Response" /v BounceTime            /t REG_SZ /d 0   /f
-REM Disable Filter Keys with 122 and enable with 59 or 47 this setting above depend on filter keys system
-reg add "HKCU\Control Panel\Accessibility\Keyboard Response" /v Flags                 /t REG_SZ /d 59  /f
-REM Disable Filter Keys hotkey (hold Right Shift 8s)
-reg add "HKEY_CURRENT_USER\Control Panel\Accessibility\Keyboard Response" /v "On Off Feedback" /t REG_SZ /d 0 /f
-
-
-REM Use the windows register to set priority to high for process called "League of Legends (TM) Client.exe"
-reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\League of Legends.exe\PerfOptions" /v "CpuPriorityClass" /t REG_DWORD /d 3 /f
-
-REM Disable Sticky Keys
-reg add "HKEY_CURRENT_USER\Control Panel\Accessibility\StickyKeys" /v Flags /t REG_SZ /d 0 /f
-
-@echo off
-echo Disabling Microsoft Defender (policy + realtime protection)...
-echo.
-
-REM ---- Main Defender policy ----
-reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows Defender" ^
- /v DisableAntiSpyware /t REG_DWORD /d 1 /f
-
-reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows Defender" ^
- /v DisableAntiVirus /t REG_DWORD /d 1 /f
-
-REM ---- Real-time protection policies ----
-reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Real-Time Protection" ^
- /v DisableBehaviorMonitoring /t REG_DWORD /d 1 /f
-
-reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Real-Time Protection" ^
- /v DisableOnAccessProtection /t REG_DWORD /d 1 /f
-
-reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Real-Time Protection" ^
- /v DisableScanOnRealtimeEnable /t REG_DWORD /d 1 /f
-
-REM ---- Disable Defender services startup (best-effort) ----
-sc config WinDefend start= disabled >nul 2>&1
-sc config WdNisSvc start= disabled >nul 2>&1
-
-REM Make sure that the hypervisor launch is enabled in your boot configuration. You can validate this by running elevated powershell:
-REM bcdedit /enum | findstr -i hypervisorlaunchtype
-REM If you see hypervisorlaunchtype Off, then the hypervisor is disabled. To enable it run in an elevated powershell:
-REM https://learn.microsoft.com/en-us/windows/wsl/troubleshooting#error-0x80370102-the-virtual-machine-could-not-be-started-because-a-required-feature-is-not-installed
-bcdedit /set hypervisorlaunchtype Auto
-
-
-REM ---- Disable Disk Indexing (Windows Search) ----
-net stop "WSearch"
-
-
-REM ---- Disable Telemetry ----
-net stop "DiagTrack"
-sc config "DiagTrack" start= disabled
-
-REM ---- Disable Connected User Experiences Telemetry ----
-net stop "Connected User Experiences and Telemetry"
-
-REM ---- Stop Windows Update temporarily (safe) ----
-net stop "wuauserv"
-
-REM ---- Disable Print Spooler (if you don't use printers) ----
-net stop "Spooler"
-
-REM ---- Stop Retail Demo Service (OEM bloat) ----
-net stop "RetailDemo"
-
-REM ---- Stop Fax Service ----
-net stop "Fax"
+REM ============================================================
+REM  QoS (DSCP 46). Only helps if your router honors DSCP tags.
+REM  Verify the real exe name in Task Manager (Deadlock = project8.exe)
+REM ============================================================
+powershell -NoProfile -Command "Remove-NetQosPolicy -Name 'DeadlockQoS' -Confirm:$false -ErrorAction SilentlyContinue; New-NetQosPolicy -Name 'DeadlockQoS' -AppPathNameMatchCondition 'project8.exe' -DSCPAction 46 | Out-Null" >nul 2>&1
+powershell -NoProfile -Command "Remove-NetQosPolicy -Name 'LeagueGameQoS' -Confirm:$false -ErrorAction SilentlyContinue; New-NetQosPolicy -Name 'LeagueGameQoS' -AppPathNameMatchCondition 'League of Legends.exe' -DSCPAction 46 | Out-Null" >nul 2>&1
+powershell -NoProfile -Command "Remove-NetQosPolicy -Name 'LeagueClientQoS' -Confirm:$false -ErrorAction SilentlyContinue; New-NetQosPolicy -Name 'LeagueClientQoS' -AppPathNameMatchCondition 'LeagueClientUx.exe' -DSCPAction 46 | Out-Null" >nul 2>&1
 
 REM ============================================================
-REM  AGGRESSIVE GAMING OPTIMIZATION (SAFE-ISH) STARTUP.BAT
-REM  - Run as Administrator
-REM  - WARNING: Aggressive. Read comments. Some lines are destructive.
+REM  Boot configuration (applies after reboot)
 REM ============================================================
+REM HPET: make sure the platform clock is not forced
+bcdedit /deletevalue useplatformclock >nul 2>&1
+bcdedit /set disabledynamictick yes >nul 2>&1
+bcdedit /set hypervisorlaunchtype %HYPERVISOR% >nul 2>&1
 
-REM -------------------------
-REM  0) Basic safety notice
-REM -------------------------
+REM ============================================================
+REM  Keyboard (needs sign-out/sign-in to fully apply)
+REM  Flags 47 = Filter Keys ON (needed for the fast repeat values below)
+REM  Flags 122 = Filter Keys OFF
+REM ============================================================
+reg add "HKCU\Control Panel\Accessibility\Keyboard Response" /v AutoRepeatDelay       /t REG_SZ /d 150 /f >nul
+reg add "HKCU\Control Panel\Accessibility\Keyboard Response" /v AutoRepeatRate        /t REG_SZ /d 40  /f >nul
+reg add "HKCU\Control Panel\Accessibility\Keyboard Response" /v DelayBeforeAcceptance /t REG_SZ /d 0   /f >nul
+reg add "HKCU\Control Panel\Accessibility\Keyboard Response" /v BounceTime            /t REG_SZ /d 0   /f >nul
+reg add "HKCU\Control Panel\Accessibility\Keyboard Response" /v Flags                 /t REG_SZ /d 47  /f >nul
+reg add "HKCU\Control Panel\Accessibility\Keyboard Response" /v "On Off Feedback"     /t REG_SZ /d 0   /f >nul
 
-REM -------------------------
-REM  Ultimate Performance Power Plan is active
-REM  GUID used below is the built-in Ultimate Performance plan GUID.
-REM -------------------------
-REM powercfg -setactive E9A42B02-D5DF-448D-AA00-03F14749EB61
-:: Optional: Disable power throttling (Win10+)
-:: If set to 1 then 100% cpu usage all the time
-REM powercfg /SETACVALUEINDEX SCHEME_CURRENT SUB_PROCESSOR IDLEDISABLE 1
-REM powercfg /SETACTIVE SCHEME_CURRENT
+REM Disable Sticky Keys (Flags 0 also removes the 5x Shift hotkey)
+reg add "HKCU\Control Panel\Accessibility\StickyKeys" /v Flags /t REG_SZ /d 0 /f >nul
 
+REM ============================================================
+REM  Process priority through the registry (High = 3)
+REM ============================================================
+reg add "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\project8.exe\PerfOptions" /v CpuPriorityClass /t REG_DWORD /d 3 /f >nul
+reg add "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\League of Legends.exe\PerfOptions" /v CpuPriorityClass /t REG_DWORD /d 3 /f >nul
 
-REM -------------------------
-REM  4) Disable background apps (user-level toggles)
-REM -------------------------
-reg add "HKCU\Software\Microsoft\Windows\CurrentVersion\BackgroundAccessApplications" /v GlobalUserDisabled /t REG_DWORD /d 1 /f
-reg add "HKCU\Software\Microsoft\Windows\CurrentVersion\AppPrivacy" /v LetAppsRunInBackground /t REG_DWORD /d 2 /f
+REM ============================================================
+REM  Windows Defender
+REM ============================================================
+if not "%DISABLE_DEFENDER%"=="1" goto skip_defender
+echo Disabling Microsoft Defender policy and real-time protection...
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows Defender" /v DisableAntiSpyware /t REG_DWORD /d 1 /f >nul
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Real-Time Protection" /v DisableRealtimeMonitoring /t REG_DWORD /d 1 /f >nul
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Real-Time Protection" /v DisableBehaviorMonitoring /t REG_DWORD /d 1 /f >nul
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Real-Time Protection" /v DisableOnAccessProtection /t REG_DWORD /d 1 /f >nul
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Real-Time Protection" /v DisableScanOnRealtimeEnable /t REG_DWORD /d 1 /f >nul
+powershell -NoProfile -Command "Set-MpPreference -DisableRealtimeMonitoring $true" >nul 2>&1
+:skip_defender
 
-REM -------------------------
-REM  5) Disable Game DVR and related recording (reduces hitching)
-REM -------------------------
-reg add "HKCU\System\GameConfigStore" /v GameDVR_Enabled /t REG_DWORD /d 0 /f
-reg add "HKCU\System\GameConfigStore" /v GameDVR_FSEBehaviorMode /t REG_DWORD /d 2 /f
-reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\GameDVR" /v AllowGameDVR /t REG_DWORD /d 0 /f
-reg add "HKCU\System\GameConfigStore" /v GameDVR_FSEBehavior /t REG_DWORD /d 2 /f
+REM Safer alternative: stop Defender scanning the game files
+if exist "%GAME_DIR%" powershell -NoProfile -Command "Add-MpPreference -ExclusionPath '%GAME_DIR%'" >nul 2>&1
 
-REM -------------------------
-REM  6) GPU: Hardware-accelerated GPU scheduling (HAGS)
-REM      Note: supported only on compatible drivers/GPUs. No harm trying.
-REM -------------------------
+REM ============================================================
+REM  Services: stop for this session (not permanent)
+REM ============================================================
+echo Stopping non-essential services...
+for %%S in (WSearch DoSvc Spooler bthserv WbioSrvc CDPSvc TabletInputService RetailDemo XboxGipSvc XblAuthManager XblGameSave XboxNetApiSvc Fax DiagTrack wuauserv) do sc stop %%S >nul 2>&1
+
+REM Permanently disable indexing and telemetry service
+sc config WSearch start= disabled >nul 2>&1
+sc config DiagTrack start= disabled >nul 2>&1
+
+if "%DISABLE_WUPDATE_PERMANENT%"=="1" sc config wuauserv start= disabled >nul 2>&1
+
+REM ============================================================
+REM  Background apps and Game DVR
+REM ============================================================
+reg add "HKCU\Software\Microsoft\Windows\CurrentVersion\BackgroundAccessApplications" /v GlobalUserDisabled /t REG_DWORD /d 1 /f >nul
+reg add "HKCU\Software\Microsoft\Windows\CurrentVersion\AppPrivacy" /v LetAppsRunInBackground /t REG_DWORD /d 2 /f >nul
+
+reg add "HKCU\System\GameConfigStore" /v GameDVR_Enabled /t REG_DWORD /d 0 /f >nul
+reg add "HKCU\System\GameConfigStore" /v GameDVR_FSEBehaviorMode /t REG_DWORD /d 2 /f >nul
+reg add "HKCU\System\GameConfigStore" /v GameDVR_FSEBehavior /t REG_DWORD /d 2 /f >nul
+reg add "HKCU\Software\Microsoft\Windows\CurrentVersion\GameDVR" /v AppCaptureEnabled /t REG_DWORD /d 0 /f >nul
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\GameDVR" /v AllowGameDVR /t REG_DWORD /d 0 /f >nul
+
+REM HAGS (hardware GPU scheduling): results vary, test before enabling
 REM reg add "HKLM\SYSTEM\CurrentControlSet\Control\GraphicsDrivers" /v HwSchMode /t REG_DWORD /d 2 /f
 
-REM -------------------------
-REM  7) Disable unneeded services (stop only here; not permanently disable)
-REM     Note: stopping services at runtime reduces immediate resource use.
-REM     To permanently disable, change 'sc config <name> start= disabled' (commented out below)
-REM -------------------------
-echo Stopping services (non-critical for gaming). Some may report errors if missing.
-sc stop "WSearch"          >nul 2>&1     REM Windows Search (indexing)
-sc stop "wuauserv"         >nul 2>&1     REM Windows Update service (stopping only)
-sc stop "DoSvc"            >nul 2>&1     REM Delivery Optimization
-sc stop "Spooler"          >nul 2>&1     REM Print Spooler
-sc stop "bthserv"          >nul 2>&1     REM Bluetooth Support
-sc stop "WbioSrvc"         >nul 2>&1     REM Biometrics
-sc stop "CDPSvc"           >nul 2>&1     REM Connected Devices Platform Service
-sc stop "CDPUserSvc_"      >nul 2>&1     REM per-user CDP instances (wildcards not supported via sc)
-sc stop "TabletInputService" >nul 2>&1   REM Touch Keyboard and Handwriting Panel
-sc stop "RetailDemo"       >nul 2>&1
-sc stop "smartscreen"      >nul 2>&1
-sc stop "XboxGipSvc"       >nul 2>&1
-sc stop "XblAuthManager"   >nul 2>&1
-sc stop "XblGameSave"      >nul 2>&1
-sc stop "XboxNetApiSvc"    >nul 2>&1
+REM ============================================================
+REM  Network (gameplay traffic is UDP)
+REM ============================================================
+netsh interface tcp set heuristics disabled >nul 2>&1
+netsh int tcp set global autotuninglevel=normal >nul 2>&1
+netsh int tcp set global ecncapability=disabled >nul 2>&1
+netsh int tcp set global timestamps=disabled >nul 2>&1
+netsh int tcp set global rss=enabled >nul 2>&1
+netsh int tcp set global rsc=disabled >nul 2>&1
 
-REM -------------------------
-REM  8) OPTIONAL: Permanently disable a service (DANGEROUS)
-REM  Uncomment only if you know what you do.
-REM  Example: to permanently disable Windows Search:
-sc config "WSearch" start= disabled
+REM UDP offloads (need a recent Windows build, errors are harmless)
+netsh int udp set global uro=enabled >nul 2>&1
+netsh int udp set global uso=enabled >nul 2>&1
 
+REM Per-adapter: RSC off, power-saving features off.
+REM Every cmdlet is silenced because names depend on the driver.
+REM -NoRestart avoids a connection drop; changes apply after reboot.
+powershell -NoProfile -Command "Get-NetAdapter -Physical | Where-Object Status -eq 'Up' | ForEach-Object { $n = $_.Name; Disable-NetAdapterRsc -Name $n -ErrorAction SilentlyContinue; foreach ($p in 'Energy-Efficient Ethernet','Green Ethernet','Power Saving Mode','Ultra Low Power Mode','Advanced EEE','Gigabit Lite') { Set-NetAdapterAdvancedProperty -Name $n -DisplayName $p -DisplayValue 'Disabled' -NoRestart -ErrorAction SilentlyContinue }; Set-NetAdapterPowerManagement -Name $n -SelectiveSuspend Disabled -NoRestart -ErrorAction SilentlyContinue }" >nul 2>&1
 
-REM ------------------------------------------ REM
-REM -----------NetWork------------------------ REM
-REM ------------------------------------------ REM
+REM Stop Windows throttling network packets while multimedia apps run
+reg add "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile" /v NetworkThrottlingIndex /t REG_DWORD /d 4294967295 /f >nul
 
-reg add "HKLM\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters\Interfaces\{NIC-GUID}" /v TcpAckFrequency /t REG_DWORD /d 1 /f
-reg add "HKLM\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters\Interfaces\{NIC-GUID}" /v TCPNoDelay /t REG_DWORD /d 1 /f
-reg add "HKLM\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters\Interfaces\{GUID}" /v TcpAckFrequency /t REG_DWORD /d 1 /f
-reg add "HKLM\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters\Interfaces\{GUID}" /v TCPNoDelay /t REG_DWORD /d 1 /f
-reg add "HKLM\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters\Interfaces\{GUID}" /v TcpDelAckTicks /t REG_DWORD /d 0 /f
+REM ============================================================
+REM  Memory compression (needs the SysMain service to be startable,
+REM  that was the cause of error 1058). Takes effect after reboot.
+REM ============================================================
+if not "%DISABLE_MEMCOMPRESSION%"=="1" goto skip_memcomp
+sc config SysMain start= demand >nul 2>&1
+net start SysMain >nul 2>&1
+powershell -NoProfile -Command "Disable-MMAgent -MemoryCompression"
+net stop SysMain >nul 2>&1
+:skip_memcomp
 
-REM ------------DEFAULTS------------------------------
+REM ============================================================
+REM  Visual effects and telemetry policy
+REM ============================================================
+reg add "HKCU\Control Panel\Desktop\WindowMetrics" /v MinAnimate /t REG_SZ /d 0 /f >nul
+reg add "HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\VisualEffects" /v VisualFXSetting /t REG_DWORD /d 2 /f >nul
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\DataCollection" /v AllowTelemetry /t REG_DWORD /d 0 /f >nul
+reg add "HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager" /v SilentInstalledAppsEnabled /t REG_DWORD /d 0 /f >nul
 
-REM netsh interface tcp set heuristics enabled
-REM netsh int udp set global uro=enabled
-REM netsh interface tcp set global congestionprovider=none
-REM netsh int tcp set global autotuninglevel=normal
-REM netsh int tcp set global ecncapability=disabled
-REM netsh int tcp set global timestamps=disabled
-REM netsh int tcp set global rss=enabled
-REM netsh int tcp set glbal rsc=enabled
-
-REM Resetting such as below
-REM netsh int ip reset
-REM ipconfig /flushdns
-REM route -f
-
-REM ------------------------------------------
-
-netsh interface tcp set heuristics disabled
-
-netsh int udp set global uro=enabled
-netsh int udp set global uso=enabled
-
-REM netsh int tcp set global autotuninglevel=enabled
-netsh int tcp set global autotuninglevel=normal
-
-netsh int tcp set global ecncapability=disabled
-netsh int tcp set global timestamps=disabled
-netsh int tcp set global rss=enabled
-netsh int tcp set global rsc=disabled
-
-
-
-
-REM ------------------------------------------ REM
-REM -----------NetWork------------------------ REM
-REM ------------------------------------------ REM
-
-
-
-REM -------------------------
-REM Core parking: aggressive disable
-REM https://learn.microsoft.com/en-us/answers/questions/1524213/remove-parked-status-of-cpu
-reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Power\PowerSettings\54533252-82be-4824-96c1-47b60b740d00\0cc5b647-c1df-4637-891a-dec35c318583" /v "Attribute" /t REG_DWORD /d 0 /f
-
-REM -------------------------
-REM 13) RAM compression: option to disable (risky)
-REM     Disabling memory compression may reduce pagefile overhead but increases RAM usage.
-REM     COMMENTED OUT by default. Uncomment only after research and full backups.
-REM -------------------------
-reg add "HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Memory Management" /v DisableCompression /t REG_DWORD /d 1 /f
-
-REM Enabling by running the line below
-REM reg add "HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Memory Management" /v DisableCompression /t REG_DWORD /d 0 /f
-
-REM -------------------------
-REM 14) Tweak visual effects (system animation off)
-REM -------------------------
-reg add "HKCU\Control Panel\Desktop\WindowMetrics" /v MinAnimate /t REG_SZ /d 0 /f
-reg add "HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\VisualEffects" /v VisualFXSetting /t REG_DWORD /d 2 /f
-
-REM -------------------------
-REM 15) Telemetry reduction (policy) - reduces telemetry sending
-REM     This is not guaranteed to completely disable Microsoft telemetry but reduces it.
-REM -------------------------
-reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\DataCollection" /v AllowTelemetry /t REG_DWORD /d 0 /f
-
-REM -------------------------
-REM 16) Disable background apps and tips notifications
-REM -------------------------
-reg add "HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager" /v SilentInstalledAppsEnabled /t REG_DWORD /d 0 /f
-reg add "HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager" /v SubscriptionId /t REG_DWORD /d 0 /f
-
-REM -------------------------
-REM 17) Aggressive optional items (COMMENTED OUT — HIGH RISK)
-REM     - Disable Windows Defender real-time protection (not recommended)
-REM     - Disable Windows Update permanently (not recommended)
-REM     - Disable Virtualization Based Security / HVCI (can break security)
-REM     - Remove TDR (GPU reset) or set TdrDelay to huge value (unsafe)
-REM  These are left commented. You can enable them intentionally by removing REM.
-REM -------------------------
-REM ***** DANGEROUS: Disable Defender real-time (DO NOT UNCOMMENT unless you KNOW risks)
-reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows Defender" /v DisableRealtimeMonitoring /t REG_DWORD /d 1 /f
-
-
-REM ***** DANGEROUS: Disable Windows Update service permanently
-sc config wuauserv start=disabled
-
-REM ***** DANGEROUS: TDR delay increase (can hide GPU crashes)
-REM reg add "HKLM\SYSTEM\CurrentControlSet\Control\GraphicsDrivers" /v TdrDelay /t REG_DWORD /d 10 /f
-
-REM -------------------------
-REM 18) Final steps: flush DNS cache and inform user
-REM -------------------------
-REM ipconfig /flushdns >nul 2>&1
-
-REM Windows scheduler tuning for foreground apps (games)
-reg add "HKLM\SYSTEM\CurrentControlSet\Control\PriorityControl" /v Win32PrioritySeparation /t REG_DWORD /d 38 /f >nul 2>&1
-
-REM Boosting diable by setting to one or make sure it exists by removing the key (cleaner imo)
-REM reg add "HKLM\SYSTEM\CurrentControlSet\Control\PriorityControl" /v DisableBoost /t REG_DWORD /d 1 /f
+REM ============================================================
+REM  CPU scheduling and power
+REM ============================================================
+REM Foreground game gets bigger CPU slices
+reg add "HKLM\SYSTEM\CurrentControlSet\Control\PriorityControl" /v Win32PrioritySeparation /t REG_DWORD /d 38 /f >nul
 reg delete "HKLM\SYSTEM\CurrentControlSet\Control\PriorityControl" /v DisableBoost /f >nul 2>&1
 
+REM Unhide the core parking setting in Power Options
+reg add "HKLM\SYSTEM\CurrentControlSet\Control\Power\PowerSettings\54533252-82be-4824-96c1-47b60b740d00\0cc5b647-c1df-4637-891a-dec35c318583" /v Attribute /t REG_DWORD /d 0 /f >nul
 
-REM ---- Disable Mouse Power Saving (USB selective suspend per-device workaround) ----
-powershell -Command "Get-PnpDevice -Class Mouse | ForEach-Object { $path = 'HKLM:\SYSTEM\CurrentControlSet\Enum\' + $_.InstanceId + '\Device Parameters'; if (Test-Path $path) { Set-ItemProperty -Path $path -Name 'EnhancedPowerManagementEnabled' -Value 0 -ErrorAction SilentlyContinue } }"
+REM Optional: Ultimate Performance plan (create it once, then activate)
+REM powercfg -duplicatescheme e9a42b02-d5df-448d-aa00-03f14749eb61
+REM powercfg -setactive e9a42b02-d5df-448d-aa00-03f14749eb61
 
-REM ---- Disable USB Selective Suspend (prevents USB mouse sleep) ----
-powershell -Command "powercfg /SETACVALUEINDEX SCHEME_CURRENT 2a737441-1930-4402-8d77-b2bebba308a3 48e6b7a6-50f5-4782-a5d4-53bb8f07e226 0"
-powershell -Command "powercfg /SETACTIVE SCHEME_CURRENT"
+REM Full CPU clocks, no core parking
+powercfg /setacvalueindex SCHEME_CURRENT SUB_PROCESSOR PROCTHROTTLEMIN 100 >nul
+powercfg /setacvalueindex SCHEME_CURRENT SUB_PROCESSOR CPMINCORES 100 >nul
+powercfg /setacvalueindex SCHEME_CURRENT SUB_PROCESSOR CPMAXCORES 100 >nul
 
-echo Finished! Can close safely.
-exit
+REM USB selective suspend off (USB mouse never sleeps)
+powercfg /setacvalueindex SCHEME_CURRENT 2a737441-1930-4402-8d77-b2bebba308a3 48e6b7a6-50f5-4782-a5d4-53bb8f07e226 0 >nul
+
+REM PCIe link power saving off
+powercfg /setacvalueindex SCHEME_CURRENT SUB_PCIEXPRESS ASPM 0 >nul
+
+REM Apply the power settings
+powercfg /setactive SCHEME_CURRENT >nul
+
+echo.
+echo Finished. Reboot once so bcdedit, memory compression and adapter settings apply.
+pause
+endlocal
