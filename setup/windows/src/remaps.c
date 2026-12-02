@@ -547,31 +547,6 @@ bool keyboard_normally(int code, WPARAM wParam, LPARAM lParam) {
          return true;
       }
 
-      // return false;
-      if (key == VK_DIVIDE) {
-         if (keydown) {
-            send_scancode(VK_ESCAPE, KeyDown);
-            flush_inputs();
-            return true;
-         }
-         if (keyup) {
-            send_scancode(VK_ESCAPE, KeyUp);
-            flush_inputs();
-            return true;
-         }
-      }
-
-      if (key == VK_ESCAPE) {
-         if (keydown) {
-            send_scancode(VK_LCONTROL, KeyDown);
-            flush_inputs();
-            return true;
-         } else if (keyup) {
-            send_scancode(VK_LCONTROL, KeyUp);
-            flush_inputs();
-            return true;
-         }
-      }
       return false;
    }
    return false;

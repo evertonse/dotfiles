@@ -197,5 +197,5 @@ powercfg /setactive SCHEME_CURRENT >nul
 
 echo.
 echo Finished. Reboot once so bcdedit, memory compression and adapter settings apply.
-pause
+REM pause
 endlocal
