@@ -41,7 +41,7 @@ if errorlevel 1 (
 REM ============================================================
 REM  Helper programs
 REM ============================================================
-start "" "C:\ahk\mouse.ahk"
+REM start "" "C:\ahk\mouse.ahk"
 
 taskkill /f /im remaps.exe >nul 2>&1
 start "" /min "C:\ahk\remaps.exe"
@@ -67,8 +67,8 @@ REM  Keyboard (needs sign-out/sign-in to fully apply)
 REM  Flags 47 = Filter Keys ON (needed for the fast repeat values below)
 REM  Flags 122 = Filter Keys OFF
 REM ============================================================
-reg add "HKCU\Control Panel\Accessibility\Keyboard Response" /v AutoRepeatDelay       /t REG_SZ /d 150 /f >nul
-reg add "HKCU\Control Panel\Accessibility\Keyboard Response" /v AutoRepeatRate        /t REG_SZ /d 40  /f >nul
+reg add "HKCU\Control Panel\Accessibility\Keyboard Response" /v AutoRepeatDelay       /t REG_SZ /d 130 /f >nul
+reg add "HKCU\Control Panel\Accessibility\Keyboard Response" /v AutoRepeatRate        /t REG_SZ /d 45  /f >nul
 reg add "HKCU\Control Panel\Accessibility\Keyboard Response" /v DelayBeforeAcceptance /t REG_SZ /d 0   /f >nul
 reg add "HKCU\Control Panel\Accessibility\Keyboard Response" /v BounceTime            /t REG_SZ /d 0   /f >nul
 reg add "HKCU\Control Panel\Accessibility\Keyboard Response" /v Flags                 /t REG_SZ /d 47  /f >nul

@@ -363,8 +363,8 @@ typedef struct {
    bool  active;
 } KeyRemap;
 
-#define REMAP_MAGIC 0x12345678
 
+#define REMAP_MAGIC 0x12345678
 
 
 static KeyRemap symbol_remaps[] = {
@@ -402,9 +402,10 @@ static KeyRemap symbol_remaps[] = {
    { {VK_LSHIFT, '9', 0},                        {L'(', 0} },
    { {VK_LSHIFT, '0', 0},                        {L')', 0} },
 
-   { {VK_DIVIDE,    0}, {0},  VK_ESCAPE},
-   { {VK_ESCAPE,    0}, {0},  VK_LCONTROL},
+   // { {VK_DIVIDE,    0}, {0},  VK_ESCAPE},
+   // { {VK_ESCAPE,    0}, {0},  VK_LCONTROL},
 };
+
 
 HKL keyboard_layout = {0};
 static bool try_symbol_remap(BYTE key) {
@@ -511,6 +512,7 @@ static bool try_symbol_remap(BYTE key) {
    }
    return result;
 }
+
 
 // return 1 is handled
 bool keyboard_normally(int code, WPARAM wParam, LPARAM lParam) {
@@ -762,7 +764,7 @@ void CALLBACK foreground_changed(HWINEVENTHOOK hook, DWORD event, HWND hwnd, LON
 }
 
 DWORD WINAPI foreground_monitor(void *) {
-   for (; true;) {
+   for (;true;) {
       BOOL before_active = InterlockedCompareExchange(&league_active, 0, 0);
 
       BOOL active = is_league_active();
