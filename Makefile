@@ -63,15 +63,13 @@ win-yank:
 	# cp ./setup/windows/assets/win32yank.exe /mnt/c/Windows/System32/win32yank.exe
 	cp ./setup/windows/assets/win32yank.exe /mnt/c/Windows/win32yank.exe
 
-file2clip: OURCE = "setup/windows/assets/file2clip.exe"
-file2clip: DEST = "$$WINDOWS_DRIVER_PATH/Windows/"
+file2clip: SOURCE = "setup/windows/assets/file2clip.exe"
+file2clip: DEST = "/mnt/c/Windows/"
 file2clip:
 	cp -i $(SOURCE) $(DEST)
 
 
 win: ahk wsl-config alacritty file2clip
-
-	@cp -r ./config/alacritty/ $(ROAMING)
 
 
 .PHONY: push pull clean install ahk wsl-config win file2clip

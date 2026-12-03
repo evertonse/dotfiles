@@ -7,7 +7,7 @@
 
 #define defer _Defer
 
-#if 0
+#if 1
 #  define MULTITHREAD 0
 #  define DEBUGGING 1
 #else
@@ -601,21 +601,14 @@ LRESULT CALLBACK keyboard_procedure(int code, WPARAM wParam, LPARAM lParam) {
          }
       }
 
-      if (key == VK_ESCAPE && keydown) {
-         send_scancode('Y', KeyDown);
-         flush_inputs();
-         return 1;
-      }
-
-      if (key == VK_ESCAPE && keyup) {
-         send_scancode('Y', KeyUp);
-         flush_inputs();
-         return 1;
-      }
-
       if (key == VK_CAPSLOCK && keydown) {
-         send_scancode(VK_ESCAPE, KeyDown);
-         send_scancode(VK_ESCAPE, KeyUp);
+         send_scancode(VK_LCONTROL, KeyDown);
+         flush_inputs();
+         return 1;
+      }
+
+      if (key == VK_CAPSLOCK && keyup) {
+         send_scancode(VK_LCONTROL, KeyUp);
          flush_inputs();
          return 1;
       }

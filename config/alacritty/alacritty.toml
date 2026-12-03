@@ -560,9 +560,9 @@ thickness = 0.15
 # Default:
 
 [[hints.enabled]]
-command = "xdg-open" # On Linux/BSD
+# command = "xdg-open" # On Linux/BSD
 # command = "open" # On macOS
-# command = { program = "cmd", args = [ "/c", "start", "" ] } # On Windows
+command = { program = "cmd", args = [ "/c", "start", "" ] } # On Windows
 hyperlinks = false
 post_processing = false
 persist = false
