@@ -7,7 +7,7 @@
 
 #define defer _Defer
 
-#if 1
+#if 0
 #  define MULTITHREAD 0
 #  define DEBUGGING 1
 #else
