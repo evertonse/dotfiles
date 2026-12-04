@@ -337,16 +337,18 @@ void release_all_logical_keys(void) {
    for (int vk = 0; vk < count_of(scan_codes); vk++) {
       if (logical_keydown[vk] && !physical_keydown[vk]) {
          send_scancode(vk, KeyUp);
-         flush_inputs();
          logical_keydown[vk] = FALSE;
+         key_state[vk] = KEY_UP; // don't leave a stale edge state behind
       }
+   }
+   if (input_count) {
+      flush_inputs();
    }
 
    for (size_t i = 0; i < count_of(logical_champions_only_down_by); i++) {
       logical_champions_only_down_by[i] = false;
    }
 }
-
 
 constexpr int MAX_KEYS = 8;
 ////////////////////////////////////
@@ -523,6 +525,9 @@ bool keyboard_normally(int code, WPARAM wParam, LPARAM lParam) {
 
       BYTE key = (BYTE)k->vkCode;
 
+      track_key_state(k, wParam);
+      defer track_key_state_end(k, wParam);
+
       if (k->flags & LLKHF_INJECTED) {
          return false;
       }
@@ -536,12 +541,6 @@ bool keyboard_normally(int code, WPARAM wParam, LPARAM lParam) {
       //    printf("I'm pressing RMENU = 0x%x 0x%hx\n", key, GetAsyncKeyState(VK_RMENU));
       //    return false;
       // }
-
-      printf("before key_state[key=0x%x] is %s\n",  key, key_state_to_string(key_state[key]));
-         track_key_state(k, wParam);
-         defer track_key_state_end(k, wParam);
-      printf("after key_state[key=0x%x] is %s\n\n", key, key_state_to_string(key_state[key]));
-      printf("flags = 0x%lx %lu\n\n", k->flags, (k->flags & LLKHF_EXTENDED));
 
       if ((keyup || keydown) && try_symbol_remap(key)) {
          return true;
@@ -573,6 +572,10 @@ LRESULT CALLBACK keyboard_procedure(int code, WPARAM wParam, LPARAM lParam) {
 
       BOOL keydown_before = physical_keydown[k->vkCode];
 
+      // Always track first
+      track_key_state(k, wParam);
+      defer track_key_state_end(k, wParam);
+
       // Ignore injected keys (including our own)
       if (k->flags & LLKHF_INJECTED) {
          return CallNextHookEx(hook, code, wParam, lParam);
@@ -583,8 +586,6 @@ LRESULT CALLBACK keyboard_procedure(int code, WPARAM wParam, LPARAM lParam) {
          return CallNextHookEx(hook, code, wParam, lParam);
       }
 
-      // Always track first
-      track_key_state(k, wParam);
 
       if (key == 'C') {
          if (keydown) {
@@ -614,14 +615,17 @@ LRESULT CALLBACK keyboard_procedure(int code, WPARAM wParam, LPARAM lParam) {
       }
 
       if (key == 'S') {
+
          if (keydown && physical_keydown[VK_LCONTROL]) {
             send_scancode(VK_LCONTROL, KeyUp);
             // send_scancode('L', KeyDown);
-
-            if (!logical_keydown['L']) {
-               send_scancode('L', KeyDown);
-            } else {
+            printf("Go bro\n");
+            if (logical_keydown['L']) {
+               printf("was down");
                send_scancode('L', KeyUp);
+            } else {
+               printf("was up");
+               send_scancode('L', KeyDown);
             }
 
             flush_inputs();
