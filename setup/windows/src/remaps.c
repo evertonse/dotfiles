@@ -454,7 +454,8 @@ static KeyRemap symbol_remaps[] = {
    { {VK_LSHIFT, '9', 0},                        {L'(', 0} },
    { {VK_LSHIFT, '0', 0},                        {L')', 0} },
 
-   { {VK_OEM_2,    0}, {0},  VK_ESCAPE},
+   { {VK_OEM_1 /* cedilha */,    0}, {0},  VK_ESCAPE},
+   // { {VK_OEM_2,    0}, {0},  VK_ESCAPE},
    // { {VK_ESCAPE,    0}, {0},  VK_LCONTROL},
 };
 
