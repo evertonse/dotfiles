@@ -150,6 +150,25 @@ void track_key_state_end(const KBDLLHOOKSTRUCT *k, WPARAM wParam) {
 
 const char *LEAGUE_PROCESS_NAME = "League of Legends (TM) Client";
 
+static BOOL process_is(HWND hwnd, const char *exe_name) {
+   DWORD pid = 0;
+   GetWindowThreadProcessId(hwnd, &pid);
+   if (!pid) return FALSE;
+
+   HANDLE h = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, FALSE, pid);
+   if (!h) return FALSE;
+
+   char path[MAX_PATH];
+   DWORD len = sizeof(path);
+   BOOL ok = QueryFullProcessImageNameA(h, 0, path, &len);
+   CloseHandle(h);
+   if (!ok) return FALSE;
+
+   const char *base = strrchr(path, '\\');
+   base = base ? base + 1 : path;
+   return _stricmp(base, exe_name) == 0;
+}
+
 BOOL is_league_active(void) {
    HWND fg = GetForegroundWindow();
    if (!fg) {
@@ -161,6 +180,40 @@ BOOL is_league_active(void) {
 
    return strstr(title, LEAGUE_PROCESS_NAME) != NULL;
 }
+
+// Unverified: check exe name in Task Manager > Details while the game runs
+BOOL is_deadlock_active(void) {
+   HWND fg = GetForegroundWindow();
+   return fg && process_is(fg, "deadlock.exe"); // Old project8.exe
+}
+
+BOOL is_normal_active(void) { return TRUE; } // fallback, always last
+
+// Add a game: new enum value, name, and detector. Normal must stay first.
+typedef enum { GAME_NORMAL, GAME_LEAGUE, GAME_DEADLOCK, GAME_COUNT } Game;
+
+static const char *game_names[GAME_COUNT] = {
+   [GAME_NORMAL]   = "Normal",
+   [GAME_LEAGUE]   = "League",
+   [GAME_DEADLOCK] = "Deadlock",
+};
+
+static BOOL (*const game_detect[GAME_COUNT])(void) = {
+   [GAME_NORMAL]   = is_normal_active,
+   [GAME_LEAGUE]   = is_league_active,
+   [GAME_DEADLOCK] = is_deadlock_active,
+};
+
+static Game detect_game(void) {
+   for (int g = GAME_COUNT - 1; g > GAME_NORMAL; g--) {
+      if (game_detect[g]()) return (Game)g;
+   }
+   return GAME_NORMAL;
+}
+
+volatile LONG current_game = GAME_NORMAL;
+// Tiny race conditions are irrelevant, but this keeps the read interlocked
+#define get_game() ((Game)InterlockedCompareExchange(&current_game, GAME_NORMAL, GAME_NORMAL))
 
 // Example:  "." down
 //    send_virtual_key(VK_OEM_PERIOD, 0);
@@ -291,12 +344,9 @@ static void send_scancode_champion_only_up(WORD vk_sorta_XD) {
    }
 }
 
-volatile LONG league_active = FALSE;
 LRESULT CALLBACK mouse_procedure(int code, WPARAM wParam, LPARAM lParam) {
 
-   // Tiny Race Conditions like this are irrelevant
-   // If you really care, do this instead:
-   if (!InterlockedCompareExchange(&league_active, 0, 0)) {
+   if (get_game() != GAME_LEAGUE) {
       return CallNextHookEx(NULL, code, wParam, lParam);
    }
 
@@ -404,7 +454,7 @@ static KeyRemap symbol_remaps[] = {
    { {VK_LSHIFT, '9', 0},                        {L'(', 0} },
    { {VK_LSHIFT, '0', 0},                        {L')', 0} },
 
-   // { {VK_DIVIDE,    0}, {0},  VK_ESCAPE},
+   { {VK_OEM_2,    0}, {0},  VK_ESCAPE},
    // { {VK_ESCAPE,    0}, {0},  VK_LCONTROL},
 };
 
@@ -554,13 +604,17 @@ bool keyboard_normally(int code, WPARAM wParam, LPARAM lParam) {
 LRESULT CALLBACK keyboard_procedure(int code, WPARAM wParam, LPARAM lParam) {
    auto hook = keyboard_hook;
 
-   // Tiny Race Conditions like this are irrelevant
-   // If we really care, we can do this instead:
-   if (!InterlockedCompareExchange(&league_active, 0, 0)) {
-      if (keyboard_normally(code, wParam, lParam)) {
-         return 1;
-      }
-      return CallNextHookEx(hook, code, wParam, lParam);
+   switch (get_game()) {
+      case GAME_NORMAL:
+         if (keyboard_normally(code, wParam, lParam)) {
+            return 1;
+         }
+         return CallNextHookEx(hook, code, wParam, lParam);
+      case GAME_DEADLOCK: // no changes, pass through
+         return CallNextHookEx(hook, code, wParam, lParam);
+      case GAME_LEAGUE:
+      default:
+         break;
    }
 
    if (code == HC_ACTION) {
@@ -713,44 +767,32 @@ void hooks_off(void) {
    release_all_logical_keys();
 }
 
+static void update_game(void) {
+   Game before = get_game();
+   Game now = detect_game();
+   InterlockedExchange(&current_game, now);
+
+   if (now != before) {
+      printf("%s -> %s\n", game_names[before], game_names[now]);
+      release_all_logical_keys();
+   }
+}
+
 void CALLBACK foreground_changed(HWINEVENTHOOK hook, DWORD event, HWND hwnd, LONG id_object, LONG id_child, DWORD id_event_thread, DWORD event_time) {
    (void)hook;
    (void)event;
+   (void)hwnd;
    (void)id_object;
    (void)id_child;
    (void)id_event_thread;
    (void)event_time;
 
-   BOOL before_active = InterlockedCompareExchange(&league_active, 0, 0);
-   BOOL active = is_league_active();
-   InterlockedExchange(&league_active, active);
-
-   if (active != before_active) {
-      if (active) {
-         printf("%s Active\n", LEAGUE_PROCESS_NAME);
-      } else {
-         printf("%s Not active\n", LEAGUE_PROCESS_NAME);
-         release_all_logical_keys();
-      }
-   }
+   update_game();
 }
 
 DWORD WINAPI foreground_monitor(void *) {
    for (;true;) {
-      BOOL before_active = InterlockedCompareExchange(&league_active, 0, 0);
-
-      BOOL active = is_league_active();
-      InterlockedExchange(&league_active, active);
-
-      if (active != before_active) {
-         if (active) {
-            printf("%s Active\n", LEAGUE_PROCESS_NAME);
-         } else {
-            printf("%s Not active\n", LEAGUE_PROCESS_NAME);
-            release_all_logical_keys();
-         }
-      }
-
+      update_game();
       Sleep(60 * 2);
    }
 }
