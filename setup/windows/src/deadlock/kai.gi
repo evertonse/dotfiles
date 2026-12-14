@@ -1,1236 +1,1140 @@
+// twitch.tv/kaizuchaneru  
+// ko-fi.com/kaizuchaneru                                   
+//                                                    ++:     .:=**:                                  
+//                              .                    ++    :===-::-:          .:                      
+//                           .:*+==-.               .#   .+=:              :==-#=-                    
+//                           #=. .-:===.            .#   #:             -==-:-:..++                   
+//                           #. ::--. :=+=.  .::::---%- +*..         :=+-. .--:: .#                   
+//                           #.:::::--   :=*+--::::...+.==--==--: .=+-.   --::::: #                   
+//                           #.::::--==:    ::.       .-*:  ..:-=#+:    :=--:::::.#.                  
+//                           #:::::=:  :-    .=+-:::::. -: :::..:-::.  --. -=::::.#:                  
+//                           #::::==. :.:=::-:.                    .:-==.. .==::-.#.                  
+//                          .%-:-==   .:-=-.                          .-=-:. -=--:#                   
+//                         =+=:-=.   :==:            .                   :=-   -=:#                   
+//                        *= :-:+.  .=:             -+-                    -- :+-=*                   
+//                       #-  .=.=+.:=              -=-=                     :==+.*-                   
+//                      *-    =.-+=-         ..    =--+:                      += @:                   
+//                     ++     -- *:     :=::-==-  :+--==       .=              ==+#                   
+//                    .#       ==:     .+...  .-+.:=---=:      .+               +.=+                  
+//                    *-       =-      +:-  ..=: *:=----+.     .+                +.#                  
+//                    #       :=       +-- .=: .--:=----==      =       .=#:     :=+=                 
+//                   :*       +.        =:------: .=--==-==     *:*+=--=#*==      -*+                 
+//                   =+     .+=           +:      =*---=+-== -. @#-:=%%**++**.     ##                 
+//                   =+   .--+: .     =*+**===:  +*==---=+==-+. #-*=++:  :=*@=     =%:.               
+//                  -* :--  +.... .. .-=#**+%- *+ :=-=--=--=+-:# :##==+****#*: .. :#.:-:             
+//                  .=#::  .==.:.. ...   =..::-#=..-#=+=-== .-++#-. -%#*++++*+......%:..:-==-         
+//               -*#*+-..=+-==::::.-....:=  :++----:*#=+==== .=++:---:=#+.  =: .::..#*.....:.         
+//                ....#+--. -=::::.+-...-=:+=.       #==:-=+= +%.   .   -=-.=-..==..*#:               
+//                  :=*+::  ==:--:.-+--:+@#=::::..  .:#:  .:==#* ..   .::-+#@+-:+-..*+.=-.            
+//                 =#%%+..  ==----.:=*==*@%@@@@@@@@%%*+#:    .*=:+#%@@@@@@@%@+=++-.:**  .-:.          
+//               :-=-:    ..++----.--=+==%.=@%::@%@%+**-++:   :##%+@@#@-.. -%=++--.:#*--::-=+.        
+//               =*+===+++++##----::---%*%*-*+::+===     .=+=-.#@=.==-+:   %#%#---.-%. ....           
+//                   ..-+   :@--+=:.---%:-#-=-:..-+.        .--=*=-..--   .=.@*-=::+#                 
+//                      =   .%*-=*-.---%-    :..::.              .....      =@+--.-%:                 
+//                      +   .=@=-+=-.--+#     ...  .       .             .-**%=-.:#*                  
+//                      =.  .=+%=-%*-.--#%=:.          .::::.:.      .:-=++:*+::=#+                   
+//                      =.  .=-+%+@+++---##%#++--:...    ...:..::-=+#*-**:.*%+=+=+.                   
+//                     =.  .====+#*-::=+%@#%*+*%@@@@@@#*+*#+@@%##**@+*@-. +%#:  --                   
+//                      +   :=====-=#*-. =@##%#=*@@@@@@@@@@%**:===*@#*@- .-**-   .=                   
+//                     .=   :======+-=##*=+%+%- %%@@@@%%#%@@@#=-*+-##%-:=**=-=:   +                   
+//                     --   -=====++-+=++**#%%+.#*@@%@@*+-=#@@%..:-%@#*@#-=====   --                  
+//                     =.   ======+-=++++=+=%%#%*@+ ..+@@@%%@%*-   *- *@@=-+===-   +                  
+//                    .=   :=====+==++++++=#@=+%-.#=.  =%-=@@@%%*=#@-:+@@#-=+===-  :-                 
+//                    --   -====+=-++++++++=#%@@@+.*%#%*   :%@@@@*=@@#=*@++-=+===-  =.                
+//                    +   :====+=-++++++++==+#@@@@%=.*@-    -@@%-..:*@#*%=++-=+====. =                
+//                   :=::-====+==++++++++==++=+##*#+-%@=.-=#%%#++++==#@%+++++==+====:=:               
+//                                                 .:-==-:.      ....
+
 "GameInfo"
 {
-	game 		"citadel"
-	title 		"Citadel"
-	type		multiplayer_only
-	nomodels 1
-	nohimodel 1
-	nocrosshair 0
-	hidden_maps
-	{
-		"test_speakers"			1
-		"test_hardware"			1
-	}
-	nodegraph 0
-	perfwizard 0
-	tonemapping 0 
-	GameData	"citadel.fgd"
-	
-	Localize
-	{
-		DuplicateTokensAssert	1
-		DisallowTokenContexts	1
-	}
+    game        "citadel"
+    title       "Citadel"
+    type        multiplayer_only
+    nomodels 1
+    nohimodel 1
+    nocrosshair 0
+    hidden_maps
+    {
+        "test_speakers"         1
+        "test_hardware"         1
+    }
+    nodegraph 0
+    perfwizard 0
+    tonemapping 0
+    GameData    "citadel.fgd"
 
-	SupportedLanguages
-	{
-		"brazilian" "3"
-		"czech" "3"
-		"english" "3"
-		"french" "3"
-		"german" "3"
-		"italian" "3"
-		"indonesian" "3"
-		"japanese" "3"
-		"koreana" "3"
-		"latam" "3"
-		"polish" "3"
-		"russian" "3"
-		"schinese" "3"
-		"spanish" "3"
-		"thai" "3"
-		"turkish" "3"
-		"ukrainian" "3"
-	}
-	
-	FileSystem
-	{	
-		//
-		// The code that loads this file automatically does a few things here:
-		//
-		// 1. For each "Game" search path, it adds a "GameBin" path, in <dir>\bin
-		// 2. For each "Game" search path, it adds another "Game" path in front of it with _<language> at the end.
-		//    For example: c:\hl2\cstrike on a french machine would get a c:\hl2\cstrike_french path added to it.
-		// 3. If no "Mod" key, for the first "Game" search path, it adds a search path called "MOD".
-		// 4. If no "Write" key, for the first "Game" search path, it adds a search path called "DEFAULT_WRITE_PATH".
-		//
+    PGIVersion "39A735A413003C88A806B364C32DFC6D077E551B9E4EC6C7B11D41E8E67BFA0C"
 
-		//
-		// Search paths are relative to the exe directory\..\
-		//
-		SearchPaths
-		{
-			// These are optional language paths. They must be mounted first, which is why there are first in the list.
-			// *LANGUAGE* will be replaced with the actual language name. If not running a specific language, these paths will not be mounted
-			Game_Language		citadel_*LANGUAGE*
+    Localize
+    {
+        DuplicateTokensAssert   1
+    }
 
-			// These are optional low-violence paths. They will only get mounted if you're in a low-violence mode.
-			Game_LowViolence	citadel_lv
-			Game                citadel/addons
-			Mod                 citadel
-          		Write               citadel          
-			Game				citadel
-			Game				core
-		}
-	}
-	
-	MaterialSystem2
-	{
-		RenderModes
-		{
-			game Default
-			game Forward
-			game Deferred
-			game Outline
-			game Depth
-			game FrontDepth
+    SupportedLanguages
+    {
+        "brazilian" "3"
+        "czech" "3"
+        "english" "3"
+        "french" "3"
+        "german" "3"
+        "italian" "3"
+        "indonesian" "3"
+        "japanese" "3"
+        "koreana" "3"
+        "latam" "3"
+        "polish" "3"
+        "russian" "3"
+        "schinese" "3"
+        "spanish" "3"
+        "thai" "3"
+        "turkish" "3"
+        "ukrainian" "3"
+    }
+    
+    FileSystem
+    {   
+        //
+        // The code that loads this file automatically does a few things here:
+        //
+        // 1. For each "Game" search path, it adds a "GameBin" path, in <dir>\bin
+        // 2. For each "Game" search path, it adds another "Game" path in front of it with _<language> at the end.
+        //    For example: c:\hl2\cstrike on a french machine would get a c:\hl2\cstrike_french path added to it.
+        // 3. If no "Mod" key, for the first "Game" search path, it adds a search path called "MOD".
+        // 4. If no "Write" key, for the first "Game" search path, it adds a search path called "DEFAULT_WRITE_PATH".
+        //
 
-			dev ToolsVis // Visualization modes for all shaders (lighting only, normal maps only, etc.)
-			dev ToolsWireframe // This should use the ToolsVis mode above instead of being its own mode\
+        //
+        // Search paths are relative to the exe directory\..\
+        //
+        SearchPaths
+        {
+            // These are optional language paths. They must be mounted first, which is why there are first in the list.
+            // *LANGUAGE* will be replaced with the actual language name. If not running a specific language, these paths will not be mounted
+            // These currently hold localized images containing text, so they need to follow the UI language, not the audio language.
+            // When we ship localized VO, it should go in a separate Game_AudioLanguage path (e.g. citadel_vo_*LANGUAGE*)
+            Game_UILanguage     citadel_*LANGUAGE*
 
-			tools ToolsUtil // Meant to be used to render tools sceneobjects that are mod-independent, like the origin grid
-		}
-	}
+            // These are optional low-violence paths. They will only get mounted if you're in a low-violence mode.
+            Game_LowViolence    citadel_lv
+            Game                        citadel/addons
+            Mod                         citadel
+                Write                       citadel          
+            Game                citadel
+            Game                citadel
+            Game                core
+        }
 
-	MaterialEditor
-	{
-		"DefaultShader" "environment_texture_set"
-	}
+        "UserSettingsPathID"        "USRLOCAL"
+        "LegacyUserSettingsPathID"  "MOD"
+    }
+    
+    MaterialSystem2
+    {
+        RenderModes
+        {
+            game Default
+            game Forward
+            game Deferred
+            game Outline
+            game Depth
+            game FrontDepth
+            game ShadowSilhouette
 
-	NetworkSystem
-	{
-		BetaUniverse
-		{
-			FakeLag			40
-			FakeLoss		.1
-			//FakeReorderPct 0.05
-			//FakeReorderDelay 10
-			//FakeJitter "low"
-			// Turning off fake jitter for now while I work on making the CQ totally solid
-			FakeReorderPct 0
-			FakeReorderDelay 0
-			FakeJitter "off"
-		}
+            dev ToolsVis // Visualization modes for all shaders (lighting only, normal maps only, etc.)
+            dev ToolsWireframe // This should use the ToolsVis mode above instead of being its own mode\
 
-		"SkipRedundantChangeCallbacks"	"1"
-	}
+            tools ToolsUtil // Meant to be used to render tools sceneobjects that are mod-independent, like the origin grid
+        }
+    }
 
-	RenderSystem
-	{
-		IndexBufferPoolSizeMB 32
-		UseReverseDepth 1
-		Use32BitDepthBuffer 0
-		Use32BitDepthBufferWithoutStencil 0
-		SwapChainSampleableDepth 1
-		VulkanMutableSwapchain 1
-		"LowLatency"								"1"
-		"VulkanOnly"								"1"	[ $LINUX || $OSX ] // No OpenGL or D3D9/11 fallback on Linux or OSX, only Vulkan is supported.
-		"VulkanRequireSubgroupWaveOpSupport"		"1"	[ !$OSX ]
-		"VulkanRequireDescriptorIndexing"			"1"	[ !$OSX ]
-		"VulkanSteamShaderCache" "1"
-		"VulkanSteamAppShaderCache" "1"
-		"VulkanSteamDownloadedShaderCache" "1"
-		"VulkanAdditionalShaderCache" "vulkan_shader_cache.foz"
-		"VulkanStagingPMBSizeLimitMB" "384"
-		"GraphicsPipelineLibrary"	"1"
-		"VulkanOnlyTestProbability" "0"
-		"VulkanDefrag"				"1"
-		"MinStreamingPoolSizeMB"	"1024"
-		"MinStreamingPoolSizeMBTools" "2048"
-	}
+    MaterialEditor
+    {
+        "DefaultShader" "environment_texture_set"
+    }
 
-	NVNGX
-	{
-		AppID 103371621
-		SupportsDLSS 1
-	}
+    NetworkSystem
+    {
+        BetaUniverse
+        {
+            FakeLag         40
+            FakeLoss        .1
+            //FakeReorderPct 0.05
+            //FakeReorderDelay 10
+            //FakeJitter "low"
+            // Turning off fake jitter for now while I work on making the CQ totally solid
+            FakeReorderPct 0
+            FakeReorderDelay 0
+            FakeJitter "off"
+        }
 
-	Engine2
-	{
-		HasModAppSystems 1
-		Capable64Bit 1
-		URLName citadel
-		RenderingPipeline
-		{
-			SupportsMSAA 0
-			DistanceField 1
-		}
-		PauseSinglePlayerOnGameOverlay 1
-		DefensiveConCommands 1
-		DisableLoadingPlaque 1
-	}
+        "SkipRedundantChangeCallbacks"  "1"
+    }
 
-	ContentBuilder
-	{
-		ResourceCompilerDirectXUsesWARP "0"
-	}
+    RenderSystem
+    {
+        IndexBufferPoolSizeMB 32
+        UseReverseDepth 1
+        Use32BitDepthBuffer 0
+        Use32BitDepthBufferWithoutStencil 0
+        VulkanMutableSwapchain 1
+        "LowLatency"                                "1"
+        "VulkanRequireSubgroupWaveOpSupport"        "1"
+        "VulkanRequireDescriptorIndexing"           "1"
+        "VulkanStagingPMBSizeLimitMB" "384"
+        "VulkanOnlyTestProbability" "0"
+        "VulkanDefrag"              "1"
+        "MinStreamingPoolSizeMB"    "1024"
+        "MinStreamingPoolSizeMBTools" "2048"
+    }
 
-	SoundSystem
-	{
-		SteamAudioEnabled            "1"
-		WaveDataCacheSizeMB          "256"
-		"UsePlatTime"            "1"
-	}
-	Sounds
-	{
-		HierarchicalEncodingFiles	 "1"
-	}
+    NVNGX
+    {
+        AppID 103371621
+        SupportsDLSS 1
+    }
 
-	ToolsEnvironment
-	{
-		"Engine"	"Source 2"
-		"ToolsDir"	"../sdktools"	// NOTE: Default Tools path. This is relative to the mod path.
-	}
-	
-	pulse
-	{
-		"pulse_enabled"					"1"
-	}
+    Engine2
+    {
+        HasModAppSystems 1
+        Capable64Bit 1
+        URLName citadel
+        RenderingPipeline
+        {
+            SupportsMSAA 0
+            DistanceField 1
+        }
+        PauseSinglePlayerOnGameOverlay 1
+        PauseOnCtrlConsole 0 // Src2 issues a 'setpause' on holding down CTRL + toggleconsole key, disable this for Deadlock.
+        DefensiveConCommands 1
+        DisableLoadingPlaque 1
+        LocalServerClientAccess 1
 
-	Hammer
-	{
-		"fgd"					"citadel.fgd"	// NOTE: This is relative to the 'game' path.
-		"GameFeatureSet"		"Citadel"
-		"DefaultSolidEntity"	"trigger_multiple"
-		"DefaultPointEntity"	"info_player_start"
-		"NavMarkupEntity"		"func_nav_markup"
-		"OverlayBoxSize"			"8"
-		"TileMeshesEnabled"			"1"
-		"RenderMode"				"ToolsVis"
-		"CreateRenderClusters"		"1"
-		"DefaultMinDrawVolumeSize"	"2048"
-		"DefaultMinTrianglesPerCluster"	"16384"
-		"TileGridSupportsBlendHeight"	"1"
-		"TileGridBlendDefaultColor"	"0 255 0"
-		"LoadScriptEntities" "0"
-		"UsesBakedLighting" "1"
-		"UseAnalyticGrid" "0"
-		"SupportsDisplacementMapping" "0"
-		"SteamAudioEnabled"				"1"
-		"LatticeDeformerEnabled"		"1"
-		"ShadowAtlasWidth" "16384"
-		"ShadowAtlasHeight" "16384"
-		"TimeSlicedShadowMapRendering" "1"
-	}
+        "MapMaxCoord" "32768"
+    }
 
-	SoundTool
-	{
-		"DefaultSoundEventType" "src1_3d"
+    ContentBuilder
+    {
+        ResourceCompilerDirectXUsesWARP "0"
+    }
 
-		SoundEventBaseOptions
-		{
-			"Base.Announcer.VO.2d" ""
-			"Base.World.VO.Emitter.3d" ""
-			"Base.Hero.VO.Ping.2d" ""
-			"Base.Hero.VO.2d" ""
-			"Base.Hero.VO.3d" ""
-			"Base.Hero.VO.Ability.3d" ""
-			"Base.Hero.VO.Ultimate.3d" ""
-			"Base.Hero.VO.Dash.3d" ""
-			"Base.Hero.VO.Effort.3d" ""
-			"Base.Hero.VO.Pain.3d" ""
-			"Base.Hero.VO.Melee.3d" ""
-			"Base.Hero.VO.Death.3d" ""
-		}
-	}
+    SoundSystem
+    {
+        SteamAudioEnabled            "1"
+        WaveDataCacheSizeMB          "256"
+        "UsePlatTime"            "1"
+    }
+    Sounds
+    {
+        HierarchicalEncodingFiles    "1"
+    }
 
-	RenderPipelineAliases
-	{
-	}
+    ToolsEnvironment
+    {
+        "Engine"    "Source 2"
+        "ToolsDir"  "../sdktools"   // NOTE: Default Tools path. This is relative to the mod path.
+    }
+    
+    pulse
+    {
+        "pulse_enabled"                 "1"
+    }
 
-	ResourceCompiler
-	{
-		// Overrides of the default builders as specified in code, this controls which map builder steps
-		// will be run when resource compiler is run for a map without specifiying any specific map builder
-		// steps. Additionally this controls which builders are displayed in the hammer build dialog.
-		DefaultMapBuilders
-		{
-			"bakedlighting"	"1"	// Enable lightmapping during compile time		
-			"envmap"	"0" // turned off since it currently causes an assert and doesn't work due to some build issue
-			"nav"		"1"	// Generate nav mesh data
-		}
+    Hammer
+    {
+        "fgd"                   "citadel.fgd"   // NOTE: This is relative to the 'game' path.
+        "GameFeatureSet"        "Citadel"
+        "DefaultSolidEntity"    "trigger_multiple"
+        "DefaultPointEntity"    "info_player_start"
+        "NavMarkupEntity"       "func_nav_markup"
+        "OverlayBoxSize"            "8"
+        "TileMeshesEnabled"         "1"
+        "RenderMode"                "ToolsVis"
+        "CreateRenderClusters"      "1"
+        "DefaultMinDrawVolumeSize"  "2048"
+        "DefaultMinTrianglesPerCluster" "16384"
+        "TileGridSupportsBlendHeight"   "1"
+        "TileGridBlendDefaultColor" "0 255 0"
+        "LoadScriptEntities" "0"
+        "UsesBakedLighting" "1"
+        "UseAnalyticGrid" "0"
+        "SupportsDisplacementMapping" "0"
+        "SteamAudioEnabled"             "1"
+        "LatticeDeformerEnabled"        "1"
+        "ShadowAtlasWidth" "16384"
+        "ShadowAtlasHeight" "16384"
+        "TimeSlicedShadowMapRendering" "1"
+    }
 
-		MeshCompiler
-		{
-			OptimizeForMeshlets 1
-			TrianglesPerMeshlet 64	// Maximum valid value currently is 126
-			UseMikkTSpace 1
-			EncodeVertexBuffer 1
+    SoundTool
+    {
+        "DefaultSoundEventType" "src1_3d"
+
+        SoundEventBaseOptions
+        {
+            "Base.Announcer.VO.2d" ""
+            "Base.World.VO.Emitter.3d" ""
+            "Base.Hero.VO.Ping.2d" ""
+            "Base.Hero.VO.2d" ""
+            "Base.Hero.VO.3d" ""
+            "Base.Hero.VO.Ability.3d" ""
+            "Base.Hero.VO.Ultimate.3d" ""
+            "Base.Hero.VO.Dash.3d" ""
+            "Base.Hero.VO.Effort.3d" ""
+            "Base.Hero.VO.Pain.3d" ""
+            "Base.Hero.VO.Melee.3d" ""
+            "Base.Hero.VO.Death.3d" ""
+        }
+    }
+
+    RenderPipelineAliases
+    {
+    }
+
+    ResourceCompiler
+    {
+        // Overrides of the default builders as specified in code, this controls which map builder steps
+        // will be run when resource compiler is run for a map without specifiying any specific map builder
+        // steps. Additionally this controls which builders are displayed in the hammer build dialog.
+        DefaultMapBuilders
+        {
+            "bakedlighting" "1" // Enable lightmapping during compile time      
+            "envmap"    "0" // turned off since it currently causes an assert and doesn't work due to some build issue
+            "nav"       "1" // Generate nav mesh data
+            "sareverb"      "0" // Bake Steam Audio reverb
+            "sapaths"   "0" // Bake Steam Audio pathing
+            "sacustomdata"  "1" // Bake Steam Audio custom data
+        }
+
+        // Game specific steps run after the map has been built, in the order they are listed here
+        GameSpecificPostMapBuildSteps
+        {
+            "pve_nav_cache" "1" // Bake the spots the PVE directors spawn things on
+        }
+
+        MeshCompiler
+        {
+            OptimizeForMeshlets 1
+            TrianglesPerMeshlet 64  // Maximum valid value currently is 126
+            UseMikkTSpace 1
+            EncodeVertexBuffer 1
             EncodeVertexBufferVersion 1
             EncodeVertexBufferLevel 3
-			EncodeIndexBuffer 1
-			SplitDepthStream 1
-		}
+            EncodeIndexBuffer 1
+            SplitDepthStream 1
+        }
 
-		WorldRendererBuilder
-		{
-			VisibilityGuidedMeshClustering      "1"
-			MinimumTrianglesPerClusteredMesh    "8192"
-			MinimumVerticesPerClusteredMesh     "8192"
-			MinimumVolumePerClusteredMesh       "8192"       // ~20x20x20 cube
-			MaxPrecomputedVisClusterMembership  "96"
-			MaxCullingBoundsGroups              "128"
-			UseAggregateInstances				"1"
-			AggregateInstancingMeshlets			"1"
-			BakePropsWithExtraVertexStreams		"1"
-		}
+        WorldRendererBuilder
+        {
+            VisibilityGuidedMeshClustering      "1"
+            MinimumTrianglesPerClusteredMesh    "8192"
+            MinimumVerticesPerClusteredMesh     "8192"
+            MinimumVolumePerClusteredMesh       "8192"       // ~20x20x20 cube
+            MaxPrecomputedVisClusterMembership  "96"
+            MaxCullingBoundsGroups              "128"
+            UseAggregateInstances               "1"
+            AggregateInstancingMeshlets         "1"
+            BakePropsWithExtraVertexStreams     "1"
+            MergeTranslucents                   "1"
+        }
 
-		BakedLighting
-		{
-			Version 4
-			ImportanceVolumeTransitionRegion 512            // distance we transition from high to low resolution charts 
-			LightmapChannels
-			{
-				direct_light_shadows 1
-				debug_chart_color 1
-				directional_irradiance_sh2_dc 1
-				
-				directional_irradiance_sh2_r
-				{
-					CompressedFormat DXT1
-				}
-				
-				directional_irradiance_sh2_g
-				{
-					CompressedFormat DXT1
-				}
-				
-				directional_irradiance_sh2_b
-				{
-					CompressedFormat DXT1
-				}
-			}
-			LightmapGutterSize 2 // For bicubic filtering
-			UseStaticLightProbes 0
-			LPVAtlas 1
-			BC6HHueShiftFixup 0 // Causes more artifacts than it solves atm
-			Repack2 1
-		}
+        BakedLighting
+        {
+            Version 5
+            ImportanceVolumeTransitionRegion 512            // distance we transition from high to low resolution charts 
+            LightmapChannels
+            {
+                direct_light_shadows 1
+                debug_chart_color 1
+                directional_irradiance_sh2_dc 1
+                
+                directional_irradiance_sh2_r
+                {
+                    CompressedFormat DXT1
+                }
+                
+                directional_irradiance_sh2_g
+                {
+                    CompressedFormat DXT1
+                }
+                
+                directional_irradiance_sh2_b
+                {
+                    CompressedFormat DXT1
+                }
+            }
+            LightmapGutterSize 2 // For bicubic filtering
+            UseStaticLightProbes 0
+            LPVAtlas 1
+        }
 
-		SteamAudio
-		{
-			ReverbDefaults
-			{
-				GridSpacing			"3.0"
-				HeightAboveFloor	"1.5"
-				RebakeOption		"0"						// 0: cleanup, 1: manual, 2: auto
-				NumRays				"32768"
-				NumBounces			"64"
-				IRDuration			"1.0"
-				AmbisonicsOrder		"1"
-			}
-			PathingDefaults
-			{
-				GridSpacing			"3.0"
-				HeightAboveFloor	"1.5"
-				RebakeOption		"0"						// 0: cleanup, 1: manual, 2: auto
-				NumVisSamples		"1"
-				ProbeVisRadius		"0"
-				ProbeVisThreshold	"0.1"
-				ProbeVisPathRange	"1000.0"
-			}
-		}
-		SoundStackScripts
-		{
-			CompileStacksStrict "1"
-		}
-		VisBuilder
-		{
-			MaxVisClusters "4096"
-			PreMergeOpenSpaceDistanceThreshold "128.0"
-			PreMergeOpenSpaceMaxDimension "2048.0"
-			PreMergeOpenSpaceMaxRatio "8.0"
-			PreMergeSmallRegionsSizeThreshold "20.0"
-		}
+        SteamAudio
+        {
+            ReverbDefaults
+            {
+                GridGenerationType  "0"                     // 0: Automatic, Everywhere, 1: Automatic, Use Probe Generation Volume, 2: Manual
+                FilterUsingVolumes  "1"                     // Filter Using Probe Exclusion Volumes ( boolean )
+                FilterUsingNavMesh  "0"                     // Filter Using NavMesh
+                GridSpacing         "3.0"
+                HeightAboveFloor    "1.5"
+                RebakeOption        "0"                     // 0: cleanup, 1: manual, 2: auto
+                NumRays             "32768"
+                NumBounces          "64"
+                IRDuration          "1.0"
+                AmbisonicsOrder     "1"
+                ClusteringEnabled   "0"
+                ClusteringCubemapResolution "16.0"
+                ClusteringDepthThreshold    "10.0"
+            }
+            PathingDefaults
+            {
+                GridGenerationType  "0"                     // 0: Automatic, Everywhere, 1: Automatic, Use Probe Generation Volume, 2: Manual
+                FilterUsingVolumes  "1"                     // Filter Using Probe Exclusion Volumes ( boolean )
+                FilterUsingNavMesh  "0"                     // Filter Using NavMesh
+                GridSpacing         "3.0"
+                HeightAboveFloor    "1.5"
+                RebakeOption        "0"                     // 0: cleanup, 1: manual, 2: auto
+                NumVisSamples       "1"
+                ProbeVisRadius      "0"
+                ProbeVisThreshold   "0.1"
+                ProbeVisPathRange   "1000.0"
+            }
+            CustomDataDefaults
+            {
+                GridGenerationType  "0"                     // 0: Automatic, Everywhere, 1: Automatic, Use Probe Generation Volume, 2: Manual
+                FilterUsingVolumes  "1"                     // Filter Using Probe Exclusion Volumes ( boolean )
+                FilterUsingNavMesh  "1"                     // Filter Using NavMesh
+                GridSpacing     "6"
+                HeightAboveFloor    "1.5"
+                RebakeOption        "0"                     // 0: cleanup, 1: manual, 2: auto
+                BakeOcclusion       "0"                     // 0: Disabled, 1: Enabled
+                BakeDimensions      "1"                     // 0: Disabled, 1: Enabled
+                BakeMaterials       "0"                     // 0: Disabled, 1: Enabled
+                OcclusionPathing            "1"
+                OcclusionReflection         "0"
+                OcclusionReflectionRays     "16384"
+                OcclusionReflectionBounces  "16"
+                DimensionsOutsideThreshold  "0.02"
+                
+            }
+            ProbeGenerationVolumeDefaults
+            {
+                Spacing         "3.0"
+                Height          "1.5"
+                HeightSpacing       "12"
+                UseForReverb        "0"
+                UseForPathing       "0"
+                UseForCustomData    "1"
+                FilterUsingVolumes  "1"
+                FilterUsingNavMesh  "1"
+            }
+        }
+        SoundEventScripts
+        {
+            OmitMetadataAndLineText "1"
+        }
+        SoundStackScripts
+        {
+            CompileStacksStrict "1"
+        }
+        VisBuilder
+        {
+            MaxVisClusters "4096"
+            PreMergeOpenSpaceDistanceThreshold "128.0"
+            PreMergeOpenSpaceMaxDimension "2048.0"
+            PreMergeOpenSpaceMaxRatio "8.0"
+            PreMergeSmallRegionsSizeThreshold "20.0"
+        }
 
-		VDataLocalization
-		{
-			GameOutputPath	"resource/localization/citadel_vdata"
-			TokenPrefix		"Citadel_VData_"
-		}
-		
-		TextureCompiler
-		{
-			//Compressor              "lz4"
-			//CompressMipsOnDisk      "1"
-			//CompressMinRatio        "95"
-			AllowNP2Textures		"1"
-			AllowPanoramaMipGeneration	"1"
-			//PublicToolsDefaultMaxRes "2048"
-		}
-	}
+        VDataLocalization
+        {
+            GameOutputPath  "resource/localization/citadel_vdata"
+            TokenPrefix     "Citadel_VData_"
+        }
+        
+        TextureCompiler
+        {
+            //Compressor              "lz4"
+            //CompressMipsOnDisk      "1"
+            //CompressMinRatio        "95"
+            AllowNP2Textures        "1"
+            AllowPanoramaMipGeneration  "1"
+            //PublicToolsDefaultMaxRes "2048"
+        }
+    }
 
-	Source1Import
-	{
-		// this is just copied from the left4dead3 gameinfo.gi
-		"forcevtxfileupconvert" 1
-	}
+    Source1Import
+    {
+        "forcevtxfileupconvert" 1
+    }
 
-	WorldRenderer
-	{
-		EnvironmentMaps					1
-		EnvironmentMapFaceSize			256
-		EnvironmentMapRenderSize		1024
-		EnvironmentMapFormat			BC6H
-		EnvironmentMapPreviewFormat 		BC6H
-		EnvironmentMapColorSpace		linear
-		EnvironmentMapMipProcessor		GGXCubeMapBlur
-		// Build cubemaps into a cube array instead of individual cubemaps.
-		"EnvironmentMapUseCubeArray" 	1
-		"EnvironmentMapCacheSizeTools"  300
-		BindlessSceneObjectDesc			CitadelBindlessDesc
-		GrassCastsShadows				1
-	}
+    WorldRenderer
+    {
+        EnvironmentMaps                 1
+        EnvironmentMapFaceSize          2048
+        EnvironmentMapRenderSize        1024
+        EnvironmentMapFormat            BC6H
+        EnvironmentMapPreviewFormat         BC6H
+        EnvironmentMapColorSpace        linear
+        EnvironmentMapMipProcessor      GGXCubeMapBlur
+        // Build cubemaps into a cube array instead of individual cubemaps.
+        "EnvironmentMapUseCubeArray"    1
+        "EnvironmentMapCacheSizeTools"  300
+        BindlessSceneObjectDesc         CitadelBindlessDesc
+        GrassCastsShadows               1
+    }
 
-	SceneSystem
-	{
-		GpuLightBinner 1
-		FogCachedShadowAtlasWidth 0
-		FogCachedShadowAtlasHeight 0
-		FogCachedShadowTileSize 0
-		GpuLightBinnerSunLightFastPath 1
-		CSMCascadeResolution 0
-		SunLightManagerCount 0
-		SunLightManagerCountTools 0
-		DefaultShadowTextureWidth 0
-		DefaultShadowTextureHeight 0
-		DynamicShadowResolution 0
+    SceneSystem
+    {
+        GpuLightBinner 1
+        FogCachedShadowAtlasWidth 0
+        FogCachedShadowAtlasHeight 0
+        FogCachedShadowTileSize 0
+        GpuLightBinnerSunLightFastPath 1
+        CSMCascadeResolution 2048
+        SunLightManagerCount 0
+        SunLightManagerCountTools 0
+        DefaultShadowTextureWidth 6144
+        DefaultShadowTextureHeight 6144
+        DynamicShadowResolution 1
 
-		TransformTextureRowCount	1024
-		TransformTextureRowCountToolsMode 6144
-		SunLightMaxCascadeSize		4
-		SunLightShadowRenderMode	Depth
-		LayerBatchThresholdFullsort 20
-		NonTexturedGradientFog		0
-		// Temp till I can add support in citadel shaders
-		DisableLateAllocatedTransformBuffer 1
-		MinimumLateAllocatedVertexCacheBufferSizeMB 64
-		CubemapFog 0
-		VolumetricFog 0
-		FrameBufferCopyFormat R11G11B10F
-		Tonemapping 0
-		
-		WellKnownLightCookies
-		{
-			"blank" "materials/effects/lightcookies/blank.vtex"
-			"flashlight" "materials/effects/lightcookies/flashlight.vtex"
-		}
+        TransformTextureRowCount    1024
+        TransformTextureRowCountToolsMode 6144
+        SunLightMaxCascadeSize      4
+        SunLightShadowRenderMode    Depth
+        NonTexturedGradientFog      1
+        CubemapFog 0
+        VolumetricFog 0
+        FrameBufferCopyFormat R11G11B10F
+        Tonemapping 0
+        
+        WellKnownLightCookies
+        {
+            "blank" "materials/effects/lightcookies/blank.vtex"
+            "flashlight" "materials/effects/lightcookies/flashlight.vtex"
+        }
 
-		ComputeShaderSkinning 1
-	}
+        ComputeShaderSkinning 1
+    }
 
-	NavSystem
-	{
-		"NavTileSize" "128.0"
-		"NavCellSize" "1.5"
-		"NavCellHeight" "2.0"
+    NavSystem
+    {
+        "NavTileSize" "128.0"
+        "NavCellSize" "1.5"
+        "NavCellHeight" "2.0"
 
-		// Hull definitions live in scripts/nav_hulls.vdata
-		// Preset definitions live in scripts/nav_hulls_presets.vdata
-		"NavHullsPreset" "default"
+        // Hull definitions live in scripts/nav_hulls.vdata
+        // Preset definitions live in scripts/nav_hulls_presets.vdata
+        "NavHullsPreset" "default"
 
-		"NavRegionMinSize" "8"
-		"NavRegionMergeSize" "20"
-		"NavEdgeMaxLen" "1200"
-		"NavEdgeMaxError" "51.0"
-		"NavVertsPerPoly" "4"
-		"NavDetailSampleDistance" "120.0"
-		"NavDetailSampleMaxError" "2.0"
-		"NavSmallAreaOnEdgeRemovalSize" "81.0"
-	}
+        "NavRegionMinSize" "8"
+        "NavRegionMergeSize" "20"
+        "NavEdgeMaxLen" "1200"
+        "NavEdgeMaxError" "51.0"
+        "NavVertsPerPoly" "4"
+        "NavDetailSampleDistance" "120.0"
+        "NavDetailSampleMaxError" "2.0"
+        "NavSmallAreaOnEdgeRemovalSize" "81.0"
+    }
 
-	AnimationSystem
-	{
-		"DisableServerInterpCompensation"	"1"
-		"DisableAnimationScript" 	"1"
-		"ServerPoseRecipeHistorySize"	"60"
-		"ClientPoseRecipeHistorySize"	"60"
+    AnimationSystem
+    {
+        "DisableServerInterpCompensation"   "1"
+        "DisableAnimationScript"    "1"
+        "ServerPoseRecipeHistorySize"   "60"
+        "ClientPoseRecipeHistorySize"   "60"
 
-	}
+    }
 
-	ModelDoc
-	{
-		"models_gamedata"			"models_gamedata.fgd"
-		"features"					"animgraph;modelconfig;gamepreview;wireframe_backfaces;distancefield"
-	}
+    ModelDoc
+    {
+        "models_gamedata"           "models_gamedata.fgd"
+        "features"                  "modelconfig;gamepreview;wireframe_backfaces;distancefield"
+    }
 
-	Particles
-	{
-		"EnableParticleShaderFeatureBranching"	"1"
-		"Float16HDRBackBuffer" "1"
-		"PET_SupportFadingOpaqueModels" "1"
-		"Features" "non_homogenous_forward_layer_only"
-	}
+    Particles
+    {
+        "EnableParticleShaderFeatureBranching"  "1"
+        "Float16HDRBackBuffer" "1"
+        "PET_SupportFadingOpaqueModels" "1"
+        "BindlessParticleShader" "1"
+        "Features" "non_homogenous_forward_layer_only"
+    }
 
-	ConVars
-	{
-			//=====================================================================================
-		// README:
-		// 	https://docs.comfig.app/latest/tf2/misconceptions/#bad-cvars
-		//      This config tries to optimize memory contention from cpu because I only have 1 stick of ram DDR4 32gb 32mhz
-		//      The CPU is Ryzen 5 4600g and GPU is 1660 GTX. So we try to sacrifice GPU to help the low end CPU and RAM usage
-		//      the GPU is usually not the bottleneck as long as we're using under 6G VRAM
-		//=====================================================================================
-		// +exec autoexec.cfg  -convars_visible_by_default -dev -dx11 -no_environment_maps -novid -noassert -nojoy  -high +@panorama_min_comp_layer_cache_cost_TURNED_OFF 256 
-		// +exec autoexec.cfg -dx11 -novid -noassert -nojoy  +@panorama_min_comp_layer_cache_cost_TURNED_OFF 256
-		// CS 1.6 https://gist.github.com/LeBaux/27223336ed5a44529208e8e17c63e0c1
-		// -dev -convars_visible_by_default -novid -noassert -nojoy 
-		// [QOL-2-2-3]:Aig0SxQjZMhMDi8lk6khZCADh4clKBQCQEEGkIyigGVkZIxYQjZiCZlkAKBQwBgigwyAjCAcWVoyAicDycHjwRJLsMQShweZM4ADAIAMMmTQyJDJUPKBASXDkkwi
-		//
-		// Auto updated CVARLIST https://github.com/Mikooboy/deadlock-cvar-list/blob/main/cvarlist.md
-		//=====================================================================================
-		
-		//>>> ================ INPUT ================ 
-		// m_rawinput  1
-		// m_filter 0                            // Disables mouse smoothing, improves responsiveness
-		cl_input_enable_raw_keyboard 1
-		cl_showerror 0
-		//<<< ================ INPUT ================ 
-		
-		
-	// ================ MODELS, LOD & CULLING (?????? ? ?????????) ================
-
-r_rootlod "3"
-
-
-r_cullforperformance "1"
-
-r_draw_batches "0"
-r_model_lighting_simplified "1"
-
-skeleton_instance_lod_optimization 0
-enable_boneflex "false"
-
-r_flex "0"
-r_eyes "0"
-r_teeth "0"
-r_eyegloss "0"
-r_eyemove "0"
-r_hair_ao "0"
-cl_disable_ragdolls "1"
-cl_ragdoll_limit "0"
-cl_ragdoll_fade_time "0"
-cl_jiggle_bone_framerate_cutoff "0"
-
-// ================ TEXTURES & STREAMING (????????) ================
-r_texture_streaming "1"
-r_texture_stream_pool_budget "256"
-r_texture_stream_lowres_drop_rate "6"
-r_texture_stream_mip_skip "1"
-r_texture_stream_use_only_streamable "1"
-r_texture_filter_textures "0"
-r_texturefilteringquality "0"
-r_texture_anisotropic "0" // ????????? 0
-mat_picmip "4"
-mat_mip_linear "0"
-mat_trilinear "0"
-mat_forceaniso "0"
-mat_reducefillrate "1"
-mat_enable_uber_shaders 1
-mat_disable_fancy_blending "1"
-r_render_view_scale "0.05" // Note: This is a 5% resolution render (very blurry, but high FPS) 	
-		// ==================== SYSTEM & MULTITHREADING ====================
-
-host_thread_mode "1"
-r_threaded_particles "1"
-r_threaded_renderables "1"
-r_threaded_shadow_clip "1"
-r_threaded_scene_object_update "1"
-r_threaded_particle_creation "1"
-cl_threaded_bone_setup "1"
-cl_threaded_client_leaf_system "1"
-cl_threaded_bvs "1"
-cl_bone_cache_optimization "1"
-
-sc_aggregate_bvh_threshold                  "256"            // Lower BVH threshold                                              [def: "128"]
-
-
-//sc_layer_batch_threshold                    "256"            // Lower batch threshold                                            [default: "128"]
-
-// sc_layer_batch_threshold_fullsort           "160"            //                                                                  [def: "80"]
-
-sc_cache_envmap_lpv_lookup "1"
-r_queued_post_processing "1"
-// engine_no_focus_sleep "0"
-// fps_max "0"
-mat_queue_mode "2"
-mat_async_shader_load "1"
-cl_parallel_readpacketentities "1"
-phys_multithreading_enabled "1"
-animgraph2_enable_parallel_update "1"
-animgraph_parallel_postdataupdate "1"                                   // [NEW] Parallel post-data-update of animation graph
-animgraph_enable_dirty_netvar_optimization "1"                          // [NEW] Skips unchanged netvars â€” reduces CPU load
-parallel_perform_invalidate_physics "1"                                 // [NEW] Parallel physics invalidation
-parallel_update_surrounding_bounds_in_spatial_partition_update "1"      // [NEW] Parallel update of surrounding bounds in spatial partition
-engine_low_latency_sleep_after_client_tick "true"                       // [NEW] Sleeps strategically after client tick â€” reduces latency and stutters
-cl_modifier_parallel_gather_status_effect_updates "true"                // [NEW] Parallel gathering of modifier status effect updates
-cl_batch_entity_list_ops_during_latch "true"                            // [NEW] Batches entity list operations during the latch phase
-
-// ================  NEW ================
-r_size_cull_threshold_fade "0"  
-// "r_particle_min_timestep" "0.001"
-r_late_particle_job_sync "true"                                         // [NEW] Late synchronization of particle jobs â€” reduces GPU idle time
-	
-cl_aggregate_particles   1 // true should be faster  @batch
-// cl_particle_batch_mode 2 //  2 is deafult 2 	Uses aggressive batch processing (verify). Tries not to display a large number of particles  // @batch		
-r_particle_batch_collections 1 // @batch
-particle_cluster_nodraw 1 // Skips drawing particle “clusters”/grouped particle batches (performance, fewer small effects). [def: "0"]
-// particle_cluster_use_collision_hulls false // Def: true
-cl_phys_sleep_enable  1
-citadel_commend_toast_enemy_seconds 0
-citadel_commend_toast_seconds 0
+    Physics
+    {
+        "EnableWorldCompounds"          "1"
+    }
     
-"citadel_damage_offscreen_indicator_disabled" 0 // Set 1 to disable
-cl_lagcompensation "true"		// Perform server side lag compensation of weapon firing events.
-net_culloptimization 	1 // devonly 	Default: true Enable optimization of slow path that makes HLTV CPU consumption high in AnimGraph-using mods. Will switch to this on by default soon.
-// cl_usercmd_max_per_movemsg 8 	// was 8 Def: 4. max number of CUserCmds to send in one client move message 
-net_compresspackets 1 // Compress a few serverbound packets for maximum data saving
-net_compresspackets_minsize	 512 // devonly Default: 1024 Don't bother compressing packets below this size.
-"cl_parallel_readpacketentities_threshold" "4" // @change
-engine_low_latency_sleep_after_client_tick 0  // was 1. Prevents extra engine sleep between frames for more consistent frametimes at the cost of slightly higher CPU usage
-engine_low_latency_sleep_after_render_tick 0                  // Sleeps strategically after rendering to reduce latency/stutter (frame pacing).     
-cl_cmdrate 64
-cl_updaterate 64
+    ConVars
+    {   
+//Support me at twitch.tv/kaizuchaneru
+//I also have ko-fi.com/kaizuchaneru
+//I spent too much time since early 2025 to give you the best possible fps without killing visual completely. if you want the lowest possible graphic, use EXTREME_LOW 
+ 
+//Stuff that matters to preference:
+r_aspectratio 2.3 // FOV: 1.33=70fov | 1.56=75fov | 1.75=80fov | 2.0=85fov | 2.15=90fov | 2.49=100fov | 3.0=110fov | 3.5=120fov
 
-// cl_maxpackets 1024
-cl_predict "1"
-cl_predictweapons "1"
-cl_pred_optimize 2
-cl_pred_parallel_postnetwork "1"
-cl_skip_hierarchy_update_for_unchanged_entities "1"
+//Damage number disappearing too fast, comment these out
+citadel_damage_text_lifetime 0.01 // Damage numbers vanish instantly (default 1.5)
+citadel_damage_text_lifetime_new 0.1 // Accumulated damage numbers 0.1s (default 1.5)
 
-net_async_clientconnect "1"
-"r_drawtracers_firstperson"	0 // was 1 
-tracer_extra 0 // 1 = Make bullet lines more visible, low performance impact 0 = Remove extra fluff to bullet lines that make them thicker
-		
-// sc_aggregate_indirect_draw_compaction 	false 	// @change release 	Use multidrawindirect...count if the driver/hardware supports it
-// sc_aggregate_indirect_draw_compaction_threshold 64	// was 16 Def: 8 release 	Higher = fewer passes Threshold of indirect draws when we will do compaction 
-		
-r_particle_gpu_implicit  1 // Def: 1
-r_particle_gpu_implicit_lds_cache 1 // Def: 0 // @new
-r_force_zprepass -1 // Def: -1. 0: @changed Force z prepass off. 1: Force on. -1: Don't force Early Z pass. 
-r_fastzreject 0 // Value 0 def. Disable for slow CPU and fast GPU @changed Uses the CPU to prevent overdraw.
-r_citadel_gpu_culling_two_pass 0 // was 1 maybe in 1 particles gets ocluded more often @changed
+// VIEW DISTANCE & POP-IN  (trade FPS vs visible popping)
+r_propsmaxdist 600 // Max prop draw distance (default 1200). Controls how far you see props
+r_size_cull_threshold 1.6 // remove obj/boxes/candles on the ground/trooper hp/etc far away (default 0.8), I play just fine on 1.75 so don't exceed 1.75, if you have problem with soul orb not showing at your prefered distance, lower the number.
+r_size_cull_threshold_shadow 1.0 // More aggressive shadow cull (default 0.2)
+r_farz 4500 // Far clipping plane override (default -1 = map-controlled, then this). Lower = more FPS + more popping. Vindicta players: try 5000-7000
+r_mapextents 4500 // Max map dimension for far clip (default 16384). Lower = sooner far-clip + popping. Raise if buildings pop
+sc_screen_size_lod_scale_override 0.000001 // triangle sinner Force lowest LOD on everything (default -1). Biggest LOD FPS gain
 
-r_citadel_depth_prepass_dynamic_objects false //was 0  maybe better use 1 to allow prepass to cull particles which are dynamic
-r_citadel_depth_prepass_cull_threshold	120 // devonly, cl	Default: 60
+//comment these outs if you want the shop portrait/ hero select/ dialogue player/ will lose FPS if you decide to do this
+citadel_portrait_world_renderer_off 1 // Turn off shop portrait hero renderer (devonly, default false)
+lb_enable_dynamic_lights 0 // Disable dynamic lights
+lb_enable_lights 0 // Disable ALL lights
+r_directlighting 0 // Disable direct lighting (cheat)
+lb_max_visible_barn_lights_override 1 // Cap visible barn lights (default -1)
 
-// citadel_unit_status_allies_see_thru_walls_max_distance "30" // <-- this is gameplay-impacting, but it might make things better, I'd imagine it's marginal (it affects those white see-through previews of other heroes in the match)
-citadel_unit_status_old_update_rate         "30"
+//Camera smoothing/wobble ¿ preference only, no FPS impact:
+citadel_camera_wobble_disable true // disable camera wobble
+citadel_camera_use_vmdl_flatten_horizontal true
+citadel_camera_use_vmdl_flatten_vertical true
 
-"r_citadel_disable_npr_lighting"  "false" //True to make lighting ass, save you just a bit more fps
+//Character ability decals
+//r_drawdecals 0 // Don't render decals at all, uncomment if you dont want to see lash slam, warden ult black box, etc
 
-// "r_fullscreen_gamma" "1.4" //recommended ppl to use this to make the game brighter, bigge number = darker (use again in console if game not bright, only work in fullscreen exclusive, try 2.1 then 1.4 to make it work i have 2 keys binded for this)
+//
+//
+//try not to edit the stuff below unless you know what youre doing
+//everything below has been optimized for the best possible performance without sacrificing visuals.
+//
+//
 
-"mat_colorcorrection" 1 // @change
-"sc_screen_size_lod_scale_override" "0.0001" //was -1 "There's holes in victor and paige at certain angles/sinners lights are little triangles"Comment out sc_screen_size_lod_scale_override or increase the value.
-"animgraph_enable_parallel_op_evaluation"	1	// was 1 Def: false Parallel AnimGraph operations // @thread
-"animgraph_enable_parallel_update"	1	        // Def: true Parallel animation update // @thread Default: true
-"animgraph_enable_parallel_preupdate"  1               // was 1 Def: false @change @thread default false Enables parallel processing for the pre-update phase of animation graphs, helping spread the load across more CPU cores // 
-r_threaded_client_shadow_manager 1 // @thread
-r_threaded_scene_object_update 1 // new @thread @here
-"anim_decode_forcewritealltransforms" "false" //Default: false<br>Force BatchAnimationDecode to write transformations for all bones
-r_threaded_renderables 1  // @thread they say it's not used
-r_threaded_shadow_clip 1 // @thread
-r_render_portals "1"
-r_max_portal_render_targets 	1
-phys_step_threaded 1 // Def: 1 // @thread
-"r_texture_stream_mip_bias" "4"
-"mat_disable_dynamic_shader_compile" "1"
-"r_low_latency" "2" //Force enabling this for kaiz only, Default: 1<br>NVIDIA Low Latency/AMD Anti-Lag 2 (0 = off, 1 = on, 2 = NV-only, on + boost)
-"phys_expensive_shape_threshold" "2" //was 6
-// "sc_max_framebuffer_copies_per_layer" "1" //no idea what this does ngl
-"r_particle_model_per_thread_count" "75" // was "48"
-r_meshlet_culling "1"                                                   // [NEW] Reduces draw call count
-r_hzb_occlusion "1"                                                     // [NEW] Reduces overdraw
-r_batch_draw_calls 0 // was "1"                                                  // [NEW] Reduces CPU â†’ GPU overhead
-r_visibility_framelag "1"                                               // [NEW] Improves frame stability
-r_wait_on_fence "0"
+// POST-PROCESSING
+//r_postprocess_enable 0 // Disable ALL post-processing. Uncomment if not using post-processing mods like Sunlock or you want the game to look grey to gain a bit more fps
+r_effects_bloom 0 // Disable bloom
+r_post_bloom 0 // Disable bloom post-pass (default false ¿ already off, reinforces)
+r_bloom_tent_filter_radius 0 // Zero bloom tent-filter radius (cheat, default 0 ¿ already off, reinforces)
+r_depth_of_field 0 // Disable depth of field (default true)
+r_citadel_depthoffield_enable 0 // Hard-disable DOF (default false ¿ already off, reinforces)
+r_citadel_upscaling 0 // Disable upscaling (0=off, default 4=DLSS/FSR). Keeps native res; reduces CPU post work. Uncomment if not using upscaling
+//mat_colorcorrection 0 // Disable color correction. Uncomment if not using post-processing mods like Sunlock to gain a bit more fps
+r_citadel_cloak_blur_amount 0 // Disable cloak/blur post-effect (cheat, default 0.01). Saves blur pass for cloaked units
+//mat_colcorrection_disableentities 1 //uncomment if you want grey lookin game to gain a bit more fps
 
+// DECALS
+r_character_decal_resolution 128 // Character decal texture 128px (default 1024) - 16x less VRAM
 
-cl_threaded_client_leaf_system 1 // was 1 @thread @change
-update_all_keyframed_in_spatial_partition_update "1"                    // [NEW] Updates keyframed entities within the spatial partition update
-always_perform_full_spatial_partition_update "0"                        // [NEW] Explicitly disables full spatial partition traversal (default = false)
+// SHADOWS
+r_citadel_shadow_quality 0 // Disable shadow quality (Citadel path)
+r_shadows 0 // Disable all shadow rendering (cheat)
+r_citadel_shadow_caching 0 // Disable shadow caching
+r_citadel_distancefield_shadows 0 // Disable distance-field soft shadows (ray-marched)
+sparseshadowtree_enable_rendering 0 // (already default false ¿ safe to reinforce)
+sparseshadowtree_disable_add_layers 1 // Exclude all SST-eligible geo from shadow rendering
+sparseshadowtree_disable_for_viewmodel 1 // (already default true ¿ safe to reinforce)
+lb_precomputed_shadowmap_enable 0 // Disable precomputed shadowmaps
+r_citadel_gpu_preview_baked_shadows 0 // Disable baked/preview shadow denoising
+r_citadel_gpu_preview_denoise 0 // Disable shadow denoiser (saves GPU passes)
+r_citadel_gpu_preview_denoise_shadow_passes 0 // Zero shadow denoise passes
+r_citadel_gpu_preview_denoise_passes 0 // Zero denoise passes
+// CSM (kcascade ashadow izmap) tweaks ¿ shadows disabled above, these reinforce:
+lb_csm_cascade_size_override 1 // CSM cascade 1px (default -1). Shadows off anyway
+lb_csm_draw_alpha_tested 0 // Don't draw alpha-tested into CSM (default true)
+lb_csm_draw_translucent 0 // Don't draw translucent into CSM (default true)
+lb_dynamic_shadow_resolution 0 // No dynamic shadow resolution adjustment (devonly)
+lb_dynamic_shadow_resolution_base 16 // 16px base (default 1024). Shadows off anyway
+lb_dynamic_shadow_penumbra 0 // Disable shadow penumbra (default true)
+lb_sun_csm_size_cull_threshold_texels 100 // Cull CSM objects at 100 texels (default 10)
+lb_barnlight_shadowmap_scale 0.5 // Halve barnlight shadowmap resolution (release, default 1)
+lb_enable_shadow_casting 0 // Disable all stationary/dynamic shadow casting (devonly)
+lb_timesliced_shadows_dynamic_size 0 // Disable timesliced shadow dynamic resizing (default true)
+sc_disable_spotlight_shadows 1 // Disable spotlight shadow rendering (cheat, default false)
+r_citadel_gpu_culling_shadows 1 // GPU-cull shadow views (default false). Harmless with shadows off
 
-sc_mesh_backface_culling "1"
-sc_instanced_mesh_enable "1"
-sc_instanced_mesh_gpu_culling "1"
-sc_aggregate_gpu_culling "1"
-r_allow_onesweep_gpusort "1"
-r_strip_invisible_during_sceneobject_update "1"
-
-r_texture_nonstreaming_load "1"                                         // [NEW] Immediate mip loading without streaming â€” reduces freezes
-r_texture_hookup_uses_threadpool "1"                                    // [NEW] Texture hookup via thread pool
-r_vulkan_sw_cmd_lists "1"                                               // [NEW] Vulkan software command lists  stable frame timing
-r_dx11_software_cmd_lists "1"                                           // [NEW] DX11 software command lists
-
-mat_disable_fancy_blending "1"
-mat_reducefillrate "1"
-animated_material_attributes "0"
-// r_texture_eager_eviction "0"
-
-// r_pipeline_stats_present_flush "0"
-// r_pipeline_stats_command_flush "0"
-
-// cl_phys_assume_fixed_tick_interval "false"                              // [NEW] Does not assume a fixed client tickrate â€” more accurate with unstable FPS
-// engine_allow_multiple_simulates_per_frame "false"                       // [NEW] Disables multiple tick simulation per frame (prevents overload at low FPS)
-cq_enable "true"                                                        // [NEW] Enables the custom queuing system â€” improves network stability
-cl_enable_eye_occlusion false
-sc_force_materials_batchable "true"                                     // [NEW] Forces materials to be batchable â€” reduces draw call count
-save_parallel "true"                                                    // [NEW] Parallel data saving
-// sc_max_framebuffer_copies_per_layer "0"
-
-// ================ Test Group 1 ================
-csm_cascade0_override_dist "0"
-csm_cascade1_override_dist "0"
-csm_cascade2_override_dist "0"
-csm_cascade3_override_dist "0"
-csm_max_dist_between_caster_and_receiver "0"
-csm_max_num_cascades_override "0"
-csm_max_shadow_dist_override  "1"
-csm_max_visible_dist "0"
-csm_res_override_0 "1"
-csm_res_override_1 "1"
-csm_res_override_2 "1"
-csm_res_override_3 "1"
-csm_viewmodel_shadows "false" 
+// FOG & ATMOSPHERICS
+r_enable_volume_fog 0 // Disable volume fog
+r_enable_gradient_fog 0 // Disable gradient fog
+r_enable_cubemap_fog 0 // Disable cubemap fog
+r_citadel_fog_quality 0 // Lowest fog quality
+r_citadel_enable_pano_world_blur 0 // Disable world-blur (DOF-style haze)
+fog_enable 0 // Disable fog entirely (cheat)
+fog_enableskybox 0 // Disable skybox fog (cheat)
+volume_fog_density_scale 0 // Zero volume fog density (cheat)
+volume_fog_enable_jitter 0 // Disable fog jitter sampling (cheat)
+volume_fog_temporal_filter 0 // Disable fog temporal filter (devonly)
+volume_fog_intermediate_textures_hdr 0 // Skip HDR ziak intermediate fog textures (devonly, default true). VRAM saver; fog disabled anyway
+r_citadel_distancefield_blur 0 // Disable distance-field blur (background blur)
+r_drawskybox 0
+r_draw3dskybox 0
+r_monitor_3dskybox 0
 
 
-snd_steamaudio_reverb_order_rendering       "0"
-cl_enable_eye_occlusion                     "false"
-	
-// =============================================================== //
-// =============================================================== //
-// =============================================================== //
-// =============================================================== //
-// =============================================================== //
+// LIGHTING
+r_multiscattering 0
+r_citadel_disable_npr_lighting 1 // ~1 extra FPS but game looks terrible. Uncomment if you don't mind (devonly)
+r_arealights 0 // Disable area lights
+r_directional_lightmaps 0 // Disable directional lightmaps
+//r_lightmap_bicubic_filtering 0 // Bilinear lightmap filtering instead of bicubic
+r_lightmap_size 1 // 1px lightmap max (default 65536). Lightmaps cheap/disabled anyway
+r_lightmap_size_directional_irradiance 0 // 0px directional irradiance (default -1 = use r_lightmap_size)
+r_light_flickering_enabled 0 // Disable dynamic light flicker (devonly, default true)
+r_rendersun 0 // Disable sun lighting (cheat)
+lb_ssss_samples 1 // Disable subsurface scattering on characters (default 11 samples). Big GPU saver
+mat_max_lighting_complexity 0 // Cap lighting complexity at cheapest (cheat, default 8)
+//r_cubemap_normalization 0 // Skip cubemap normalization pass (devonly, default true). Minor GPU saver
+r_dashboard_render_quality 0 // Lower dashboard render quality (devonly, default true)
+mat_async_shader_load 1 // Async shader compile load (release, default false). Reduces shader-compile stutter
+r_environment_map_roughness_range "0.01 0.01" // Fade region for envmap sampling (default "0.2 0.3"). Rougher values skip envmaps; 0.01 0.01 = basically turn off map reflections
+
+
+// SSAO & AMBIENT OCCLUSION
+r_ssao 0 // Disable SSAO
+r_citadel_ssao_quality 0 // Lowest SSAO quality (off)
+r_ssao_blur 0 // Disable SSAO blur pass
+r_citadel_distancefield_ao_quality 0 // Distance-field AO off (already default 0 ¿ reinforces)
+r_citadel_ssao_thin_occluder_compensation 0 // Disable thin occluder AO compensation (default 0.5)
+r_citadel_sun_shadow_slope_scale_depth_bias 0 // Zero shadow slope bias (default 3.54). Cleaner with shadows off
 
 
 
-// ================ CORE QUALITY ================
-"gpu_level" "1"                     // Minimum Shader Details Level 0= high
-"cpu_level" "1"                     // Minimum Effect Details Level
-"mat_set_shader_quality" "0"
+// DISTANCE FIELD (major GPU subsystem)
+r_distancefield_enable 0 // Disable entire distance-field subsystem (default true). Major GPU saver - kills DF AO/blur/shadows
+r_citadel_distancefield_farfield_enable 0 // Disable DF far-field trace pass (devonly, default true)
+r_citadel_distancefield_down_sample 0 // DF downsample 0 (default 1). Reinforces DF shutoff
 
-// ================ FOV ================
-//"r_aspectratio" "2.15"              // [ADJUST] FOV control: 1.33=70fov | 1.56=75fov | 1.75=80fov | 2.0=85fov | 2.15=90fov | 2.49=100fov | 3.0=110fov | 3.5=120fov
 
-// ================ LIGHTING & SHADOWS ================
-"r_directlighting" "false"
-"r_ssao" "false"                        // Disable ambient occlusion
-"r_shadows" "0"                     // [FPS IMPACT] 0=Off (max FPS) | 1=On (shadows enabled)
-"r_rendersun" "0"
-"lb_enable_shadow_casting" "0"      // [FPS IMPACT] 0=Off (shadows disabled, +FPS) | 1=On (shadow casting enabled)
-"lb_csm_draw_alpha_tested" "0"
-"lb_csm_draw_translucent" "0"
-"lb_barnlight_shadowmap_scale" "0.01" //default 0.5
-"lb_csm_cascade_size_override" "0.25" //was 1
-"lb_dynamic_shadow_resolution_quantization" "32" //64
-"lb_csm_override_staticgeo_cascades_value" "0"
-"lb_csm_receiver_plane_depth_bias" "0.00002"
-"lb_csm_receiver_plane_depth_bias_transmissive_backface" "0.0002"
-"lb_sun_csm_size_cull_threshold_texels" "30"
-"lb_dynamic_shadow_resolution_base" "32"
-"lb_enable_fog_mixed_shadows" "0"
-"r_citadel_sun_shadow_slope_scale_depth_bias" "1.0" //was 1
-"r_lightmap_size_directional_irradiance" "0" //was 4
-"r_size_cull_threshold_shadow" "200" //Default: 100<br>Threshold of shadow map size percentage below which objects get culled
-"csm_max_shadow_dist_override" "1500"
-"sc_cache_envmap_lpv_lookup" "false" //was true
-"cl_retire_low_priority_lights" "1"
-"sc_disable_spotlight_shadows" "1"
-"sc_disable_shadow_materials" "1"
-"cl_globallight_shadow_mode" "0"
-"lb_enable_dynamic_lights" "0"
-"lb_enable_lights" "0" //was 1
-"lb_enable_stationary_lights" "0"         // Disable stationary lights
-"lb_max_visible_barn_lights_override" "1"
-//"lb_max_visible_envmaps_override" "4" //default 4 DO NOT CHANGE OR IT BREAKS GAME
-"lb_ssss_samples" "0"
-//"r_multiscattering" "0"                   // Disable multiscattering (only works with shadows disable)
+// PARTICLES & EFFECTS (big CPU saver)
+r_particle_max_detail_level 0 // Only spawn lowest-detail particle systems (default -1)
+r_particle_max_draw_distance 300000 // Reduce particle draw distance (default 1e6) oh yeah this one also cull the trooper hp bar for some reason
+r_particle_max_size_cull 256 // Lower threshold before particles skip culling (default 0 = no cull)
 
-// ================ SPARSE SHADOW TREE ================
-"sparseshadowtree_enable_rendering" "0"
-"sparseshadowtree_disable_for_viewmodel" "1"
+r_particle_cables_render 1 // Skip rendering cable/rope particle geometry (default 0? keep 1 = render minimal)
+r_particle_cables_cast_shadows 0 // Cable particles don't cast shadows (default 1)
+r_particle_batch_collections 1 // Batch particle collections (devonly, default false). Fewer draw calls
 
-// ================ DISTANCE FIELD ================
-"r_citadel_distancefield_farfield_enable" "false"
-"r_citadel_npr_outlines_max_dist" "600"
+//r_particle_min_timestep 0.00241 // Min particle sim timestep (default 0). Throttle particle sim frequency slightly (thanks sqooky)
+r_particle_skip_postsim 1 // Skip particle post-sim step (devonly, default false). CPU saver
+r_physics_particle_op_spawn_scale 0 // Zero physics particle op spawn scale (devonly, default 1). Fewer physics-particle interactions
+r_particle_fixedrandomseeds 1 // Use fixed random seeds for particles (devonly, default false). Deterministic = cacheable, minor CPU saver
+cl_particle_fallback_base 1 // Enable fallback to cheaper particle FX under load (default 0)
+cl_particle_fallback_multiplier 2 // More aggressively use cheap particle fallbacks (default 0)
+cl_particle_sim_fallback_threshold_ms 1 // Lower threshold before fallback (default 6)
+cl_particle_sim_fallback_base_multiplier 10 // More aggressive fallback once over threshold (default 5)
+cl_max_particle_pvs_aabb_edge_length 50 // Cull particle systems outside smaller PVS AABB (default 100)
+cl_particle_batch_mode 1 // Batch particle processing (default 1 ¿ reinforces)
+cl_impacteffects 0 // Disable client impact effects (bullet hit FX) (devonly)
+cl_show_splashes 0 // Disable water/impact splash particles (devonly)
+r_citadel_screenspace_particles_full_res 0 // Screen-space particles at half-res (default true)
+particle_cluster_nodraw 1 // Don't draw particle clusters (devonly sv/cl/rep, default false). CPU saver
+particle_cluster_use_collision_hulls false // Disable particle collision hulls (default true). Fewer collision checks
+r_RainParticleDensity 0 // Disable rain particles (devonly, default 1)
+fx_drawmetalspark 0 // Disable metal-spark effects on bullet hits (devonly, default 1)
+func_break_max_pieces 0 // No breakable-prop debris pieces (sv/a/rep, default 15)
+props_break_max_pieces_perframe 1 // Fewer breakable prop pieces per frame (default 16)
+r_impacts_alt_orientation 0 // Simplify impact orientation (minor)
+//violence_ablood kaiz // Disable alien blood particles (a, default true). CPU saver on damage events
+violence_agibs 0 // Disable alien gib entities (default true)
+violence_hblood 0 // Disable human blood particles
+violence_hgibs 0 // Disable human gib entities
 
-// ================ FOG & ATMOSPHERE ================
-"r_enable_volume_fog" "0"
-"r_enable_gradient_fog" "0"
-"r_enable_cubemap_fog" "0"
-"volume_fog_intermediate_textures_hdr" "0"
 
-// ================ SKY & ENVIRONMENT ================
-"r_draw3dskybox" "0"
-"r_drawskybox" "1"                  // Set to 0 to disable skybox
-"r_monitor_3dskybox" "0"
-"r_world_wind_strength" "0"
-"sv_waterdist" "0"
+// GRASS & FOLIAGE
+r_grass_quality 0 // Disable grass (0=Off)
+r_grass_allow_flattening 0 // Disable grass flattening simulation
+r_grass_vertex_lighting 0 // Disable per-vertex grass lighting (already default 0 ¿ reinforces)
+r_grass_start_fade 0 // Fade out grass at 0 distance (default 2000). Grass invisible
+r_grass_end_fade 0 // End grass fade at 0 (default 3000). Grass invisible
+sc_clutter_enable 0 // Disable scene clutter (rocks, debris, small props)
+r_world_wind_strength 0 // kDisable world wind (stops grass/tree vertex animation)
+r_world_wind_frequency_grass 0 // Zero grass wind animationaiz
+r_world_wind_frequency_trees 0 // Zero tree wind animation
 
-// ================ SSAO ================
-"r_citadel_ssao_bent_normals" "false"
-"r_citadel_ssao_denoise_passes" "0"
-"r_citadel_ssao_quality" "0"
-"r_citadel_ssao_radius" "0"
-"r_citadel_ssao_thin_occluder_compensation" "0"
 
-// ================ PARTICLE SYSTEM ================
-"r_particle_max_detail_level" "1 "//was 0
-"r_particle_cables_cast_shadows" "0"
-"r_RainParticleDensity" "0"
-"r_physics_particle_op_spawn_scale" "0"
-"r_particle_max_size_cull" "1200" //was 800 Particle systems larger than this in every dimension skip culling to save CPU.  They will be drawn anyway
-"particle_cluster_nodraw" "1"
-"r_particle_mixed_resolution_viewstart" "800"
-"r_particle_max_draw_distance" "300000" // Lower = less particle range, more FPS, dont go below this value it doesnt draw trooper hp bar,
-"r_particle_model_new8" "0"
-"cl_show_splashes" "0"
-"r_particle_skip_postsim" "1"
-"r_limit_particle_job_duration" "1"
-"cl_particle_sim_fallback_threshold_ms" "0" // [ADJUST] Lower = more aggressive fallback to simple particles (higher FPS, less detail)
-"cl_particle_fallback_base" "10"
-"cl_particle_fallback_multiplier" "10" //was 10
-"cl_particle_sim_fallback_base_multiplier" "100" //default 10
-"r_particle_min_timestep" "0.001"
+// HAIR  p sure those don't work but might aswell keep it for organization sakes
+r_render_hair 0 // Don't render hair ¿ bald models (cheat)
+r_hair_ao 0 // Disable hair AO
+r_hair_indirect_transmittance 0 // Disable hair indirect light transmission
+r_hair_shadowtile 0 // Disable hair shadow tiling
+r_hair_wind_motion_scale 0 // Zero hair wind animation
+r_hair_wind_noise 0 // Disable hair wind noise
+r_force_thick_hair 0 // Don't force thick hair (cheaper)
 
-// ================ PHYSICS & CLOTH ================
-"cloth_update" "1"                   // [FPS IMPACT] 0=Off (cosmetic only, +FPS) | 1=On (cloth physics enabled)
-"cloth_sim_on_tick" "0"
-"presettle_cloth_iterations" "0" //default 3
-"pred_cloth_pos_max" "0"           // Reduce cloth prediction was 1
-"pred_cloth_pos_multiplier" "0" //was 0.3
-"pred_cloth_pos_strength" "0" //was 0.1
-"pred_cloth_rot_high" "0" //was 0.05
-"pred_cloth_rot_low" "0" //was 0.005
-"pred_cloth_rot_multiplier" "0" //was 0.2 changing these values does fucking nothing
-"cl_phys_timescale" "1"              // [FPS IMPACT] 0=Disable physics (max FPS) | 1=Normal physics | Lower = slower physics, less CPU
-"cl_fasttempentcollision" "999999" //test Temp Entities" are things like shell casings hitting the floor. Increasing this number usually tells the engine to skip collision checks for them entirely or expire them instantly to avoid physics costs.
 
-"phys_threaded_cloth_bone_update" "1"
-"phys_threaded_kinematic_bone_update" "1"
-"phys_threaded_transform_update" "1"
+// MODEL LOD, GEOMETRY & CULLING
+citadel_player_model_force_highest_lod false
 
-// ================ RAGDOLL ================
-"cl_ragdoll_limit" "0"              // Set it on console if ragdoll still lingers longer
-"ragdoll_parallel_pose_control" "1"
+skeleton_instance_lod_optimization 1 // Compute LOD mask internally (cheaper bone LOD, default false)
+r_morphing_enabled 0 // Disable vertex morph targets / facial expressions (cheat)
+r_smooth_morph_normals 0 // Disable smooth morph normals (cheaper)
+scene_clientflex 0 // Disable client-side flex (facial) animation (default true)
+cl_enable_eye_occlusion 0 // Disable eye occlusion queries (default true)
+enable_boneflex 0 // Disable bone flex ¿ skeletal vertex deformation (cl, a ¿ works live)
+cloth_sim_on_tick 0 // Disable per-tick cloth simulation (devonly)
+//cloth_update 0 // Disable cloth update altogether (devonly) you can use this if you use mods that remove character cloaks/coats/etc
+r_strip_invisible_during_sceneobject_update 1 // Strip invisible objects during scene update (devonly, default false). CPU saver
+// Instanced mesh LOD/cull (trees, rocks, props):
+sc_instanced_mesh_lod_bias 3 // Force lower LOD on instanced meshes (devonly, default 1.25)
+sc_instanced_mesh_size_cull_bias 3 // More aggressive size cull on instanced meshes (devonly, default 1.5)
+sc_instanced_mesh_size_cull_bias_shadow 10 // Shadow size cull bias (default 2). Shadows off anyway
+sc_instanced_mesh_motion_vectors 0 // Disable motion vectors for instanced meshes (devonly, default true). No TAA = no need
+sc_instanced_mesh_opaque_fade 0 // Disable opaque fade for instanced meshes (devonly, default true). Removes fade passes
+sc_allow_dithered_lod 0 // Disable dithered LOD transitions (devonly, default true). No dithering work
+sc_fade_distance_scale_override 100 // LOD fade distance scale (cheat, default -1). Tighter fade
+sc_force_materials_batchable 1 // Force materials to be batchable (cheat, default false). Fewer draw calls
 
-// ================ MODEL & DECAL OPTIMIZATIONS ================
-"r_drawmodeldecals" "0" //does not exist in master convar
-"r_character_decal_resolution" "0.01" //default 1
-"r_decals" "1"                  // im p sure valve killed this command [ADJUST] Max decals visible: 1= only 1 bullet hole(max FPS) | 16=default
-"r_propsmaxdist" "600"
-"props_break_max_pieces_perframe" "2" 
-"r_citadel_screenspace_particles_full_res" "0"
-"r_citadel_gpu_culling_shadows" "1"
-"skeleton_instance_lod_optimization" "1"
-"r_size_cull_threshold" "1.2" //was 1.2, 5 is too aggressive
-"r_hair_ao" "0"
-"r_render_hair" "0"                   // doesnt work [FPS IMPACT] 0=Off (max FPS boost, bald heroes) | 1=On (hair rendered)
-"r_haircull_percent" "100"
-"ik_final_fixup_enable" "0"
-"ik_fabrik_align_chain" "0"
-"cl_impacteffects" "0"
-"enable_boneflex" "false"            // cloth flexing
-"cl_eye_yaw_multiplier" "0"
 
-// ================ LOD & CULLING ================
-"sc_instanced_mesh_lod_bias" "15"     // [FPS IMPACT] Higher = lower quality models, more FPS | 0=High quality | 10=Low quality
-"sc_instanced_mesh_lod_bias_shadow" "10" // Bias for LOD selection of instanced meshes in shadowmaps
-"sc_instanced_mesh_motion_vectors" "0" // Set 1 if you use motion blur
-"sc_instanced_mesh_size_cull_bias" "10" // Bias for size culling of instanced meshes
-"sc_instanced_mesh_size_cull_bias_shadow" "10" // Bias for size culling instanced meshes in shadowmaps
-"sc_fade_distance_scale_override" "180"
-"sc_clutter_enable" "false"                   // [FPS IMPACT] 0=No debris/props (max FPS) | 1=Props visible (immersive)
-"sc_aggregate_bvh_threshold" "16"         // Lower BVH threshold (default: 128)
-"sc_layer_batch_threshold" "16"           // Lower batch threshold (default: 128)
-"sc_layer_batch_threshold_fullsort" "20" //default 80
+// RAGDOLLS, LIGHTS & CLIENT THREADING ziak
+r_citadel_disable_particle_lights 1
+cl_disable_ragdolls 1 // Completely disable ragdolls (cheat, default false)
+cl_ragdoll_default_scale 0 // Scale ragdoll to 0 (devonly, default 1)
+cl_ragdoll_limit 0 // No client ragdolls (default 20). Dead units vanish instantly
+//g_ragdoll_maxcount 0 // Max ragdoll count 0 (default 5, devonly sv/cl/rep)
+g_ragdoll_important_maxcount 0 // No important ragdolls (default 2, devonly sv/cl/rep)
 
-// ================ ROPE PHYSICS ================
-"rope_collide" "0"
-"rope_subdiv" "0"
-"rope_wind_dist" "0"
-"rope_smooth_enlarge" "0"
-"rope_smooth_maxalpha" "0"
-"rope_smooth_maxalphawidth" "0"
-"rope_smooth_minalpha" "0"
-"rope_smooth_minwidth" "0"
-"r_ropetranslucent" "0"
-"r_drawropes" "0"
+cl_retire_low_priority_lights 1 // Replace low-priority dlights with high-priority ones (default false)
+cl_batch_entity_list_ops_during_latch 1 // Batch entity list adds/removes to avoid mutex contention (default false)
+rope_collide 0 // Disable rope world collision (devonly cl, default 1). CPU saver; ropes not rendered anyway
+//phys_threaded_cloth_bone_update 1 // zThreaded cloth-bone update (devonly sv/cl/rep, default false). [SV] may override iak
+//phys_threaded_kinematic_bone_update 1 // Threaded kinematic bone update (devonly sv/cl/rep, default false). [SV] may override
+//phys_threaded_kaiz_transform_update 1 // Threaded transform update (devonly sv/cl/rep, default false). [SV] may override
+phys_cull_internal_mesh_contacts 1 // Cull internal mesh contacts (devonly rep, default false)
+cl_simulate_dormant_entities 0 // Don't simulate dormant entities (default? devonly). CPU saver
+cl_interp_parallel 1 // Run interpolation in parallel for entities with no children (devonly, default false)
 
-// ================ TERRAIN & FOLIAGE ================
-"r_grass_quality" "0"
-"r_grass_start_fade" "0"
-"r_grass_end_fade" "0"
 
-// ================ UI & HUD ================
-"panorama_disable_box_shadow" "0"
-"r_dashboard_render_quality" "0"
-"closecaption" "false"
-"citadel_hud_objective_health_enabled" "2"  // [ADJUST] Objective health display: 0=Off | 1=Shrines only | 2=T1/T2 Towers | 3=Barracks
-"citadel_boss_glow_disabled" "1"
-"citadel_damage_offscreen_indicator_disabled" "1" // Set 1 to disable
-"citadel_portrait_world_renderer_off" "true" // Set true to disable hero hud
-"panorama_use_new_occlusion_invalidation" "1"
-"panorama_temp_comp_layer_min_dimension" "128"
-"panorama_max_overlay_fps" "15"
-"panorama_max_fps" "15"               // [ADJUST] UI FPS cap - 0=Unlimited (smooth UI) | 30/60=Standard | Higher = smoother HUD but more CPU
-"panorama_async_compute_mipgen" "1"
-"citadel_show_new_damage_feedback_numbers" "0" // Set 1 to enable
-"hud_free_cursor" "0"                // Reduces UI input delay in minimap/spectator modes (not sure if this is true)
-"citadel_camera_soft_collision" "0"
-"citadel_camera_wobble_disable" "1"
-"citadel_unit_status_use_new" "0"
-"mm_idle_show_warning_at_s" "999"   // How many seconds to wait before showing the idle warning dialog
-"citadel_hideout_ball_show_juggle_count" "1"
-"citadel_hideout_ball_show_juggle_fx" "1"
+// TEXTURE STREAMING & QUALITY
+r_texture_lod_scale 2 // Bias textures to lower mips ¿ blurrier, less VRAM (cheat)
+r_fallback_texture_lod_scale 8 // Fallback geo uses 8x lower mip (default 2) (cheat)
+r_texture_stream_max_resolution 1 // Cap texture resolution at 512px (default unlimited)
+r_texturefilteringquality 0 // Bilinear filtering (cheapest)
+//r_texture_pool_size 800 // Halve texture pool (default 1600 MB)
+//r_max_texture_pool_size 800 // Match cap
+r_citadel_fsr_enable_mip_bias 0 // Disable FSR mip bias (avoids sharper mip loading, default true)
+// r_texture_eager_eviction 1 // Eagerly evict unused textures (lower VRAM). Uncomment to enable
+v8_maximum_heap_size_mb 1024 //  
+vulkan_batch_size 1000 // Larger Vulkan draw-call batches, fewer CPU submissions (devonly, default 500)
 
-// ================ NETWORK & PREDICTION ================
-"cl_prediction_savedata_postentitypacketreceived" "1"
-"r_frame_sync_enable" "0" //was 0
-//"cl_clock_buffer_ticks" "0"          // Testing set 1 to smooth over packet loss
-"cl_async_usercmd_send" "true"
-//"cl_smooth" "0"                      // [ADJUST] 0=No smoothing (lower input lag) | 1=Smoothing enabled (may add delay)
+
+// ROPES & TRACERS
+r_drawropes 0 // Don't render ropes/cables (cheat)
+r_ropetranslucent 0 // Disable translucent rope rendering
+
+
+// RENDERING PIPELINE
+r_citadel_antialiasing 0 // Disable AA (default 1)
+vis_sunlight_enable 0 // Use sky PVS instead of sunlight PVS (cheat, default true). Less PVS work
+r_citadel_clip_sphere_min_opacity 0 // Zero clip-sphere opacity (cheat, default 0.4). Removes clip-sphere see-thru rendering
+
+
+// FRAME RATE LIMITS & ENGINE SLEEP
+fps_max 0 // Uncap FPS (0=off, default 400). Set monitor_hz*1.1 to cap
+fps_max_ui 60 // Cap UI/menu FPS at 60 (default 120)
+fps_max_tools 60 // Cap tools-mode FPS (default 120)
+engine_no_focus_sleep 0 // Don't sleep when window loses focus (default 20). Mines CPU alt-tabbed; set 10 if you prefer
+engine_low_latency_sleep_after_client_tick 1 // Move low-latency sleep after client tick (release, default false). Better latency alignment
+
+
+// AUDIO (reduce audio CPU) K
+//snd_ziak_occlusion_bounces 0 // Disable sound occlusion ray bounces (cheat)
+//snd_occlusion_rays 0 // Zero sound occlusion rays (cheat)
+//snd_steamaudio_load_occlusion_data 0 // Skip loading baked occlusion data we disabled (devonly, default true). Saves load time/memory
+//snd_diffusor_simd 1 // Enable SIMD for diffusor audio processor (devonly, default false). Minor audio CPU saver
+//snd_mixahead 0.05 // 50ms audio mix buffer (default 0.001). 0.001 = lowest latency but more CPU; 0.05 adds 50ms latency, saves CPU. Use 0.001 if you have a good CPU
+//audio_enable_vmix_mastering 0 // Disable mastering DSP (cheat, default true). ¿ May cause audio glitches ¿ test before keeping
+
+
+// NETWORKING (reduce prediction CPU) A
+// cl_interp_hermite 0 // Disable hermite interpolation (cheaper, slightly jerkier). ¿ User notes: test before changing
+// net_skip_redundant_change_callbacks 1 // Skip redundant netvar change callbacks (devonly cl, default false). ¿ User notes: test before changing
+citadel_use_pvs_for_players 1 // Use PVS for players (devonly sv, default false). Less entity visibility work. [SV]
+
+
+// PANO WORLD / UI  (menu/overlay render cost) I
+panorama_disable_blur 1 // Disable UI blur (devonly, default false). Removes blur GPU passes in menus
+panorama_disable_box_shadow 1 // Disable UI box shadows (devonly, default false)
+panorama_max_fps 30 // Cap Panorama menu FPS at 30 (devonly, default 120). CPU save in menus
+panorama_max_overlay_fps 30 // Cap overlay UI FPS at 30 (devonly, default 60)
+//panorama_worldpanel_update_culling 1 // Cull updates for off-screen in-world UI panels (devonly cl, default false) could help with perf, need test
+
+
+// MISC QUALITY KNOBS  (glow, HUD, damage numbers) Z
+"citadel_trooper_outline_enabled" "true"
+citadel_video_preset 0 // Lowest video preset (default 3)
+mem_level 1 // Low memory level (default 2)
+//r_citadel_npr_outlines 0918 // Disable NPR cartoon character outlines (cheat)
+// r_citadel_glow_health_bars 0 // Disable glow health bars. ¿ Makes health bars invisible through walls ¿ gameplay readability hit
+citadel_boss_glow_disabled 1 // Disable boss glow (release, default false)
+citadel_trooper_glow_disabled false // Disable enemy trooper glow (release, default false)
+//citadel_in_world_item_panel_dpi 0.5 // In-world item panel texture scale (default 2) - 4x less VRAM
+citadel_hud_objective_health_idle_timeout 0 // Hide objective health HUD immediately (default 7)
+citadel_damage_offscreen_indicator_disabled 1 // (default true ¿ reinforces) disable to see minion hp thru wall
+mat_set_shader_quality 0 // Force shader quality low (devonly). ¿ May force shader recompiles; test first
+panorama_allow_transitions 0
+r_citadel_npr_force_solid_outline 1
+
+// LIGHTING EXTREME 
+lb_enable_stationary_lights 0 // Disable stationary lights
+lb_enable_sunlight 0 // Disable sunlight (reinforces r_rendersun 0)
+lb_enable_baked_shadows 1 // Use baked shadows (lighter on rendering)
+lb_enable_fog_mixed_shadows 0 // Disable fog-mixed shadows
+lb_mixed_shadows 0 // Disable mixed shadows (default true)
+lb_max_visible_envmaps_override -1 // Cap envmap reflections (default -1)
+
+//old cvars that probably still works
+animated_material_attributes 0
+"citadel_camera_parrot_smoothing_rate" "0"
+"citadel_npc_force_animate_every_tick" "0"
+//citadel_visibility_queue_rate 4 //use 2
+cl_globallight_shadow_mode 0
+"cl_glow_brightness" "0"
 "cl_smoothtime" "0.01"
-"cl_smooth_draw_debug" "0"
-"cl_interp_parallel" "1"
-"cl_parallel_readpacketentities" "1"
-"cl_parallel_readpacketentities_threshold" "2"
-"net_async_clientconnect" "1"
-"engine_max_ticks_to_simulate" "33"
-
-// ================ AI OPTIMIZATIONS ================
-"ai_strong_optimizations_no_checkstand" "1"
-"ai_expression_optimization" "1"
-
-// ================ AUDIO ================
-"audio_enable_vmix_mastering" "0"     // [FPS IMPACT] 0=Off (saves CPU, +FPS) | 1=On (audio mastering enabled)"
-"dsp_volume" "0"                    // idk
-"snd_occlusion_bounces" "0"
-"snd_steamaudio_num_threads" "4"     // [ADJUST] Audio thread count - 1=Low CPU usage | Higher = better audio quality, more CPU By default, it might only use 1 thread. Increasing this allows the heavy sound math to spread out, preventing it from stalling the main game loop during loud teamfights
-"snd_mix_async" "1"
-"soundsystem_update_async" "1"
-
-// ================ TEXTURE STREAMING ================
-"r_texture_pool_size" "256"           // [ADJUST] VRAM usage in MB - Lower = less VRAM used, may cause texture pop-in | 512-1024 range
-"r_texture_stream_mip_bias" "4"         // [FPS IMPACT] Higher = blurrier textures, more FPS | 0=High quality | 2=Balanced | 4=Low quality
-"r_texture_lod_scale" "4"               // [FPS IMPACT] 0=High quality (sharp) | 2=Medium | 4=Low quality (blurry, max FPS)
-"r_fallback_texture_lod_scale" "4"
-"r_texture_budget_update_period" "0.5" // Faster texture streaming adjustment 0.05
-"r_texture_pool_reduce_rate" "512"
-
-// ================ MEMORY BUDGET ================
-"r_texture_budget_dynamic" "1"          // Dynamic texture budget adjustment
-"r_texture_budget_threshold" "0.8"
-
-// ================ SHADER & RENDERING ================
-"mat_async_shader_load" "1"
-"r_renderdoc_auto_shader_pdbs" "0"
-"sc_hdr_enabled_override" "0"
-"r_texturefilteringquality" "0"
-"r_max_portal_render_targets" "2"   // Set how many amount to render portals
-"mat_colcorrection_disableentities" "0" // Disable map color-correction entities
-r_citadel_disable_npr_lighting true
-"r_citadel_npr_outlines" "false"
-
-// test
-"cl_physics_highlight_active" "0" //Turns on the absbox for all active physics objects.<br>  0 : un-highlight.<br>
-"phys_highlight_expensive_objects_strength" "0" //Default: 0.02<br>Highlight expensive physics objects strength, no need since expensive obj is disabled by default
-"r_citadel_shadowdb" "256" //Default: 2048<br>
-"r_citadel_shadow_quality" "0" //Default: 1<br>Shadow Quality
-"r_effects_bloom" "false" //Default: true<br>
-"r_citadel_glow_health_bars" "false" //default true
-"r_citadel_enable_pano_world_blur" "false" //Default: true<br>Enable world-blur style
-"r_depth_of_field" "false" //default true
-"r_directional_lightmaps" "false" //default true
-"r_citadel_distancefield_blur" "false" //Default: true<br>Enable/Disable distance field blur
-"r_citadel_distancefield_shadows" "false" //Default: true<br>
-"mat_max_lighting_complexity" "1" //default 8
-"r_muzzleflashbrightness" "0.01" //default 0.4 idk if this does anything
-"r_particle_cables_render" "true" //default true break lash ult do not disable
-"r_postprocess_enable" "false" //default true
-"lb_dynamic_shadow_resolution" "false" //default true
-"cl_glow_brightness" "0" //default 1
-"r_distancefield_enable" "false" //default true Graphics/Enable Distance Field rendering
-"lb_enable_sunlight" "false" //Default: true<br>SceneSystem/LightBinner/Enable Sunlight
-"citadel_trooper_friendly_glow_disabled" "true" //was false doesnt work btw
-"cl_input_enable_raw_keyboard" "true" //Default: false<br>Enable raw keyboard input
-"r_environment_map_roughness_range" "0.01" //Default: 0.2 0.3<br>Fade region for sampling environment maps on lightmapped nonmetals. Smoother values than the first param sample envmaps. Rougher values than the second sample only lightmap SH. r_environment_map_roughness_range 1 1 to always sample envmaps for comparison. BASICALLY TURN OFF REFLECTIONS ON MAP I THINK
-"lb_cubemap_normalization_max" "1" //Default: 32<br>
-"lb_cubemap_normalization_roughness_begin" "0.01" //Default: 0.1<br>
-"thumper_use_plane_reflection" "false" //Default: true<br>
-"cl_ragdoll_default_scale" "0" //default 1 doesnt matter since ragdoll disabled
-"sc_instanced_mesh_mesh_shader" "false" //default true Toggles mesh shader rendering for instanced meshes
-
-"r_citadel_disable_npr_lighting" "false" //True to make lighting ass, save you just a bit more fps
-
-"r_fullscreen_gamma" "1.4" //recommended ppl to use this to make the game brighter, bigge number = darker (use again in console if game not bright, only work in fullscreen exclusive, try 2.1 then 1.4 to make it work i have 2 keys binded for this)
-
-"mat_colorcorrection" "0"
-"panorama_allow_transitions" "false" //default true turns off UI anim (shop,etc)
-"panorama_disable_blur" "true" //disable ui blur
-//"r_citadel_upscaling" "0" //Default: 4<br> doesnt do anything
-"citadel_trooper_glow_disabled" "true"
-
-"lb_mixed_shadows" "false"
-"r_arealights" "false" //was true
-"r_citadel_antialiasing" "0" //default 1
-"r_character_decal_monitor_render_res" "64" //Default: 512<br>
-"r_citadel_depthoffield_enable" "false"
-"mat_viewportscale" "0.01" //was 1 this controls LOD on everything except trees and bushes (good) for some reason
-"fx_drawmetalspark" "false" //Default: true<br>Draw metal spark effects.
-"r_mapextents" "4500" //Default: 16384<br>Set the max dimension for the map.  This determines the far clipping plane, set to higher number if no like popping building
-"r_citadel_npr_force_solid_outline" "false" //default false
-"r_dopixelvisibility" "true" //default true enables or disables pixel visibility calculations, which can affect performance and visibility checks within the game.
-"citadel_player_outline_enemies" "false" //turn off enemy outline DOES NOT BREAK BACKSTABBER OR PING THRU WALL
-"sc_screen_size_lod_scale_override" "0.001" //was -1
-"mat_colorcorrection" "0"
-"r_farz" "6000" //default -1 far clipping plane, same as r_mapextents but this affect another thing that i dont understand yet, it gives fps though
-"cl_disable_ragdolls" "true"
-//"citadel_player_glow_disabled" "true" //default false, breaks backstabber
-"citadel_trooper_outline_enabled" "false" //turn off trooper outline
-
-"citadel_hideout_enable_testing_tools" "true" //default false doesnt work
-
-"r_light_sensitivity_mode" "true"
-"sv_pvs_max_distance" "2800" //default 4000, unrender things(boxes, creeps, objs,etc) behind walls or out of viewing distance, does not affect player model.
-"sv_hide_ent_in_pvs" "1"
-"sv_remove_ent_from_pvs" "1" //default 0 remove entities from potential view something, basically culling objs outside of view
-
-"phys_cull_internal_mesh_contacts" "true" //default false
-"citadel_use_pvs_for_players" "true" //default false, culls players when out of view
-"r_particle_max_texture_layers" "3" //was -1
-
-"r_citadel_distancefield_down_sample" "6" //default 1
-
-"ai_gather_conditions_async" "true" //default false
-"enable_priority_boost" "1" 
-
-"update_voices_low_priority" "true" //default false
-"animgraph_enable_parallel_preupdate" "true" //default false Enables parallel processing for the pre-update phase of animation graphs, helping spread the load across more CPU cores
-"anim_decode_forcewritealltransforms" "true" //Default: false<br>Force BatchAnimationDecode to write transformations for all bones
-//"net_skip_redundant_change_callbacks" "true" //default false im p sure this keep pulling up report screen for some reason
-"animgraph_footlock_enabled" "false"
-"r_morphing_enabled" "false" 
-"r_smooth_morph_normals" "0"
-
-"animgraph_slowdownonslopes_enabled" "false"
-"cl_simulate_dormant_entities" "false"
-//"engine_allow_multiple_simulates_per_frame" "false" //default false not sure about this one so dont change it
-
-"animgraph_enable_parallel_op_evaluation" "true" //default false
-"animgraph_enable_parallel_preupdate" "true" //false
-"ai_lod_auto_enabled" "true" //default 0, idk about this
-"ai_use_async_ragdoll_fixup" "true" //doesnt really need tbh since ragdoll is disabled
-"cl_phys_networked_start_sleep" "true" //try on and off, this is probably what causing result screen to pop up when idling
-"func_break_max_pieces" "1" //default 15
-
-"r_light_flickering_enabled" "false"
-"sc_clutter_density_none_size" "0.1" //Default 0.0035
-//"r_draw_overlays" "false" //removes the walker line on the ground too, do not recommend
-"snd_mixahead" "0.05" //set to 0.001 if have good CPU, 0.05 adds 50ms to audio mixing thus save CPU perf, should not be perceiveable by any human. 
-//"cl_interp" "0.033" //i would not play with interps
-"r_draw_particle_children_with_parents" "0"
- 
-"r_ssao_blur" "0"
-"r_decals_max_on_deformables" "0"
-"r_particle_cables_render_meshlets" "false" //default true
-"lb_csm_cross_fade_override" "0"
-"lb_csm_distance_fade_override" "0"
-"sc_enable_discard" "true" //default true
-"sc_clutter_density_full_size" "0.5"
-"sc_clutter_density_none_size" "0.1"
-"r_decals_overlap_threshold" "5"
-"r_flashlightbrightness" "0"
-"r_flashlightfar" "0"
-"r_flashlightshadowatten" "0"
-"sc_allow_dithered_lod" "0"
-"sc_dithered_lod_transition_amt" "0"
-
-"lb_dynamic_shadow_penumbra" "false" //default true
-"phys_multithreading_enabled" "1" //default true, alr enabled no need to include ngl
-//"engine_allow_multiple_ticks_per_frame" "0" //remove
-"nav_pathfind_multithread" "1" //default false test 1 and 0, moves npc pathing to separate thread
-
-"cl_predict_after_every_createmove" "0" // test 1 0 
-"cl_predictioncopy_runs" "0" //put to 1 if character vibrates
-"r_particle_batch_collections" "1"
-
-"r_texture_stream_mip_bias" "3"
-"r_texture_stream_resolution_bias" "0.01"
-//"lb_enable_envmaps" "0" //REMOVE THIS DO NOT CHANGE THIS VALUE CUZ EVERYTHING IS GONNA BE BLACK
-"lb_enable_baked_shadows" "1"
-"r_world_wind_frequency_grass" "0"
-"r_world_wind_frequency_trees" "0"
+"lb_cubemap_normalization_max" "1"
+"lb_cubemap_normalization_roughness_begin" "0.01"
+"lb_dynamic_shadow_resolution_quantization" "32"
+lb_enable_newsum 0
+lb_shadow_map_cull_empty_mixed 1
+"mat_slopescaledepthbias_shadowmap" "0"          // Disables shadow depth bias math
+"mat_depthbias_shadowmap" "0"                    // Disables shadow depth bias math
 "mat_tonemap_bloom_scale" "0"
-//"mat_disable_dynamic_shader_compile" "1"
-"lb_barnlight_shadow_use_precomputed_vis" "0"
-"r_low_latency" "1" //Force enabling this for kaiz only, Default: 1<br>NVIDIA Low Latency/AMD Anti-Lag 2 (0 = off, 1 = on, 2 = NV-only, on + boost)
-"mesh_calculate_curvature_smooth_pass_count" "0"
-"panorama_transition_time_factor" "2" //faster transition for the stuff that doesnt use animation
-"phys_dynamic_scaling" "false" //default true
-"phys_expensive_shape_threshold" "100" //was 6
-"sc_max_framebuffer_copies_per_layer" "0" //no idea what this does ngl
-"r_strip_invisible_during_sceneobject_update" "1" //Default: false<br>
-//"fs_async_threads" "17" //was 8
-"props_break_apply_radial_forces" "false"
-//"panorama_min_comp_layer_cache_cost" "256"
-"r_citadel_depth_prepass_dynamic_objects" "0"
-"particle_cluster_use_collision_hulls" "0"
-"citadel_unit_status_old_update_rate" "15"
-"r_pipeline_stats_use_flush_api" "0"
-"sc_instanced_mesh_opaque_fade" "0"
-"g_ragdoll_important_maxcount" "1" 
-"g_ragdoll_maxcount" "1"
-"r_texture_stream_max_resolution" "1024"
-"r_texture_nonstreaming_load" "1"
-//"r_indirectlighting" "false"
-"csm_max_num_cascades_override" "2"
-"r_hair_indirect_transmittance" "false"
-//"r_lightmap_bicubic_filtering" "false"
-"r_drawdecals" "false" //defaul true
-"minimap_update_rate_hz" "30"
-"ai_think_interval" "0.3"
-citadel_npc_force_animate_every_tick        "false"
+//panorama_disable_descendant_filtering 1
+"r_aoproxy_cull_dist" "0.01"
+//"r_citadel_depth_prepass_cull_threshold" "0"
+r_citadel_depth_prepass_dynamic_objects 0
+//sc_force_single_display_list_per_layer 1
+"lb_shadow_texture_width_override" "16"          // Shrinks the global shadow atlas to 16 pixels
+"lb_shadow_texture_height_override" "16"         // Shrinks the global shadow atlas to 16 pixels
+//lb_enable_binning 0
 
-"ai_async_queue_max_jobs" "8"
-"ai_think_interval_lod_med" "0.4"
-"ai_think_interval_lod_low" "1"
-"ai_gather_conditions_async" "true"
-"ai_foot_sweep_enable" "false"
-"wind_system_temporal_smoothing" "false"
-"wind_system_default_resolution_xy" "64"
-"lb_precomputed_shadowmap_enable" "0"
-"lb_shadow_map_cull_empty_mixed" "true"
-"r_citadel_fog_quality" "0"
-"r_citadel_gpu_culling_shadows" "1" //test, was 0
-"r_hair_shadowtile" "false"
-"vis_sunlight_enable" "0"
-"snd_use_baked_occlusion" "1"
-"citadel_per_weapon_per_surface_impact_effects" "false"
+r_frame_sync_enable 0
 
-"r_particle_model_per_thread_count" "48"
-"r_limit_particle_job_duration" "1"
+panorama_comp_layer_lru_lifetime 4       // default 1 ¿ keeps cached composition layers alive so re-open reuses them
+panorama_render_target_cache_max_size 67108864  // 64 MB vs default 30 MB ¿ cached UI layers survive between toggles
+//citadel_distance_mouse_move_for_minimap_drawing "1"
+r_nearz      "12"
+r_particle_max_texture_layers 4
+r_update_particles_on_render_only_frames 1
+r_skip_precache_validation_check 1
+engine_max_ticks_to_simulate 2
+r_renderdoc_auto_shader_pdbs 0
+citadel_bullet_shot_offset_fade_time 0
+csm_viewmodel_farz 1
+sparseshadowtree_leaf_precision_viewmodel 0
+csm_viewmodel_max_shadow_dist 1
+csm_viewmodel_max_visible_dist 1
+r_particle_newinput 1
+cl_globallight_freeze 1
 
+//snd_disable_mixer_duck 1
+//snd_kaizdisable_mixer_solo 1
+cpu_level 0
+gpu_level 0 
+gpu_mem_level 0
+csm_max_num_cascades_override 1 
+csm_max_shadow_dist_override 1000
+//snd_steamaudio_load_dimensions_data 0
+//snd_steamaudio_load_materials_data 0
+anim_resource_validate_on_load 0 
+
+//r_dopixelvisibility 0 //will cause console spam
+//r_pixelvisibility_partial 0 //will cause console spam
+
+//CNS cvars
+
+minimap_trooper_update_rate_hz 2 //(default 5) ¿ fewer minimap updates, server-side. 
+
+citadel_camera_soft_collision 0 //(default 1)
+
+citadel_death_ragdoll_duration 0
+
+//r_indirectlighting 0 //turns character black
+
+csm_max_visible_dist 1000 //(7500)
+csm_sst_max_visible_dist 500 //(2000)
+lb_csm_cross_fade_override 0 //(-1)
+lb_csm_distance_fade_override 0 //(-1)
+lb_cull_onscreen_bounce_light_shadows 1 //(false)
+
+r_particle_mixed_resolution_viewstart 100
+
+cl_aggregate_particles 1
+
+r_texture_stream_throttle_count 1 //(default 3)
+r_texture_stream_throttle_amount 4 //(default 10) fewer streaming ops per frame, smaller individual hitches, slightly slower texture pop-in
+
+r_particle_gpu_implicit_lds_cache 1 //(default false) ¿ caches implicit particle data in GPU LDS (on-chip), fewer VRAM round-trips per particle. Try it.
+
+r_animatable_mesh_shaders 1 //(default false, cheat) ¿ animatable meshes via GPU shader path instead of CPU skinning. Experimental-sounding name, test in bot match, watch for deformed models.
+
+thread_pool_option 0 
+
+citadel_melee_shake_duration 0
+
+citadel_melee_shake_amplitude 0
+
+//cl_modifier_value_cache_enabled 1 //experimental
+
+citadel_unit_status_healthbar_highlight_speed "100"
+
+
+
+
+//Everyone's always telling you to be humble. When was the last time someone told you to be great?
  
-		"rate"
-		{
-			"min"		"98304"
-			"default"	"786432"
-			"max"		"1000000"
-		}
-		"sv_minrate"	"98304"
-		"sv_maxunlag"	"0.500"
-		"sv_maxunlag_player" "0.200"
-		"sv_lagcomp_filterbyviewangle" "false"
+        "rate"
+        {
+            "min"       "133120"
+            "default"   "786432"
+            "max"       "1000000"
+        }
 
-		// Spew warning when adding/removing classes to/from the top of the hierarchy
-		"panorama_classes_perf_warning_threshold_ms" "0.75"
+        // Networking - General
+        "sv_minrate"    "133120"
+        "sv_maxunlag"   "0.500"
+        "sv_maxunlag_player" "0.200"
+        "sv_lagcomp_filterbyviewangle" "false"
+        "cl_usesocketsforloopback" "1"
+        "cl_poll_network_early" "0"
+        "cq_buffer_bloat_msecs_max" "120"                       // 7.68 ticks @64hz max cq bloat
 
-		// Panorama - enable minidumps on JS exceptions
-		"panorama_js_minidumps" "1"
-		// Enable the render target cache optimization.
-		"panorama_disable_render_target_cache" "0"
+        // Networking - Induced latency (pred offset)
+        "cl_tickpacket_recvmargin_desired" "5"                  // 5 ms base, min. floor for protecting against thrashing the queue
+        "cl_tickpacket_desired_queuelength" "1"                 
+        "cl_async_usercmd_send_disabled_recvmargin_min" "0.5"   // Additional frame since we do not use the async usercmd send (potentially unneccessary)
+        "cl_clock_buffer_ticks" "1"                             // Buffer added to the simulation clock margin ( affects pred offset and cadence of client world ticks )
+        "cl_interp_ratio" "0"
+        "cl_async_usercmd_send" "false"                         // We don't support early prediction at the moment, which async send requires
 
-		// Enable the composition layer optimization
-		"panorama_skip_composition_layer_content_paint" "1"
+        // Nav gen
+        "nav_gen_connect_dist_a" "2.0"
 
-		// too expensive (500MB+) to load this
-		"snd_steamaudio_load_reverb_data" "0"
-		"snd_steamaudio_load_pathing_data" "0"
+        // Spew warning when adding/removing classes to/from the top of the hierarchy
+        "panorama_classes_perf_warning_threshold_ms" "0.75"
 
-		// Steam Audio project specific convars
-		"snd_steamaudio_enable_custom_hrtf"		"0"
-		"snd_steamaudio_active_hrtf"			"0"
-		"snd_steamaudio_reverb_update_rate"		"10.0"
-		"snd_steamaudio_ir_duration"			"1.0"
-		"snd_steamaudio_enable_pathing"			"0"
-		"snd_steamaudio_invalid_path_length"	"0.0"
-		"cl_disconnect_soundevent"				"citadel.convar.stop_all_game_layer_soundevents"
-		"snd_event_browser_default_stack"		"citadel_default_3d"
-		
-		// voip
-		"voice_in_process"			            "1"
+        // Panorama - enable minidumps on JS exceptions
+        "panorama_js_minidumps" "1"
+        // Enable the render target cache optimization.
+        "panorama_disable_render_target_cache" "0"
 
-		// Sound debugging
-		"snd_report_audio_nan" "1"
+        // Enable the composition layer optimization
+        "panorama_skip_composition_layer_content_paint" "1"
 
-		// Audio system settings
-		"snd_sos_max_event_base_depth" "10"
-		"sos_use_guid_filter" "1"
+        // Steam audio loading data
+        "snd_steamaudio_load_reverb_data"       "0"
+        "snd_steamaudio_load_pathing_data"      "0"
+        "snd_steamaudio_load_occlusion_data"    "0"
+        "snd_steamaudio_load_dimensions_data"   "1"
+        "snd_steamaudio_load_materials_data"    "0"
 
-		"voice_always_sample_mic"               
-		{
-			"version"	"2"
-			"default"	"0"
-		}
+        // Steam Audio project specific convars
+        "snd_steamaudio_enable_custom_hrtf"         "0"
+        "snd_steamaudio_active_hrtf"                "0"
+        "snd_steamaudio_pathing_order"              "3"
+        "snd_steamaudio_pathing_order_rendering"    "3"
+        "snd_steamaudio_enable_pathing"             "0"
+        "snd_steamaudio_enable_reverb"              "0"
+        "snd_steamaudio_reverb_level_db"            "-6"
+        "snd_steamaudio_enable_pathing"             "0"
+        "snd_steamaudio_invalid_path_length"        "0.0"
+        "snd_steamaudio_max_probes_customdata_dimensions"   "100000"
+        "snd_steamaudio_dimensions_grid_height_max"         "100"
+        "snd_steamaudio_baked_dimensions_probelookup_usealternate"  "1"
+        "snd_steamaudio_custombake_dimensions_size_and_inout_bake_enabled" "1"
+        "snd_steamaudio_custombake_dimensions_outsidefield_bake_enabled" "0"
+        "snd_steamaudio_custombake_dimensions_smallsizefield_bake_enabled" "0"
+        "snd_steamaudio_dimensions_max_ray_length"          "2500"
+        "cl_disconnect_soundevent"              "citadel.convar.stop_all_game_layer_soundevents"
+        "snd_event_browser_default_stack"       "citadel_default_3d"
+        
+        // voip
+        "voice_in_process"                      "1"
 
-		"reset_voice_on_input_stallout"         "0"
-		"voice_input_stallout"                  "0.5"
-		"cl_usesocketsforloopback" "1"
-		"cl_poll_network_early" "0"
+        // Sound debugging
+        "snd_report_audio_nan" "1"
 
-		// Perf/Parallelism
-		"iv_parallel_restore" "1"
+        // Audio system settings
+        "snd_sos_max_event_base_depth" "10"
+        "sos_use_guid_filter" "1"
 
-		// For perf reasons, since we don't use source-based DSP:
-		"disable_source_soundscape_trace"       "1"
-		
-		// Networking - Induced latency (pred offset)
-		"cl_tickpacket_recvmargin_desired" "5" 					// 5 ms base, min. floor for protecting against thrashing the queue
-		"cl_tickpacket_desired_queuelength" "0"					// 0 = attempt to always reach the queue's min floor
-		"cl_async_usercmd_send_disabled_recvmargin_min" "0.5"	// Additional frame since we do not use the async usercmd send (potentially unneccessary)
-		"cl_clock_buffer_ticks"	"1"
-		"cl_interp_ratio" "0"
-		"cl_async_usercmd_send" "true"
+        "voice_always_sample_mic"               
+        {
+            "version"   "2"
+            "default"   "0"
+        }
 
-		"fps_max"		"400"
-		"fps_max_ui"	"120"
+        "reset_voice_on_input_stallout"         "0"
+        "voice_input_stallout"                  "0.5"
+        
+        "audio_enclosure_calc_enabled"      "0"
 
-		"in_button_double_press_window" "0.3"
+        "sc_layer_batch_threshold_fullsort" "20"
 
-		// Convars that control spatialization of UI audio.
-		"snd_ui_positional"								"1"
-		"snd_ui_spatialization_spread"					"2.4"
-		
-		// sound volume rate change limiting
-		"snd_envelope_rate"								"100.0"
-		"snd_soundmixer_update_maximum_frame_rate" 		"0"
+        // Perf/Parallelism
+        "iv_parallel_restore" "1"
 
-		//don't let people mess with speaker config settings.
-		"speaker_config"
-		{
-			"min"		"0"
-			"default"	"0"
-			"max"		"2"
-		}
+        // For perf reasons, since we don't use source-based DSP:
+        "disable_source_soundscape_trace"       "1"
+    
 
-		"cq_buffer_bloat_msecs_max" "120"
+        "fps_max"       "400"
+        "fps_max_ui"    "120"
 
-		"snd_soundmixer"						"Default_Mix"
-		"cloth_filter_transform_stateless" "0"
+        "in_button_double_press_window" "0.3"
 
-		"cl_joystick_enabled" "0"
-		"panorama_joystick_enabled" "0"
+        // Convars that control spatialization of UI audio.
+        "snd_ui_positional"                             "1"
+        "snd_ui_spatialization_spread"                  "2.4"
+        
+        // sound volume rate change limiting
+        "snd_envelope_rate"                             "100.0"
+        "snd_soundmixer_update_maximum_frame_rate"      "0"
 
-		"snd_event_browser_focus_events" "true"
+        //don't let people mess with speaker config settings.
+        "speaker_config"
+        {
+            "min"       "0"
+            "default"   "0"
+            "max"       "2"
+        }
 
-		"cl_max_particle_pvs_aabb_edge_length" "100"
-		
-		// Allow aggregation of particles (for perf)
-		"cl_aggregate_particles" "true"
-		
-		"citadel_enable_vdata_sound_preload" "true"
-	}
 
-	Memory
-	{
-		"EstimatedMaxCPUMemUsageMB"	"1"
-		"EstimatedMinGPUMemUsageMB"	"1"
+        "snd_soundmixer"                        "Default_Mix"
+        "cloth_filter_transform_stateless" "0"
 
-		"ShowInsufficientPageFileMessageBox" "1"
-		"ShowLowAvailableVirtualMemoryMessageBox" "1"
-	}
+        "cl_joystick_enabled" "0"
+        "panorama_joystick_enabled" "0"
+
+        "snd_event_browser_focus_events" "true"
+
+        "cl_max_particle_pvs_aabb_edge_length" "100"
+        
+        // Particles
+        "cl_aggregate_particles" "true"
+        "r_particle_batch_collections" "1"
+        
+        "citadel_enable_vdata_sound_preload" "true"
+
+        "r_add_views_in_pre_output"     "1"
+
+        // Disable Cubemap Brightening
+        "lb_cubemap_normalization_max"      "1"
+
+        "update_all_keyframed_in_spatial_partition_update"  "0"
+        "parallel_update_surrounding_bounds_in_spatial_partition_update"    "1"
+        "always_perform_full_spatial_partition_update" "1"
+        "cl_interp_parallel" "1"
+        "parallel_perform_invalidate_physics" "1"
+        "phys_agg_world_compounds" "0"
+
+        "cl_updaterate" "128"
+        "sv_parallel_checktransmit" "2"
+        "net_gather_child_fields_only" "1"
+    }
+
+    Memory
+    {
+        "EstimatedMaxCPUMemUsageMB" "1"
+        "EstimatedMinGPUMemUsageMB" "1"
+
+        "ShowInsufficientPageFileMessageBox" "1"
+        "ShowLowAvailableVirtualMemoryMessageBox" "1"
+    }
 }

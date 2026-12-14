@@ -1,4 +1,493 @@
 
+"GameInfo"
+{
+    game        "citadel"
+    title       "Citadel"
+    type        multiplayer_only
+    nomodels 1
+    nohimodel 1
+    nocrosshair 0
+    hidden_maps
+    {
+        "test_speakers"         1
+        "test_hardware"         1
+    }
+    nodegraph 0
+    perfwizard 0
+    tonemapping 0 
+    GameData    "citadel.fgd"
+    
+    Localize
+    {
+        DuplicateTokensAssert   1
+    }
+    
+    FileSystem
+    {   
+        SearchPaths
+        {  
+            addonroot	citadel/deadworks_addons
+            Game_Language       citadel_*LANGUAGE*
+            Game                citadel/addons
+            Mod                 citadel
+            Write               citadel          
+            Game                citadel
+            Mod                 core
+            Write               core
+            Game                core        
+        }
+    }
+    
+    MaterialSystem2
+    {
+        RenderModes
+        {
+            game Default
+            game Forward
+            game Deferred
+            game Outline
+            game Depth
+            game FrontDepth
+            game ShadowSilhouette
+
+            dev ToolsVis
+            dev ToolsWireframe
+            tools ToolsUtil
+        }
+    }
+
+    MaterialEditor
+    {
+        "DefaultShader" "environment_texture_set"
+    }
+
+    NetworkSystem
+    {
+        BetaUniverse
+        {
+            FakeLag         0
+            FakeLoss        0
+            UseSerializedEntityPool 1
+            FakeReorderPct 0
+            FakeReorderDelay 0
+            FakeJitter "off"
+        }
+
+        "SkipRedundantChangeCallbacks"  "1"
+    }
+
+    RenderSystem
+    {
+        IndexBufferPoolSizeMB 32
+        UseReverseDepth 1
+        Use32BitDepthBuffer 0
+        Use32BitDepthBufferWithoutStencil 0
+        SwapChainSampleableDepth 1
+        VulkanMutableSwapchain 1
+        "LowLatency"                                "0"   // 0 = off (recommended), 1 = on (may cause microstutters). [def: "1"]
+        "VulkanRequireSubgroupWaveOpSupport"        "1"
+        "VulkanRequireDescriptorIndexing"           "1"
+        "VulkanSteamShaderCache" "1"
+        "VulkanSteamAppShaderCache" "1"
+        "VulkanSteamDownloadedShaderCache" "1"
+        "VulkanAdditionalShaderCache" "vulkan_shader_cache.foz"
+        "VulkanStagingPMBSizeLimitMB" "384"
+        "GraphicsPipelineLibrary"   "1"
+        "VulkanOnlyTestProbability" "0"
+        "VulkanDefrag"              "1"
+        "MinStreamingPoolSizeMB"    "1024"
+        "MinStreamingPoolSizeMBTools" "2048"
+    }
+
+    NVNGX
+    {
+        AppID 103371621
+        SupportsDLSS 1
+	ReflexLateWarp 0
+    }
+
+    Engine2
+    {
+        HasModAppSystems 1
+        Capable64Bit 1
+        URLName citadel
+        RenderingPipeline
+        {
+            SupportsMSAA 0
+            DistanceField 0
+            AmbientOcclusionProxies 0
+        }
+	PauseSinglePlayerOnGameOverlay 1
+	PauseOnCtrlConsole 0 
+	DefensiveConCommands 1
+	DisableLoadingPlaque 1
+	LocalServerClientAccess 1
+	MapMaxCoord 32768
+    }
+
+    ContentBuilder
+    {
+        ResourceCompilerDirectXUsesWARP "0"
+    }
+
+    SoundSystem
+    {
+        SteamAudioEnabled            "1"
+        WaveDataCacheSizeMB          "256"
+        "UsePlatTime"            "1"
+    }
+    Sounds
+    {
+        HierarchicalEncodingFiles    "1"
+    }
+
+    ToolsEnvironment
+    {
+        "Engine"    "Source 2"
+        "ToolsDir"  "../sdktools"
+    }
+    
+    pulse
+    {
+        "pulse_enabled"                 "1"
+    }
+
+    Hammer
+    {
+        "fgd"                   "citadel.fgd"
+        "GameFeatureSet"        "Citadel"
+        "DefaultSolidEntity"    "trigger_multiple"
+        "DefaultPointEntity"    "info_player_start"
+        "NavMarkupEntity"       "func_nav_markup"
+        "OverlayBoxSize"            "8"
+        "TileMeshesEnabled"         "1"
+        "RenderMode"                "ToolsVis"
+        "CreateRenderClusters"      "1"
+        "DefaultMinDrawVolumeSize"  "2048"
+        "DefaultMinTrianglesPerCluster" "16384"
+        "TileGridSupportsBlendHeight"   "1"
+        "TileGridBlendDefaultColor" "0 255 0"
+        "LoadScriptEntities" "0"
+        "UsesBakedLighting" "1"
+        "UseAnalyticGrid" "0"
+        "SupportsDisplacementMapping" "0"
+        "SteamAudioEnabled"             "1"
+        "LatticeDeformerEnabled"        "1"
+        "ShadowAtlasWidth" "0"
+        "ShadowAtlasHeight" "0"
+        "TimeSlicedShadowMapRendering" "1"
+    }
+
+    SoundTool
+    {
+        "DefaultSoundEventType" "src1_3d"
+
+        SoundEventBaseOptions
+        {
+            "Base.Announcer.VO.2d" ""
+            "Base.World.VO.Emitter.3d" ""
+            "Base.Hero.VO.Ping.2d" ""
+            "Base.Hero.VO.2d" ""
+            "Base.Hero.VO.3d" ""
+            "Base.Hero.VO.Ability.3d" ""
+            "Base.Hero.VO.Ultimate.3d" ""
+            "Base.Hero.VO.Dash.3d" ""
+            "Base.Hero.VO.Effort.3d" ""
+            "Base.Hero.VO.Pain.3d" ""
+            "Base.Hero.VO.Melee.3d" ""
+            "Base.Hero.VO.Death.3d" ""
+        }
+    }
+
+    RenderPipelineAliases
+    {
+    }
+
+    ResourceCompiler
+    {
+	ForceVulkanForMapBuild 1
+        DefaultMapBuilders
+        {
+            "bakedlighting" "1"
+            "envmap"    "0"
+            "nav"       "1"
+            "sareverb" "0"
+            "sapaths" "0"
+            "sacustomdata" "1"
+        }
+	GameSpecificPostMapBuildSteps
+	{
+		"pve_nav_cache"	"1"	// Bake the spots the PVE directors spawn things on
+	}
+// bigego + shintt
+
+        MeshCompiler
+        {
+            OptimizeForMeshlets 1
+            TrianglesPerMeshlet 64
+            UseMikkTSpace 1
+            EncodeVertexBuffer 1
+            EncodeVertexBufferVersion 1
+            EncodeVertexBufferLevel 3
+            EncodeIndexBuffer 1
+            SplitDepthStream 1
+        }
+
+        WorldRendererBuilder
+        {
+            VisibilityGuidedMeshClustering      "1"
+            MinimumTrianglesPerClusteredMesh    "8192"
+            MinimumVerticesPerClusteredMesh     "8192"
+            MinimumVolumePerClusteredMesh       "8192"
+            MaxPrecomputedVisClusterMembership  "96"
+            MaxCullingBoundsGroups              "128"
+            UseAggregateInstances               "1"
+            AggregateInstancingMeshlets         "1"
+            BakePropsWithExtraVertexStreams     "1"
+            MergeTranslucents					"1"
+            BakePrecomputedShadows				"1"
+            BakePrecomputedShadowsForDirectionalLights "0"
+            BakePrecomputedDepthPyramids		"0"
+            PrecomputedShadowmapAtlas			"1" // so precomputed shadows work without bindless (dx11)
+            PrecomputedShadowmapAtlasBorder		"1"
+            PrecomputedShadowmapResolutionDefault "0" // should match SceneSystem/FogCachedShadowTileSizeTools
+
+        }
+
+        BakedLighting
+        {
+            Version 5
+            ImportanceVolumeTransitionRegion 512
+            LightmapChannels
+            {
+                direct_light_shadows 1
+                debug_chart_color 1
+                directional_irradiance_sh2_dc 1
+                
+                directional_irradiance_sh2_lum
+                {
+                    CompressedFormat DXT1
+                }
+            }
+            LightmapGutterSize 2
+            UseStaticLightProbes 0
+            LPVAtlas 1
+            BC6HHueShiftFixup 0
+            Repack2 1
+        }
+
+        SteamAudio
+        {
+            ReverbDefaults
+			{
+				GridGenerationType	"0"
+				FilterUsingVolumes	"1"
+				FilterUsingNavMesh	"0"
+				GridSpacing			"3.0"
+				HeightAboveFloor	"1.5"
+				RebakeOption		"0"
+				NumRays				"32768"
+				NumBounces			"64"
+				IRDuration			"1.0"
+				AmbisonicsOrder		"1"
+				ClusteringEnabled	"0"
+				ClusteringCubemapResolution	"16.0"
+				ClusteringDepthThreshold	"10.0"
+			}
+			PathingDefaults
+			{
+				GridGenerationType	"0"
+				FilterUsingVolumes	"1"
+				FilterUsingNavMesh	"0"
+				GridSpacing			"3.0"
+				HeightAboveFloor	"1.5"
+				RebakeOption		"0"
+				NumVisSamples		"1"
+				ProbeVisRadius		"0"
+				ProbeVisThreshold	"0.1"
+				ProbeVisPathRange	"1000.0"
+			}
+			CustomDataDefaults
+			{
+				GridGenerationType	"0"
+				FilterUsingVolumes	"1"
+				FilterUsingNavMesh	"1"
+				GridSpacing		"6"
+				HeightAboveFloor	"1.5"
+				RebakeOption		"0"
+				BakeOcclusion		"0"
+				BakeDimensions		"1"
+				BakeMaterials		"0"
+				OcclusionPathing			"1"
+				OcclusionReflection			"0"
+				OcclusionReflectionRays		"16384"
+				OcclusionReflectionBounces	"16"
+				DimensionsOutsideThreshold	"0.02"
+
+			}
+			ProbeGenerationVolumeDefaults
+			{
+				Spacing			"3.0"
+				Height			"1.5"
+				HeightSpacing		"12"
+				UseForReverb		"0"
+				UseForPathing		"0"
+				UseForCustomData	"1"
+				FilterUsingVolumes	"1"
+				FilterUsingNavMesh	"1"
+			}
+		}
+		SoundEventScripts
+		{
+			OmitMetadataAndLineText "1"
+		}
+        SoundStackScripts
+        {
+            CompileStacksStrict "1"
+        }
+        VisBuilder
+        {
+            MaxVisClusters "4096"
+            PreMergeOpenSpaceDistanceThreshold "128.0"
+            PreMergeOpenSpaceMaxDimension "2048.0"
+            PreMergeOpenSpaceMaxRatio "8.0"
+            PreMergeSmallRegionsSizeThreshold "20.0"
+        }
+
+        VDataLocalization
+		{
+			GameOutputPath	"resource/localization/citadel_vdata"
+			TokenPrefix		"Citadel_VData_"
+		}
+
+		TextureCompiler
+		{
+			//Compressor              "lz4"
+			//CompressMipsOnDisk      "1"
+			//CompressMinRatio        "95"
+			AllowNP2Textures		"1"
+			AllowPanoramaMipGeneration	"1"
+			//PublicToolsDefaultMaxRes "2048"
+		}
+
+    }
+
+    Source1Import
+    {
+        "forcevtxfileupconvert" 1
+    }
+
+    WorldRenderer
+    {
+        EnvironmentMaps                 1
+        EnvironmentMapFaceSize          256
+        EnvironmentMapRenderSize        1024
+        EnvironmentMapFormat            BC6H
+        EnvironmentMapPreviewFormat     BC6H
+        EnvironmentMapColorSpace        linear
+        EnvironmentMapMipProcessor      GGXCubeMapBlur
+        "EnvironmentMapUseCubeArray"    1
+        "EnvironmentMapCacheSizeTools"  300
+        BindlessSceneObjectDesc         CitadelBindlessDesc
+        GrassCastsShadows               0
+	DirectLightBaking 0
+	LPVEdgeBlending 0
+    }
+
+    SceneSystem
+	{
+	  CharacterDecals 0
+		GpuLightBinner 1
+		GpuLightBinnerBinEnvMaps 1
+		GpuLightBinnerBinLPVs 1
+		HDRFrameBuffer 0
+		PointLightShadowsEnabled 0
+		PunctualContactShadows 0
+
+		FogCachedShadowAtlasHeight 0
+		FogCachedShadowAtlasWidth 0
+		FogCachedShadowTileSize 0
+		FogCachedShadowAtlasWidthTools 0
+		FogCachedShadowAtlasHeightTools 0
+		FogCachedShadowTileSizeTools 0 // should match WorldRendererBuilder/PrecomputedShadowmapResolutionDefault
+		GpuLightBinnerSunLightFastPath 1
+		CSMCascadeResolution 0
+		SunLightManagerCount 0
+		SunLightManagerCountTools 0
+		DefaultShadowTextureWidth 0
+		DefaultShadowTextureHeight 0
+		DynamicShadowResolution 0
+		DisableShadowFullSort 0
+
+
+		TransformTextureRowCount	1024
+		TransformTextureRowCountToolsMode 6144
+		SunLightMaxCascadeSize		0
+		SunLightShadowRenderMode	Depth
+		NonTexturedGradientFog		0
+		CubemapFog 0
+		VolumetricFog 0
+		FrameBufferCopyFormat R11G11B10F
+		Tonemapping 0
+
+		WellKnownLightCookies
+		{
+			"blank" "materials/effects/lightcookies/blank.vtex"
+			"flashlight" "materials/effects/lightcookies/flashlight.vtex"
+		}
+
+		ComputeShaderSkinning 1
+	}
+
+
+    NavSystem
+    {
+        "NavTileSize" "128.0"
+        "NavCellSize" "1.5"
+        "NavCellHeight" "2.0"
+        "NavHullsPreset" "default"
+        "NavRegionMinSize" "8"
+        "NavRegionMergeSize" "20"
+        "NavEdgeMaxLen" "1200"
+        "NavEdgeMaxError" "51.0"
+        "NavVertsPerPoly" "4"
+        "NavDetailSampleDistance" "120.0"
+        "NavDetailSampleMaxError" "2.0"
+        "NavSmallAreaOnEdgeRemovalSize" "81.0"
+    }
+
+    AnimationSystem
+    {
+        "DisableServerInterpCompensation"   "1"
+        "DisableAnimationScript"    "1"
+        "ServerPoseRecipeHistorySize"   "60"
+        "ClientPoseRecipeHistorySize"   "60"
+    }
+
+    ModelDoc
+    {
+        "models_gamedata"           "models_gamedata.fgd"
+        "features"                  "animgraph;modelconfig;gamepreview;wireframe_backfaces;distancefield"
+    }
+
+    Particles
+    {
+        "EnableParticleShaderFeatureBranching"  "1"
+        "Float16HDRBackBuffer" "1"
+        "PET_SupportFadingOpaqueModels" "1"
+        "Features" "non_homogenous_forward_layer_only"
+	"BindlessParticleShader" "1"
+	GPUParticles 1
+    }
+
+	Physics
+	{
+		"EnableWorldCompounds"			"1"
+	}
+
+    ConVars
+    {   
+
 // === ANIMATION === //
 
 anim_3wayblend 0
@@ -1072,3 +1561,13 @@ wind_system_temporal_smoothing 0
 // === ZIPLINE === //
 
 zipline_use_new_latch 0
+    }
+
+    Memory
+    {
+        "EstimatedMaxCPUMemUsageMB" "1"
+        "EstimatedMinGPUMemUsageMB" "1"
+        "ShowInsufficientPageFileMessageBox" "1"
+        "ShowLowAvailableVirtualMemoryMessageBox" "1"
+    }
+}
