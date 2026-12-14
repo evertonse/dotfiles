@@ -495,6 +495,69 @@
 	ConVars
 	{
 
+	citadel_video_preset 0 // Lowest video preset (default 3)
+
+	//>>
+	////  Damage
+	//>>
+
+	// The dynamic mix's "damage you are looking at" value has no hold and no fade.
+	"audio_viewing_damage_decay_time" "0"
+	"audio_viewing_damage_hold_time" "0"
+	//Damage number disappearing too fast, comment these out
+	citadel_crosshair_hit_marker_duration 1.25
+	citadel_damage_text_lifetime 1.25 // damage numbers vanish instantly (default 1.5)
+	citadel_damage_text_lifetime_new 1.25 // Accumulated damage numbers 0.1s (default 1.5)
+	// citadel_action_refresh_interval 0.25
+	// citadel_damage_text_batching_window_individual 2
+	// citadel_show_new_damage_feedback_numbers 1
+	citadel_damage_offscreen_indicator_disabled 1 // (default true) disable to see minion hp thru wall
+	citadel_damage_text_show_effectiveness "0"
+	// citadel_damage_text_batching_window_ability "1000"
+	citadel_damage_report_enable "1"
+	"panorama_comp_layer_lru_lifetime" "4"
+	citadel_damage_indicator_height "10"
+	citadel_damage_indicator_radius "1"
+	citadel_damage_indicator_width "10"
+	citadel_damage_text_cumulative_mode 2 // 2 is continuous damaged part of the healthbar, 1 is flashing the damaged part at each tick of damage
+	// citadel_unit_status_delta_decay_delay 2
+	// citadel_unit_status_delta_decay_rate 2
+	// citadel_unit_status_use_new 0
+	// "citadel_unit_status_healthbar_highlight_speed" "100"
+	// "citadel_unit_status_breakpoint_line_small_amt" "1000000"
+	citadel_unit_status_allies_see_thru_walls "true"
+	citadel_unit_status_hide_names "true"
+	citadel_unit_status_old_update_rate "15"
+	citadel_unit_status_single_bar_mode "false"
+	citadel_unit_status_stamina_low_pips "7"
+    // citadel_unit_status_allies_see_thru_walls_max_distance "40"
+    // citadel_unit_status_dpi "10"
+    // citadel_unit_status_max_distance_scale "0.6"
+    // citadel_unit_status_min_distance_scale "0.4"
+    // citadel_unit_status_use_v2 "0"
+    // citadel_unit_status_use_v2_for_nonplayers "0"
+
+	//<<
+	////  Damage
+	//<<
+
+
+    // NETWORKING (reduce prediction CPU) A
+    // cl_interp_hermite 0 // Disable hermite interpolation (cheaper, slightly jerkier). ⚠ User notes: test before changing
+    citadel_use_pvs_for_players 1 // Use PVS for players (devonly sv, default false). Less entity visibility work. [SV]
+    // cl_prediction_savedata_postentitypacketreceived "1"
+    cl_predict "1"
+    cl_predictioncopy_runs "0"
+    cl_predictweapons "1"
+    cl_predict_after_every_createmove "0"
+    cl_predictphysics "1"
+
+    //  TRACERS
+    r_drawtracers "0"
+    r_drawtracers_firstperson "false"
+    tracer_extra "0"
+    citadel_bullet_tracer_recycling_enabled "1"
+    bullet_tracer_path_debug "0"
 
     // ---- Entity updates ----------------------------------------------------------------------------------
     // Update handlers for nearby entities that didn't change are skipped.
@@ -503,6 +566,41 @@
     cl_generate_postdataupdatepreserved "false"
     // cl_modifier_parallel_gather_status_effect_updates "true"
     // cl_modifier_value_cache_enabled 1 //experimental
+    // ---- Animation: inverse kinematics and foot locking off ----------------------------------------------
+    // Inverse kinematics makes feet and hands adapt to slopes, steps and targets; foot locking keeps planted feet
+    // from sliding. Both are skipped, along with the slow-down on slopes, facial morphs and morph normal
+    // smoothing. Bones are computed for a model's current level of detail only.
+    ik_enable "false"
+    ik_final_fixup_enable 0
+    ik_fabrik_align_chain "0"
+    ik_constraints_enabled "false"
+    ik_planetilt_enable "false"
+
+    ik_fabrik_backwards_enabled "false"
+    ik_fabrik_forwards_enabled "false"
+
+    "ik_debug_dogleg3bone_enabled" "false"
+    "ik_debug_fabrik_backwards_enabled" "false"
+    "ik_debug_fabrik_forwards_enabled" "false"
+
+    anim_disable "false"
+
+    animgraph_footlock_calculate_tilt "true"
+    animgraph_footlock_enabled "true"
+    animgraph_footlock_ground_roll "true"
+    animgraph_footlock_hip_offset_enable "true"
+    animgraph_footlock_ik_enable "false"
+    animgraph_footlock_trace_ground_enabled "true"
+    animgraph_footlock_use_hip_shift "true"
+
+    animgraph_enable_parallel_update "1"
+    animgraph_slowdownonslopes_enabled "true"
+    animgraph_footlock_auto_ledge_detection "1"
+    animgraph_footlock_auto_stair_detection "1"
+    citadel_player_anim_debug "0"
+    citadel_player_debug_animgraph_movement "0"
+    animgraph_enable_dirty_netvar_optimization "true"
+    anim_decode_forcewritealltransforms "false"
 ////////////////////////////////////////////////////////////////////////////////////////////////
 // Added from sqooky max fps
 ////////////////////////////////////////////////////////////////////////////////////////////////
@@ -519,11 +617,7 @@
 	ai_use_async_ragdoll_fixup "true"
 	audio_enable_spawn_mask_mix_layer "false"
 	audio_enable_vmix_mastering "false"
-	cam_idealdelta "0"
-	cam_ideallag "0"
 	citadel_ai_path_pathing_time_ms_per_tick "20"
-	citadel_damage_report_enable "1"
-	citadel_damage_text_batching_window_ability "1000"
 	citadel_distance_mouse_move_for_minimap_drawing "1"
 	citadel_enable_new_ping_particle "true"
 	citadel_hideout_ball_show_juggle_count "1"
@@ -531,7 +625,7 @@
 	citadel_hud_objective_health_debug_show_midboss "false"
 	citadel_hud_objective_health_enabled "2"
 	citadel_hud_unit_indicators_v2_show_distance "true"
-	citadel_in_world_item_panel_dpi "0"
+	// citadel_in_world_item_panel_dpi "0"
 	citadel_minimap_overlap_scan_distance "0"
 	citadel_minimap_trooper_size "2"
 	citadel_per_weapon_per_surface_impact_effects "false"
@@ -540,11 +634,6 @@
 	citadel_show_minimap_reveal_indicators "true"
 	citadel_show_old_neutral_camp_icons "false"
 	citadel_show_survey "true"
-	citadel_unit_status_allies_see_thru_walls "true"
-	citadel_unit_status_hide_names "true"
-	citadel_unit_status_old_update_rate "15"
-	citadel_unit_status_single_bar_mode "false"
-	citadel_unit_status_stamina_low_pips "7"
 	cl_bone_cache_optimization "1"
 	cl_fasttempentcollision "1000"
 	cl_phys_animated_hierarchy "false"
@@ -584,7 +673,6 @@
 	r_citadel_ssao_denoise_passes "0"
 	r_citadel_ssao_radius "0"
 	r_draw_particle_children_with_parents "1"
-	r_drawtracers_firstperson "false"
 	r_enable_rigid_animation "false"
 	r_late_particle_job_sync "1"
 	r_lightmap_bicubic_filtering "1"
@@ -603,6 +691,12 @@
 	r_texture_stream_mip_bias "3"
 	r_texture_stream_resolution_bias "0.01"
 	r_vma_defrag_algorithm "0"
+    rope_collide 0 // Disable rope world collision (devonly cl, default 1). CPU saver; ropes not rendered anyway
+    "r_ropetranslucent" "false"
+    "rope_collide" "0"
+    "rope_wind_dist" "0"
+    r_drawropes 0 // Don't render ropes/cables (cheat)
+    r_ropetranslucent 0 // Disable translucent rope rendering
 	rope_smooth_enlarge "0"
 	rope_smooth_maxalpha "0"
 	rope_smooth_maxalphawidth "0"
@@ -628,10 +722,6 @@
 	update_voices_low_priority "true"
 	violence_ablood "0"
 ////////////////////////////////////////////////////////////////////////////////////////////////
-		// CompLock Pack Builder
-		// "citadel_damage_text_batching_window_individual" "2"
-		"citadel_unit_status_healthbar_highlight_speed" "100"
-		// "citadel_unit_status_breakpoint_line_small_amt" "1000000"
 
 		// ---- Ragdolls, physics and cloth ---------------------------------------------------------------------
 		// Ragdolls stay on, the game's default: the line that turns them off is commented out (the Pack Builder's
@@ -639,41 +729,6 @@
 		// (the Pack Builder's cloth option changes it).
 		"props_break_max_pieces_perframe" "0"
 
-		// ---- Animation: inverse kinematics and foot locking off ----------------------------------------------
-		// Inverse kinematics makes feet and hands adapt to slopes, steps and targets; foot locking keeps planted feet
-		// from sliding. Both are skipped, along with the slow-down on slopes, facial morphs and morph normal
-		// smoothing. Bones are computed for a model's current level of detail only.
-        ik_enable "true"
-		ik_final_fixup_enable 0
-	    ik_fabrik_align_chain "0"
-		ik_constraints_enabled "false"
-        ik_planetilt_enable "false"
-
-        ik_fabrik_backwards_enabled "false"
-        ik_fabrik_forwards_enabled "false"
-
-		"ik_debug_dogleg3bone_enabled" "false"
-		"ik_debug_fabrik_backwards_enabled" "false"
-		"ik_debug_fabrik_forwards_enabled" "false"
-
-        anim_disable "false"
-
-		animgraph_footlock_calculate_tilt "true"
-		animgraph_footlock_enabled "true"
-		animgraph_footlock_ground_roll "true"
-		animgraph_footlock_hip_offset_enable "true"
-		animgraph_footlock_ik_enable "false"
-		animgraph_footlock_trace_ground_enabled "true"
-		animgraph_footlock_use_hip_shift "true"
-
-        animgraph_enable_parallel_update "1"
-		animgraph_slowdownonslopes_enabled "true"
-        animgraph_footlock_auto_ledge_detection "1"
-        animgraph_footlock_auto_stair_detection "1"
-        citadel_player_anim_debug "0"
-        citadel_player_debug_animgraph_movement "0"
-        animgraph_enable_dirty_netvar_optimization "true"
-        anim_decode_forcewritealltransforms "false"
 
 		"r_morphing_enabled" "false"
 		"r_smooth_morph_normals" "0"
@@ -684,6 +739,8 @@
 		// of view; the Pack Builder's slider writes it), then the hero camera: no wobble, no soft wall collision,
 		// how far overhead health bars show, and models in front of the camera fading out fully. The view model
 		// lines are for a first-person model Deadlock doesn't draw.
+		// cam_idealdelta "0"
+		// cam_ideallag "0"
 		citadel_camera_wobble_disable true // disable camera wobble
 		citadel_camera_use_vmdl_flatten_horizontal true
 		citadel_camera_use_vmdl_flatten_vertical true
@@ -720,7 +777,6 @@
 		"r_character_decal_resolution" "4"
 		"sc_clutter_enable" "false"
 		"r_world_wind_strength" "0"
-		"r_drawropes" "false"
 		"r_render_hair" "false"
 		"r_grass_end_fade" "0"
 		"r_grass_quality" "0"
@@ -729,11 +785,8 @@
 		"r_hair_indirect_transmittance" "false"
 		"r_haircull_percent" "100"
 		"r_monitor_3dskybox" "0"
-		"r_ropetranslucent" "false"
 		"r_world_wind_frequency_grass" "0"
 		"r_world_wind_frequency_trees" "0"
-		"rope_collide" "0"
-		"rope_wind_dist" "0"
 		"sc_clutter_density_full_size" "0.5"
 		"sc_clutter_density_none_size" "1"
 		"wind_system_default_resolution_xy" "0"
@@ -748,19 +801,8 @@
 		// running totals, the size of the incoming-damage direction markers and how often the action prompt refreshes.
 		"panorama_min_comp_layer_cache_cost" "0"
 		"panorama_panel_occlusion" "0"
-		"citadel_damage_text_cumulative_mode" "1"
-		"panorama_comp_layer_lru_lifetime" "4"
-		"v8_maximum_heap_size_mb" "1024"
-		"citadel_damage_indicator_height" "10"
-		"citadel_damage_indicator_radius" "1"
-		"citadel_damage_indicator_width" "10"
-		"citadel_action_refresh_interval" "0.11"
 		"cc_captiontrace" "0"
 
-		// ---- Audio -------------------------------------------------------------------------------------------
-		// The dynamic mix's "damage you are looking at" value has no hold and no fade.
-		"audio_viewing_damage_decay_time" "0"
-		"audio_viewing_damage_hold_time" "0"
 
 //Support me at twitch.tv/kaizuchaneru
 //I also have ko-fi.com/kaizuchaneru
@@ -768,13 +810,12 @@
 
 //Stuff that matters to preference:
 r_aspectratio 2.5 // FOV: 1.33=70fov | 1.56=75fov | 1.75=80fov | 2.0=85fov | 2.15=90fov | 2.49=100fov | 3.0=110fov | 3.5=120fov
-//Damage number disappearing too fast, comment these out
-citadel_damage_text_lifetime 0.95 // damage numbers vanish instantly (default 1.5)
-citadel_damage_text_lifetime_new 0.95 // Accumulated damage numbers 0.1s (default 1.5)
+
+
 
 // VIEW DISTANCE & POP-IN  (trade FPS vs visible popping)
 r_propsmaxdist 600 // Max prop draw distance (default 1200). Controls how far you see props
-r_size_cull_threshold 1.6 // remove obj/boxes/candles on the ground/trooper hp/etc far away (default 0.8), I play just fine on 1.75 so don't exceed 1.75, if you have problem with soul orb not showing at your prefered distance, lower the number.
+r_size_cull_threshold 1.75 // remove obj/boxes/candles on the ground/trooper hp/etc far away (default 0.8), I play just fine on 1.75 so don't exceed 1.75, if you have problem with soul orb not showing at your prefered distance, lower the number.
 r_size_cull_threshold_shadow 1.0 // More aggressive shadow cull (default 0.2)
 r_farz 4900 // Far clipping plane override (default -1 = map-controlled, then this). Lower = more FPS + more popping. Vindicta players: try 5000-7000
 r_mapextents 4900 // Max map dimension for far clip (default 16384). Lower = sooner far-clip + popping. Raise if buildings pop
@@ -788,9 +829,9 @@ r_directlighting 0 // Disable direct lighting (cheat)
 lb_max_visible_barn_lights_override 1 // Cap visible barn lights (default -1)
 
 
-//Character ability decals
-//r_drawdecals 0 // Don't render decals at all, uncomment if you dont want to see lash slam, warden ult black box, etc
-
+// Character ability decals
+r_drawdecals 1 // Don't render decals at all, uncomment if you dont want to see lash slam, warden ult black box, etc
+r_drawmodeldecals 1
 //
 //
 //try not to edit the stuff below unless you know what youre doing
@@ -987,7 +1028,6 @@ cl_ragdoll_limit 0 // No client ragdolls (default 20). Dead units vanish instant
 g_ragdoll_important_maxcount 2 // No important ragdolls (default 2, devonly sv/cl/rep)
 
 cl_retire_low_priority_lights 1 // Replace low-priority dlights with high-priority ones (default false)
-rope_collide 0 // Disable rope world collision (devonly cl, default 1). CPU saver; ropes not rendered anyway
 //phys_threaded_cloth_bone_update 1 // zThreaded cloth-bone update (devonly sv/cl/rep, default false). [SV] may override iak
 //phys_threaded_kinematic_bone_update 1 // Threaded kinematic bone update (devonly sv/cl/rep, default false). [SV] may override
 //phys_threaded_kaiz_transform_update 1 // Threaded transform update (devonly sv/cl/rep, default false). [SV] may override
@@ -1005,14 +1045,11 @@ r_texturefilteringquality 0 // Bilinear filtering (cheapest)
 r_texture_pool_size 1024 // Halve texture pool (default 1600 MB)
 r_max_texture_pool_size 2048 // Match cap
 r_citadel_fsr_enable_mip_bias 0 // Disable FSR mip bias (avoids sharper mip loading, default true)
-r_texture_eager_eviction 1 // Eagerly evict unused textures (lower VRAM). Uncomment to enable
-v8_maximum_heap_size_mb 1024 //  
+r_texture_eager_eviction 0 // 1 to Eagerly evict unused textures (lower VRAM). Uncomment to enable
+v8_maximum_heap_size_mb 1024
 vulkan_batch_size 1000 // Larger Vulkan draw-call batches, fewer CPU submissions (devonly, default 500)
 
 
-// ROPES & TRACERS
-r_drawropes 0 // Don't render ropes/cables (cheat)
-r_ropetranslucent 0 // Disable translucent rope rendering
 
 
 // RENDERING PIPELINE
@@ -1060,10 +1097,6 @@ snd_steamaudio_reverb_order_rendering "0"
 snd_steamaudio_reverb_update_rate "10"
 
 
-// NETWORKING (reduce prediction CPU) A
-// cl_interp_hermite 0 // Disable hermite interpolation (cheaper, slightly jerkier). ⚠ User notes: test before changing
-citadel_use_pvs_for_players 1 // Use PVS for players (devonly sv, default false). Less entity visibility work. [SV]
-
 
 // PANO WORLD / UI  (menu/overlay render cost) I
 panorama_disable_blur 1 // Disable UI blur (devonly, default false). Removes blur GPU passes in menus
@@ -1074,7 +1107,6 @@ panorama_disable_box_shadow 1 // Disable UI box shadows (devonly, default false)
 
 
 // MISC QUALITY KNOBS  (glow, HUD, damage numbers) Z
-citadel_video_preset 0 // Lowest video preset (default 3)
 // mem_level 1 // Low memory level (default 2)
 //r_citadel_npr_outlines 0918 // Disable NPR cartoon character outlines (cheat)
 // r_citadel_glow_health_bars 0 // Disable glow health bars. ⚠ Makes health bars invisible through walls — gameplay readability hit
@@ -1084,7 +1116,6 @@ citadel_trooper_glow_disabled true // Disable enemy trooper glow (release, defau
 "citadel_trooper_outline_enabled" "1"
 //citadel_in_world_item_panel_dpi 0.5 // In-world item panel texture scale (default 2) - 4x less VRAM
 citadel_hud_objective_health_idle_timeout 0 // Hide objective health HUD immediately (default 7)
-citadel_damage_offscreen_indicator_disabled 1 // (default true — reinforces) disable to see minion hp thru wall
 mat_set_shader_quality 0 // Force shader quality low (devonly). ⚠ May force shader recompiles; test first
 panorama_allow_transitions 0
 r_citadel_npr_force_solid_outline 1
@@ -1195,7 +1226,7 @@ citadel_melee_shake_amplitude 0
 //Everyone's always telling you to be humble. When was the last time someone told you to be great?
 
 ///////////////////////////////////////////////////
-////////from boot//////////////////////////////////
+///>>///from boot//////////////////////////////////
 ///////////////////////////////////////////////////
 
 	ai_expression_optimization "1"
@@ -1206,28 +1237,27 @@ citadel_melee_shake_amplitude 0
 	citadel_cinematic_intro_duration_npc "0.01"
 	citadel_cinematic_intro_duration_player "0.01"
 	citadel_cinematic_intro_enabled "-1"
+
+	citadel_npc_disable_cockroaches "true"
+	citadel_npc_disable_floor_point_caching "false"
+	citadel_player_glow_disabled 1
+	citadel_trooper_friendly_glow_disabled "true"
+
 	citadel_commend_toast_enemy_seconds "0"
 	citadel_commend_toast_seconds "0"
-	citadel_crosshair_hit_marker_duration "0.01"
-	citadel_damage_text_show_effectiveness "0"
+
+
 	citadel_hideout_enable_testing_tools "true"
 	citadel_match_details_lane_stats_time "360"
 	citadel_minimap_use_canvas_for_neutrals "0"
 	citadel_minimap_use_canvas_for_shop "0"
-	citadel_npc_disable_cockroaches "true"
-	citadel_npc_disable_floor_point_caching "false"
-	citadel_player_glow_disabled "0"
-	citadel_show_new_damage_feedback_numbers "0"
-	citadel_trooper_friendly_glow_disabled "false"
-	citadel_unit_status_delta_decay_delay "0"
-	citadel_unit_status_delta_decay_rate "10"
-	citadel_unit_status_use_new "0"
+
+
 	cl_parallel_readpacketentities "1"
 	cl_parallel_readpacketentities_threshold "2"
 	cl_particle_max_count "0"
 	cl_phys_timescale "1"
 	cl_physics_highlight_active "0"
-	// cl_prediction_savedata_postentitypacketreceived "1"
 	cl_resend "15"
 	cl_smooth "true"
 	cl_smooth_draw_debug "0"
@@ -1262,6 +1292,7 @@ citadel_melee_shake_amplitude 0
 	pred_cloth_rot_low "0"
 	pred_cloth_rot_multiplier "0"
 	presettle_cloth_iterations "0"
+
 	props_break_apply_radial_forces "0"
 	r_aoproxy_min_dist "9999"
 	r_aoproxy_min_dist_box "9999"
@@ -1275,10 +1306,7 @@ citadel_melee_shake_amplitude 0
 	r_decals_default_start_fade "0.001"
 	r_decals_max_on_deformables "0"
 	r_decals_overlap_threshold "5"
-	r_drawdecals "0"
-	r_drawmodeldecals "0"
 	r_drawparticles "true"
-	r_drawtracers "0"
 	r_flashlightbrightness "0"
 	r_flashlightfar "0"
 	r_flashlightshadowatten "0"
@@ -1306,11 +1334,11 @@ citadel_melee_shake_amplitude 0
 	thumper_use_plane_reflection "false"
 	zipline_use_new_latch "0"
 ///////////////////////////////////////////////////
-////////from boot//////////////////////////////////
+///<<///from boot//////////////////////////////////
 ///////////////////////////////////////////////////
 
 ///////////////////////////////////////////////////
-////////from bigego////////////////////////////////
+///>>///from bigego////////////////////////////////
 ///////////////////////////////////////////////////
     ai_disabled "0"
     ai_force_serverside_ragdoll "1"
@@ -1321,7 +1349,6 @@ citadel_melee_shake_amplitude 0
     animgraph_parallel_postdataupdate "1"
     animgraph_record_all "0"
     audio_relevance_debug_enabled "0"
-    bullet_tracer_path_debug "0"
     citadel_ag2_controller_parallel_update_enabled "1"
     citadel_arrow_brightness "1"
     citadel_bot_brain_disable_attacks "0"
@@ -1329,8 +1356,6 @@ citadel_melee_shake_amplitude 0
     citadel_breakable_prop_breakable_enabled "1"
     citadel_bullet_log_entities_hit "0"
     citadel_bullet_time_warp_decay_percent "1"
-    citadel_bullet_tracer_recycling_enabled "1"
-    citadel_damage_text_batching_window_individual "2"
     citadel_death_replay_enabled "0"
     citadel_fibonnaci_sphere_trace_los_max "80"
     citadel_minimap_draw_fow "0"
@@ -1345,12 +1370,6 @@ citadel_melee_shake_amplitude 0
     citadel_reduce_camera_shake "true"
     citadel_shoot_forward_offset "0"
     citadel_show_chat_wheel_angle_threshold "0"
-    citadel_unit_status_allies_see_thru_walls_max_distance "40"
-    citadel_unit_status_dpi "10"
-    citadel_unit_status_max_distance_scale "0.6"
-    citadel_unit_status_min_distance_scale "0.4"
-    citadel_unit_status_use_v2 "0"
-    citadel_unit_status_use_v2_for_nonplayers "0"
     citadel_use_vertical_healthbars "0"
     citadel_zipline_render_mode "0"
     cl_cmdrate "128"
@@ -1363,9 +1382,6 @@ citadel_melee_shake_amplitude 0
     cl_particle_newinit "true"
     cl_pred_optimize "true"
     cl_pred_parallel_postnetwork "true"
-    cl_predict "1"
-    cl_predictioncopy_runs "0"
-    cl_predictweapons "1"
     cl_resendinterval "2"
     cl_resendtimeout "2"
     cl_skel_constraints_enable "0"
@@ -1558,7 +1574,7 @@ citadel_melee_shake_amplitude 0
     vprof_on "0"
  
 ///////////////////////////////////////////////////
-////////from bigego////////////////////////////////
+///<<///from bigego////////////////////////////////
 ///////////////////////////////////////////////////
 
 ///////////////////////////////////////////////////
@@ -1575,8 +1591,6 @@ citadel_melee_shake_amplitude 0
     cl_phys_props_enable "0"
     cl_phys_props_max "0"
     cl_playerspraydisable "1"
-    // cl_predict_after_every_createmove "0"
-    cl_predictphysics "1"
     cl_ragdoll_collide "0"
     cl_SetupAllBones "0"
     cl_show_bloodspray "0"
@@ -1610,7 +1624,6 @@ citadel_melee_shake_amplitude 0
 
     shaderquality "0"
 
-    tracer_extra "0"
 
     sys_minidumpspewlines "0"
 
