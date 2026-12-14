@@ -494,6 +494,15 @@
 
 	ConVars
 	{
+
+
+    // ---- Entity updates ----------------------------------------------------------------------------------
+    // Update handlers for nearby entities that didn't change are skipped.
+    cl_batch_entity_list_ops_during_latch 1 // Batch entity list adds/removes to avoid mutex contention (default false)
+
+    cl_generate_postdataupdatepreserved "false"
+    // cl_modifier_parallel_gather_status_effect_updates "true"
+    // cl_modifier_value_cache_enabled 1 //experimental
 ////////////////////////////////////////////////////////////////////////////////////////////////
 // Added from sqooky max fps
 ////////////////////////////////////////////////////////////////////////////////////////////////
@@ -508,14 +517,11 @@
 	ai_think_interval_lod_med "0.4"
 	ai_think_interval_lod_very_low "2"
 	ai_use_async_ragdoll_fixup "true"
-	animgraph_enable_dirty_netvar_optimization "true"
 	audio_enable_spawn_mask_mix_layer "false"
 	audio_enable_vmix_mastering "false"
 	cam_idealdelta "0"
 	cam_ideallag "0"
 	citadel_ai_path_pathing_time_ms_per_tick "20"
-	citadel_camera_height_ceiling_distance "0"
-	citadel_camera_soft_collision_angle "75"
 	citadel_damage_report_enable "1"
 	citadel_damage_text_batching_window_ability "1000"
 	citadel_distance_mouse_move_for_minimap_drawing "1"
@@ -534,9 +540,6 @@
 	citadel_show_minimap_reveal_indicators "true"
 	citadel_show_old_neutral_camp_icons "false"
 	citadel_show_survey "true"
-	citadel_stuck_camera_trace_extra_length "0"
-	citadel_test_ranked_summary "true"
-	citadel_tightcamera_alternative "1"
 	citadel_unit_status_allies_see_thru_walls "true"
 	citadel_unit_status_hide_names "true"
 	citadel_unit_status_old_update_rate "15"
@@ -564,8 +567,6 @@
 	debug_draw_enable "true"
 	// dsd_slow_cpu "1"
 	dsp_volume "0"
-	engine_accurate_input_processing_delta_time "true"
-	ik_fabrik_align_chain "1"
 	lb_allow_time_sliced_shadow_map_rendering "false"
 	lb_bin_slices "0"
 	lb_csm_override_staticgeo_cascades "true"
@@ -574,7 +575,6 @@
 	lb_csm_receiver_plane_depth_bias_transmissive_backface "0"
 	mat_colorcorrection "1"
 	minimap_update_rate_hz "10"
-	nav_edit_use_camera "0"
 	nav_obstruction_async_update "true"
 	panorama_transition_time_factor "2"
 	r_async_compute_fog "true"
@@ -621,16 +621,6 @@
 	sc_instanced_mesh_enable "false"
 	sc_instanced_mesh_gpu_density_culling "false"
 	sc_layer_batch_threshold "256"
-	snd_boxverb_simd "true"
-	snd_diffusor_simd "true"
-	snd_enable_subgraph_corenull_passthrough "false"
-	snd_soundmixer_version "2"
-	snd_steamaudio_ir_duration "1.0"
-	snd_steamaudio_max_occlusion_samples "32"
-	snd_steamaudio_num_diffuse_samples "512"
-	snd_steamaudio_num_threads "4"
-	snd_steamaudio_reverb_order_rendering "0"
-	snd_steamaudio_reverb_update_rate "10"
 	steam_inputhandler_enabled "true"
 	// sv_hide_ent_in_pvs "1"
 	// sv_remove_ent_from_pvs "1"
@@ -653,27 +643,37 @@
 		// Inverse kinematics makes feet and hands adapt to slopes, steps and targets; foot locking keeps planted feet
 		// from sliding. Both are skipped, along with the slow-down on slopes, facial morphs and morph normal
 		// smoothing. Bones are computed for a model's current level of detail only.
-        "ik_enable" "true"
-		"ik_final_fixup_enable" 1
-		"ik_constraints_enabled" "true"
-        "ik_planetilt_enable" "true"
+        ik_enable "true"
+		ik_final_fixup_enable 0
+	    ik_fabrik_align_chain "0"
+		ik_constraints_enabled "false"
+        ik_planetilt_enable "false"
 
-        "ik_fabrik_backwards_enabled" "false"
-        "ik_fabrik_forwards_enabled" "false"
+        ik_fabrik_backwards_enabled "false"
+        ik_fabrik_forwards_enabled "false"
 
 		"ik_debug_dogleg3bone_enabled" "false"
 		"ik_debug_fabrik_backwards_enabled" "false"
 		"ik_debug_fabrik_forwards_enabled" "false"
 
-		"animgraph_footlock_calculate_tilt" "true"
-		"animgraph_footlock_enabled" "true"
-		"animgraph_footlock_ground_roll" "true"
-		"animgraph_footlock_hip_offset_enable" "true"
-		"animgraph_footlock_ik_enable" "true"
-		"animgraph_footlock_trace_ground_enabled" "true"
-		"animgraph_footlock_use_hip_shift" "true"
+        anim_disable "false"
 
-		"animgraph_slowdownonslopes_enabled" "true"
+		animgraph_footlock_calculate_tilt "true"
+		animgraph_footlock_enabled "true"
+		animgraph_footlock_ground_roll "true"
+		animgraph_footlock_hip_offset_enable "true"
+		animgraph_footlock_ik_enable "false"
+		animgraph_footlock_trace_ground_enabled "true"
+		animgraph_footlock_use_hip_shift "true"
+
+        animgraph_enable_parallel_update "1"
+		animgraph_slowdownonslopes_enabled "true"
+        animgraph_footlock_auto_ledge_detection "1"
+        animgraph_footlock_auto_stair_detection "1"
+        citadel_player_anim_debug "0"
+        citadel_player_debug_animgraph_movement "0"
+        animgraph_enable_dirty_netvar_optimization "true"
+        anim_decode_forcewritealltransforms "false"
 
 		"r_morphing_enabled" "false"
 		"r_smooth_morph_normals" "0"
@@ -685,8 +685,15 @@
 		// how far overhead health bars show, and models in front of the camera fading out fully. The view model
 		// lines are for a first-person model Deadlock doesn't draw.
 		citadel_camera_wobble_disable true // disable camera wobble
-		citadel_camera_use_vmdl_flatten_horizontal false
-		citadel_camera_use_vmdl_flatten_vertical false
+		citadel_camera_use_vmdl_flatten_horizontal true
+		citadel_camera_use_vmdl_flatten_vertical true
+
+        nav_edit_use_camera "0"
+        citadel_stuck_camera_trace_extra_length "0"
+        citadel_camera_height_ceiling_distance "0"
+        citadel_test_ranked_summary "true"
+        citadel_tightcamera_alternative "1"
+
 		"r_citadel_clip_sphere_min_opacity" "0"
 		"citadel_camera_height" "0"
 		"citadel_camera_listening_offset" "-1"
@@ -696,6 +703,7 @@
 		// NOTE: These line make it zoomed in
 		// "citadel_camera_soft_collision" "1"
 		// "citadel_camera_soft_collision_multi_thread" "0"
+        // citadel_camera_soft_collision_angle "75"
 
 		"rpg_camera_yaw" "0"
 		"default_fov" "0"
@@ -748,10 +756,6 @@
 		"citadel_damage_indicator_width" "10"
 		"citadel_action_refresh_interval" "0.11"
 		"cc_captiontrace" "0"
-
-		// ---- Entity updates ----------------------------------------------------------------------------------
-		// Update handlers for nearby entities that didn't change are skipped.
-		"cl_generate_postdataupdatepreserved" "false"
 
 		// ---- Audio -------------------------------------------------------------------------------------------
 		// The dynamic mix's "damage you are looking at" value has no hold and no fade.
@@ -983,7 +987,6 @@ cl_ragdoll_limit 0 // No client ragdolls (default 20). Dead units vanish instant
 g_ragdoll_important_maxcount 2 // No important ragdolls (default 2, devonly sv/cl/rep)
 
 cl_retire_low_priority_lights 1 // Replace low-priority dlights with high-priority ones (default false)
-cl_batch_entity_list_ops_during_latch 1 // Batch entity list adds/removes to avoid mutex contention (default false)
 rope_collide 0 // Disable rope world collision (devonly cl, default 1). CPU saver; ropes not rendered anyway
 //phys_threaded_cloth_bone_update 1 // zThreaded cloth-bone update (devonly sv/cl/rep, default false). [SV] may override iak
 //phys_threaded_kinematic_bone_update 1 // Threaded kinematic bone update (devonly sv/cl/rep, default false). [SV] may override
@@ -1021,6 +1024,7 @@ r_citadel_clip_sphere_min_opacity 0 // Zero clip-sphere opacity (cheat, default 
 // FRAME RATE LIMITS & ENGINE SLEEP
 engine_no_focus_sleep 0 // Don't sleep when window loses focus (default 20). Mines CPU alt-tabbed; set 10 if you prefer
 engine_low_latency_sleep_after_client_tick 1 // Move low-latency sleep after client tick (release, default false). Better latency alignment
+engine_accurate_input_processing_delta_time "true"
 
 
 // AUDIO (reduce audio CPU) K
@@ -1028,22 +1032,45 @@ snd_ziak_occlusion_bounces 0 // Disable sound occlusion ray bounces (cheat)
 //snd_occlusion_rays 0 // Zero sound occlusion rays (cheat)
 //snd_steamaudio_load_occlusion_data 0 // Skip loading baked occlusion data we disabled (devonly, default true). Saves load time/memory
 snd_diffusor_simd 1 // Enable SIMD for diffusor audio processor (devonly, default false). Minor audio CPU saver
-snd_mixahead 0.025 // x-ms audio mix buffer (default 0.001). 0.001 = lowest latency but more CPU; 0.05 adds 50ms latency, saves CPU. Use 0.001 if you have a good CPU
+snd_mixahead 0.015 // x-ms audio mix buffer (default 0.001). 0.001 = lowest latency but more CPU; 0.05 adds 50ms latency, saves CPU. Use 0.001 if you have a good CPU
 //audio_enable_vmix_mastering 0 // Disable mastering DSP (cheat, default true). ⚠ May cause audio glitches — test before keeping
+// dsp_slow_cpu "1"
+// snd_mix_async "1"
+snd_occlusion_bounces "0"
+snd_spatialize_lerp "0"
+snd_steamaudio_enable_perspective_correction "0"
+snd_use_baked_occlusion "1"
+snd_disable_mixer_duck "1"
+snd_event_cone_debug "0"
+snd_occlusion_debug "0"
+snd_occlusion_rays "0"
+snd_sound_areas_debug "0"
+snd_steamaudio_enable_editor_profiling "0"
+snd_steamaudio_enable_occlusion_caching "1"
+snd_steamaudio_enable_ordertruncated_ambisonics_hrtf "0"
+snd_boxverb_simd "true"
+snd_diffusor_simd "true"
+snd_enable_subgraph_corenull_passthrough "false"
+snd_soundmixer_version "2"
+snd_steamaudio_ir_duration "1.0"
+snd_steamaudio_max_occlusion_samples "32"
+snd_steamaudio_num_diffuse_samples "512"
+snd_steamaudio_num_threads "4"
+snd_steamaudio_reverb_order_rendering "0"
+snd_steamaudio_reverb_update_rate "10"
 
 
 // NETWORKING (reduce prediction CPU) A
 // cl_interp_hermite 0 // Disable hermite interpolation (cheaper, slightly jerkier). ⚠ User notes: test before changing
-// net_skip_redundant_change_callbacks 1 // Skip redundant netvar change callbacks (devonly cl, default false). ⚠ User notes: test before changing
 citadel_use_pvs_for_players 1 // Use PVS for players (devonly sv, default false). Less entity visibility work. [SV]
 
 
 // PANO WORLD / UI  (menu/overlay render cost) I
 panorama_disable_blur 1 // Disable UI blur (devonly, default false). Removes blur GPU passes in menus
 panorama_disable_box_shadow 1 // Disable UI box shadows (devonly, default false)
-panorama_max_fps 30 // Cap Panorama menu FPS at 30 (devonly, default 120). CPU save in menus
-panorama_max_overlay_fps 30 // Cap overlay UI FPS at 30 (devonly, default 60)
-//panorama_worldpanel_update_culling 1 // Cull updates for off-screen in-world UI panels (devonly cl, default false) could help with perf, need test
+////// panorama_max_fps 30 // Cap Panorama menu FPS at 30 (devonly, default 120). CPU save in menus
+// panorama_max_overlay_fps 30 // Cap overlay UI FPS at 30 (devonly, default 60)
+// panorama_worldpanel_update_culling 1 // Cull updates for off-screen in-world UI panels (devonly cl, default false) could help with perf, need test
 
 
 // MISC QUALITY KNOBS  (glow, HUD, damage numbers) Z
@@ -1103,7 +1130,6 @@ panorama_render_target_cache_max_size 134217728 // was 67108864  // 64 MB vs def
 r_nearz      "12"
 r_particle_max_texture_layers 4
 r_skip_precache_validation_check 1
-engine_max_ticks_to_simulate 2
 r_renderdoc_auto_shader_pdbs 0
 citadel_bullet_shot_offset_fade_time 0
 csm_viewmodel_farz 1
@@ -1155,7 +1181,6 @@ citadel_melee_shake_duration 0
 
 citadel_melee_shake_amplitude 0
 
-cl_modifier_value_cache_enabled 1 //experimental
 
 
         ///////////////
@@ -1174,13 +1199,10 @@ cl_modifier_value_cache_enabled 1 //experimental
 ///////////////////////////////////////////////////
 
 	ai_expression_optimization "1"
-	anim_decode_forcewritealltransforms "true"
-	anim_disable "true"
 	animgraph_enable_parallel_op_evaluation "1"
 	animgraph_enable_parallel_preupdate "1"
 	battery_saver "0"
 	citadel_camera_hero_fov "90"
-	citadel_camera_soft_collision "0"
 	citadel_cinematic_intro_duration_npc "0.01"
 	citadel_cinematic_intro_duration_player "0.01"
 	citadel_cinematic_intro_enabled "-1"
@@ -1200,25 +1222,21 @@ cl_modifier_value_cache_enabled 1 //experimental
 	citadel_unit_status_delta_decay_delay "0"
 	citadel_unit_status_delta_decay_rate "10"
 	citadel_unit_status_use_new "0"
-	cl_eye_yaw_multiplier "0"
-	cl_input_enable_raw_keyboard "1"
 	cl_parallel_readpacketentities "1"
 	cl_parallel_readpacketentities_threshold "2"
 	cl_particle_max_count "0"
 	cl_phys_timescale "1"
 	cl_physics_highlight_active "0"
-	cl_prediction_savedata_postentitypacketreceived "1"
+	// cl_prediction_savedata_postentitypacketreceived "1"
 	cl_resend "15"
 	cl_smooth "true"
 	cl_smooth_draw_debug "0"
 	cpu_level "1"
-	dsp_slow_cpu "1"
 	enable_priority_boost "1"
 	gpu_level "1"
 	gpu_mem_level "1"
 	hud_free_cursor "0"
 	lb_barnlight_shadow_use_precomputed_vis "0"
-	m_rawinput "1"
 	mat_colcorrection_disableentities "0"
 	mat_viewportscale "1"
 	mesh_calculate_curvature_smooth_pass_count "0"
@@ -1271,7 +1289,6 @@ cl_modifier_value_cache_enabled 1 //experimental
 	r_muzzleflashbrightness "0.01"
 	r_particle_cables_render_meshlets "0"
 	r_pipeline_stats_use_flush_api "false"
-	r_postprocess_enable "true"
 	r_render_portals "true"
 	r_translucent "true"
 	ragdoll_parallel_pose_control "1"
@@ -1280,11 +1297,6 @@ cl_modifier_value_cache_enabled 1 //experimental
 	sc_enable_discard "true"
 	sc_instanced_mesh_lod_bias_shadow "10"
 	sc_instanced_mesh_mesh_shader "false"
-	snd_mix_async "1"
-	snd_occlusion_bounces "0"
-	snd_spatialize_lerp "0"
-	snd_steamaudio_enable_perspective_correction "0"
-	snd_use_baked_occlusion "1"
 	soundsystem_update_async "1"
 	sparseshadowtree_parallel_generation "2"
 	sv_parallel_sendsnapshot "2"
@@ -1328,8 +1340,6 @@ cl_modifier_value_cache_enabled 1 //experimental
     citadel_orb_debug_draw_state "0"
     citadel_outer_radius_scaler "0.25"
     citadel_perf_interval_report_s "100000"
-    citadel_player_anim_debug "0"
-    citadel_player_debug_animgraph_movement "0"
     citadel_player_outline_fade_range_max "inf"
     citadel_player_outline_fade_range_min "inf"
     citadel_reduce_camera_shake "true"
@@ -1350,7 +1360,6 @@ cl_modifier_value_cache_enabled 1 //experimental
     cl_interp "0"
     cl_lagcompensation "1"
     cl_maxpackets "128"
-    cl_modifier_parallel_gather_status_effect_updates "true"
     cl_particle_newinit "true"
     cl_pred_optimize "true"
     cl_pred_parallel_postnetwork "true"
@@ -1372,7 +1381,8 @@ cl_modifier_value_cache_enabled 1 //experimental
     csm_sst_shadow_focus_region_maxz "-1000"
     csm_sst_shadow_focus_region_minz "-2000"
     csm_sst_vertical_depth_shear_enable "false"
-    engine_allow_multiple_simulates_per_frame "true"
+    // engine_allow_multiple_simulates_per_frame "false"
+    engine_max_ticks_to_simulate -1
     frame_sync_enabled "0"
     fs_async_threads "-1"
     g_debug_ragdoll_visualize "0"
@@ -1382,7 +1392,6 @@ cl_modifier_value_cache_enabled 1 //experimental
     imgui_enable "0"
     imgui_enable_input "0"
     imgui_temp_enable "0"
-    input_virtualization_block_mouse "1"
     iv_parallel_latch "1"
     iv_wrapped_parallel_latch "1"
     lb_csm_override_bulb_radius "0"
@@ -1477,7 +1486,6 @@ cl_modifier_value_cache_enabled 1 //experimental
     r_impacts_decal_grazing_incidence_variance "0.0001"
     r_indirectlighting "1"
     r_lighting_only "0"
-    r_lod "-5"
     r_mipgen_compute_shader "1"
     r_mixed_shadows_fade_out_time "0.0001"
     r_opaque "1"
@@ -1532,14 +1540,6 @@ cl_modifier_value_cache_enabled 1 //experimental
     sc_shadow_slopescale_depth_bias "0"
     shake_show "false"
     show_visibility_boxes "0"
-    snd_disable_mixer_duck "1"
-    snd_event_cone_debug "0"
-    snd_occlusion_debug "0"
-    snd_occlusion_rays "0"
-    snd_sound_areas_debug "0"
-    snd_steamaudio_enable_editor_profiling "0"
-    snd_steamaudio_enable_occlusion_caching "1"
-    snd_steamaudio_enable_ordertruncated_ambisonics_hrtf "0"
     soundscape_radius_debug "0"
     soundscape_update_include_bots "0"
     sparseshadowtree_cs_exclude_next_cascade_region "1"
@@ -1575,30 +1575,26 @@ cl_modifier_value_cache_enabled 1 //experimental
     cl_phys_props_enable "0"
     cl_phys_props_max "0"
     cl_playerspraydisable "1"
-    cl_predict_after_every_createmove "0"
-    cl_predictphysics "0"
+    // cl_predict_after_every_createmove "0"
+    cl_predictphysics "1"
     cl_ragdoll_collide "0"
     cl_SetupAllBones "0"
     cl_show_bloodspray "0"
     cl_showhelp "0"
-    cl_threaded_bone_setup "0"
-    cl_threaded_bvs "0"
+    cl_threaded_bone_setup "1"
+    cl_threaded_bvs "1"
     cl_threaded_client_leaf_system "1"
 
 
-    cl_async_usercmd_send_async "1"
+    cl_async_usercmd_send_async "0"
 
     ai_frametime_limit "0.0052"
-
-    animgraph_enable_parallel_update "1"
-    animgraph_footlock_auto_ledge_detection "0"
-    animgraph_footlock_auto_stair_detection "0"
 
     r_gpu_cull "1"
     r_gpu_cull_models "1"
     r_gpu_cull_models_range "4600"
 
-    r_occlusion "0"
+    r_occlusion "1"
     r_occlusion_culling "1"
     r_occlusionspew "0"
     r_particle_debug_filter "0"
