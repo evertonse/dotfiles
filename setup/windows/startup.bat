@@ -4,15 +4,13 @@ setlocal
 REM ============================================================
 REM  startup.bat - Deadlock / low-latency tuning
 REM  PC: Ryzen 5 4600G, GTX 1660, 8GB + 32GB RAM
-REM  Relaunches itself as admin and registers a logon task for
-REM  itself (highest privileges, no UAC prompt at login).
-REM  Delete any other startup entry or task for this file.
+REM  Relaunches itself as admin if needed. Does NOT register any
+REM  startup task: run it from your own startup script.
 REM  A reboot is needed for: bcdedit, memory compression,
 REM  network adapter properties.
 REM ============================================================
 
 REM ---------------- USER SETTINGS ----------------
-REM Folder of the game (used for the Defender exclusion)
 set "GAME_DIR=C:\Program Files (x86)\Steam\steamapps\common\Deadlock"
 
 REM 0 = keep Defender on and only exclude the game folder (recommended)
@@ -29,6 +27,16 @@ set "DISABLE_MEMCOMPRESSION=0"
 REM Auto = hypervisor on (needed for WSL2/Hyper-V/VBS, costs a few percent CPU)
 REM Off  = hypervisor off (slightly faster games, WSL2 will not start)
 set "HYPERVISOR=Auto"
+
+REM Virtualization-based security / Memory Integrity (needs a reboot)
+REM 0 = leave Windows as it is (default)
+REM 1 = turn VBS + Memory Integrity off and the hypervisor off (fastest, less protection, breaks WSL2/Hyper-V)
+REM 2 = force VBS + Memory Integrity on (use this to switch back after testing)
+set "DISABLE_VBS=0"
+
+REM Folder and exe of the key remapper
+set "REMAPS_DIR=C:\ahk"
+set "REMAPS_EXE=remaps.exe"
 REM -----------------------------------------------
 
 REM ============================================================
@@ -41,9 +49,20 @@ if errorlevel 1 (
 )
 
 REM ============================================================
-REM  Run this script at every logon as admin (no UAC prompt)
+REM  Remapper first, so a later failure can't stop it.
+REM  Set the working directory (/d): when a script is started at
+REM  logon or elevated, the current folder is System32, and
+REM  compiled AHK scripts fail if they use relative paths.
 REM ============================================================
-schtasks /create /tn "GameTune" /tr "\"%~f0\" silent" /sc onlogon /rl highest /f >nul
+taskkill /f /im %REMAPS_EXE% >nul 2>&1
+ping -n 2 127.0.0.1 >nul
+if exist "%REMAPS_DIR%\%REMAPS_EXE%" (
+    start "" /min /d "%REMAPS_DIR%" "%REMAPS_DIR%\%REMAPS_EXE%"
+    ping -n 3 127.0.0.1 >nul
+    tasklist /fi "imagename eq %REMAPS_EXE%" | find /i "%REMAPS_EXE%" >nul && (echo %REMAPS_EXE% started.) || (echo WARNING: %REMAPS_EXE% did not stay running.)
+) else (
+    echo WARNING: %REMAPS_DIR%\%REMAPS_EXE% not found.
+)
 
 REM ============================================================
 REM  QoS (DSCP 46). Only helps if your router honors DSCP tags.
@@ -62,17 +81,23 @@ reg add "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution 
 reg add "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\League of Legends.exe\PerfOptions" /v CpuPriorityClass /t REG_DWORD /d 6 /f >nul
 
 REM ============================================================
-REM  Helper programs
+REM  VBS / Memory Integrity (applies after reboot)
+REM  Runs before the boot configuration because it can change HYPERVISOR
 REM ============================================================
-REM start "" "C:\ahk\mouse.ahk"
-
-taskkill /f /im remaps.exe >nul 2>&1
-start "" /min "C:\ahk\remaps.exe"
+if "%DISABLE_VBS%"=="1" (
+    reg add "HKLM\SYSTEM\CurrentControlSet\Control\DeviceGuard" /v EnableVirtualizationBasedSecurity /t REG_DWORD /d 0 /f >nul
+    reg add "HKLM\SYSTEM\CurrentControlSet\Control\DeviceGuard\Scenarios\HypervisorEnforcedCodeIntegrity" /v Enabled /t REG_DWORD /d 0 /f >nul
+    set "HYPERVISOR=Off"
+)
+if "%DISABLE_VBS%"=="2" (
+    reg add "HKLM\SYSTEM\CurrentControlSet\Control\DeviceGuard" /v EnableVirtualizationBasedSecurity /t REG_DWORD /d 1 /f >nul
+    reg add "HKLM\SYSTEM\CurrentControlSet\Control\DeviceGuard\Scenarios\HypervisorEnforcedCodeIntegrity" /v Enabled /t REG_DWORD /d 1 /f >nul
+    set "HYPERVISOR=Auto"
+)
 
 REM ============================================================
 REM  Boot configuration (applies after reboot)
 REM ============================================================
-REM HPET: make sure the platform clock is not forced
 bcdedit /deletevalue useplatformclock >nul 2>&1
 bcdedit /set disabledynamictick yes >nul 2>&1
 bcdedit /set hypervisorlaunchtype %HYPERVISOR% >nul 2>&1
@@ -97,7 +122,6 @@ REM  Windows Defender
 REM ============================================================
 if "%DISABLE_DEFENDER%"=="1" goto defender_off
 
-REM Defender stays on: remove any "off" policy from earlier runs
 reg delete "HKLM\SOFTWARE\Policies\Microsoft\Windows Defender" /v DisableAntiSpyware /f >nul 2>&1
 reg delete "HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Real-Time Protection" /v DisableRealtimeMonitoring /f >nul 2>&1
 reg delete "HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Real-Time Protection" /v DisableBehaviorMonitoring /f >nul 2>&1
@@ -161,16 +185,11 @@ netsh int tcp set global timestamps=disabled >nul 2>&1
 netsh int tcp set global rss=enabled >nul 2>&1
 netsh int tcp set global rsc=disabled >nul 2>&1
 
-REM UDP offloads (need a recent Windows build, errors are harmless)
 netsh int udp set global uro=enabled >nul 2>&1
 netsh int udp set global uso=enabled >nul 2>&1
 
-REM Per-adapter: RSC off, power-saving features off.
-REM Every cmdlet is silenced because names depend on the driver.
-REM -NoRestart avoids a connection drop; changes apply after reboot.
 powershell -NoProfile -Command "Get-NetAdapter -Physical | Where-Object Status -eq 'Up' | ForEach-Object { $n = $_.Name; Disable-NetAdapterRsc -Name $n -ErrorAction SilentlyContinue; foreach ($p in 'Energy-Efficient Ethernet','Green Ethernet','Power Saving Mode','Ultra Low Power Mode','Advanced EEE','Gigabit Lite') { Set-NetAdapterAdvancedProperty -Name $n -DisplayName $p -DisplayValue 'Disabled' -NoRestart -ErrorAction SilentlyContinue }; Set-NetAdapterPowerManagement -Name $n -SelectiveSuspend Disabled -NoRestart -ErrorAction SilentlyContinue }" >nul 2>&1
 
-REM Stop Windows throttling network packets while multimedia apps run
 reg add "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile" /v NetworkThrottlingIndex /t REG_DWORD /d 4294967295 /f >nul
 
 REM ============================================================
@@ -199,36 +218,53 @@ reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\DataCollection" /v AllowTeleme
 reg add "HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager" /v SilentInstalledAppsEnabled /t REG_DWORD /d 0 /f >nul
 
 REM ============================================================
-REM  CPU scheduling and power
+REM  CPU scheduling
 REM ============================================================
-REM Foreground game gets bigger CPU slices
 reg add "HKLM\SYSTEM\CurrentControlSet\Control\PriorityControl" /v Win32PrioritySeparation /t REG_DWORD /d 38 /f >nul
 reg delete "HKLM\SYSTEM\CurrentControlSet\Control\PriorityControl" /v DisableBoost /f >nul 2>&1
 
 REM Unhide the core parking setting in Power Options
 reg add "HKLM\SYSTEM\CurrentControlSet\Control\Power\PowerSettings\54533252-82be-4824-96c1-47b60b740d00\0cc5b647-c1df-4637-891a-dec35c318583" /v Attribute /t REG_DWORD /d 0 /f >nul
 
-REM Optional: Ultimate Performance plan (create it once, then activate)
-REM powercfg -duplicatescheme e9a42b02-d5df-448d-aa00-03f14749eb61
-REM powercfg -setactive e9a42b02-d5df-448d-aa00-03f14749eb61
+REM ============================================================
+REM  Power plan
+REM  The old version ran "duplicatescheme" every time. That makes a
+REM  NEW plan with a random GUID, so "setactive e9a42b02..." pointed
+REM  at a plan that may not exist, and copies piled up each boot.
+REM  Fix: duplicate Ultimate Performance once into a FIXED GUID
+REM  (works on any Windows language), then use that GUID everywhere.
+REM ============================================================
+set "PLAN=99999999-8888-7777-6666-555555555555"
 
-REM Full CPU clocks, no core parking
-powercfg /setacvalueindex SCHEME_CURRENT SUB_PROCESSOR PROCTHROTTLEMIN 100 >nul
-powercfg /setacvalueindex SCHEME_CURRENT SUB_PROCESSOR CPMINCORES 100 >nul
-powercfg /setacvalueindex SCHEME_CURRENT SUB_PROCESSOR CPMAXCORES 100 >nul
+REM Creates the plan only if it doesn't exist yet (error is harmless otherwise)
+powercfg /list | find /i "%PLAN%" >nul 2>&1
+if errorlevel 1 powercfg /duplicatescheme e9a42b02-d5df-448d-aa00-03f14749eb61 %PLAN% >nul 2>&1
+
+REM Fallback: if Ultimate Performance can't be created, use High Performance
+powercfg /list | find /i "%PLAN%" >nul 2>&1
+if errorlevel 1 set "PLAN=8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c"
+
+powercfg /setactive %PLAN%
+if errorlevel 1 echo WARNING: could not activate power plan %PLAN%
+
+REM Full CPU clocks, no core parking (explicit plan GUID, not SCHEME_CURRENT)
+powercfg /setacvalueindex %PLAN% SUB_PROCESSOR PROCTHROTTLEMIN 100
+powercfg /setacvalueindex %PLAN% SUB_PROCESSOR CPMINCORES 100
+powercfg /setacvalueindex %PLAN% SUB_PROCESSOR CPMAXCORES 100
 
 REM USB selective suspend off (USB mouse never sleeps)
-powercfg /setacvalueindex SCHEME_CURRENT 2a737441-1930-4402-8d77-b2bebba308a3 48e6b7a6-50f5-4782-a5d4-53bb8f07e226 0 >nul
+powercfg /setacvalueindex %PLAN% 2a737441-1930-4402-8d77-b2bebba308a3 48e6b7a6-50f5-4782-a5d4-53bb8f07e226 0
 
 REM PCIe link power saving off
-powercfg /setacvalueindex SCHEME_CURRENT SUB_PCIEXPRESS ASPM 0 >nul
+powercfg /setacvalueindex %PLAN% SUB_PCIEXPRESS ASPM 0
 
-REM Apply the power settings
-powercfg /setactive SCHEME_CURRENT >nul
+REM Re-apply the plan so the new values take effect
+powercfg /setactive %PLAN%
 
 echo.
+echo Active power plan:
+powercfg /getactivescheme
+echo.
 echo Finished. Reboot once so bcdedit, memory compression and adapter settings apply.
-
-REM Don't wait for a keypress when started by the logon task
-if /i not "%~1"=="silent" pause
+timeout /t 5 >nul
 endlocal

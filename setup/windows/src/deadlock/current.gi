@@ -26,7 +26,6 @@
 	SupportedLanguages
 	{
 		"brazilian" "3"
-		"czech" "3"
 		"english" "3"
 		"french" "3"
 		"german" "3"
@@ -495,6 +494,7 @@
 	ConVars
 	{
 
+    lod -5
 	citadel_video_preset 0 // Lowest video preset (default 3)
 
 	//>>
@@ -508,7 +508,7 @@
 	citadel_crosshair_hit_marker_duration 1.25
 	citadel_damage_text_lifetime 1.25 // damage numbers vanish instantly (default 1.5)
 	citadel_damage_text_lifetime_new 1.25 // Accumulated damage numbers 0.1s (default 1.5)
-	// citadel_action_refresh_interval 0.25
+	citadel_action_refresh_interval 0.11
 	// citadel_damage_text_batching_window_individual 2
 	// citadel_show_new_damage_feedback_numbers 1
 	citadel_damage_offscreen_indicator_disabled 1 // (default true) disable to see minion hp thru wall
@@ -519,7 +519,7 @@
 	citadel_damage_indicator_height "10"
 	citadel_damage_indicator_radius "1"
 	citadel_damage_indicator_width "10"
-	citadel_damage_text_cumulative_mode 2 // 2 is continuous damaged part of the healthbar, 1 is flashing the damaged part at each tick of damage
+	citadel_damage_text_cumulative_mode 1 // 2 is continuous damaged part of the healthbar, 1 is flashing the damaged part at each tick of damage
 	// citadel_unit_status_delta_decay_delay 2
 	// citadel_unit_status_delta_decay_rate 2
 	// citadel_unit_status_use_new 0
@@ -527,7 +527,7 @@
 	// "citadel_unit_status_breakpoint_line_small_amt" "1000000"
 	citadel_unit_status_allies_see_thru_walls "true"
 	citadel_unit_status_hide_names "true"
-	citadel_unit_status_old_update_rate "15"
+	// citadel_unit_status_old_update_rate "15"
 	citadel_unit_status_single_bar_mode "false"
 	citadel_unit_status_stamina_low_pips "7"
     // citadel_unit_status_allies_see_thru_walls_max_distance "40"
@@ -547,9 +547,9 @@
     citadel_use_pvs_for_players 1 // Use PVS for players (devonly sv, default false). Less entity visibility work. [SV]
     // cl_prediction_savedata_postentitypacketreceived "1"
     cl_predict "1"
-    cl_predictioncopy_runs "0"
+    // cl_predictioncopy_runs "0"
     cl_predictweapons "1"
-    cl_predict_after_every_createmove "0"
+    // cl_predict_after_every_createmove "0"
     cl_predictphysics "1"
 
     //  TRACERS
@@ -561,7 +561,7 @@
 
     // ---- Entity updates ----------------------------------------------------------------------------------
     // Update handlers for nearby entities that didn't change are skipped.
-    cl_batch_entity_list_ops_during_latch 1 // Batch entity list adds/removes to avoid mutex contention (default false)
+    // cl_batch_entity_list_ops_during_latch 1 // Batch entity list adds/removes to avoid mutex contention (default false)
 
     cl_generate_postdataupdatepreserved "false"
     // cl_modifier_parallel_gather_status_effect_updates "true"
@@ -585,22 +585,23 @@
 
     anim_disable "false"
 
-    animgraph_footlock_calculate_tilt "true"
-    animgraph_footlock_enabled "true"
-    animgraph_footlock_ground_roll "true"
-    animgraph_footlock_hip_offset_enable "true"
+    animgraph_footlock_calculate_tilt "false"
+    animgraph_footlock_enabled "false"
+    animgraph_footlock_ground_roll "false"
+    animgraph_footlock_hip_offset_enable "false"
     animgraph_footlock_ik_enable "false"
-    animgraph_footlock_trace_ground_enabled "true"
-    animgraph_footlock_use_hip_shift "true"
+    animgraph_footlock_trace_ground_enabled "false"
+    animgraph_footlock_use_hip_shift "false"
 
     animgraph_enable_parallel_update "1"
-    animgraph_slowdownonslopes_enabled "true"
-    animgraph_footlock_auto_ledge_detection "1"
-    animgraph_footlock_auto_stair_detection "1"
+    animgraph_slowdownonslopes_enabled "false"
+    animgraph_footlock_auto_ledge_detection 0
+    animgraph_footlock_auto_stair_detection 0
+
     citadel_player_anim_debug "0"
     citadel_player_debug_animgraph_movement "0"
     animgraph_enable_dirty_netvar_optimization "true"
-    anim_decode_forcewritealltransforms "false"
+    // anim_decode_forcewritealltransforms "false"
 ////////////////////////////////////////////////////////////////////////////////////////////////
 // Added from sqooky max fps
 ////////////////////////////////////////////////////////////////////////////////////////////////
@@ -619,7 +620,6 @@
 	audio_enable_vmix_mastering "false"
 	citadel_ai_path_pathing_time_ms_per_tick "20"
 	citadel_distance_mouse_move_for_minimap_drawing "1"
-	citadel_enable_new_ping_particle "true"
 	citadel_hideout_ball_show_juggle_count "1"
 	citadel_hideout_ball_show_juggle_fx "1"
 	citadel_hud_objective_health_debug_show_midboss "false"
@@ -636,8 +636,8 @@
 	citadel_show_survey "true"
 	cl_bone_cache_optimization "1"
 	cl_fasttempentcollision "1000"
-	cl_phys_animated_hierarchy "false"
-	cl_phys_assume_fixed_tick_interval "true"
+	cl_phys_animated_hierarchy "true"
+	// cl_phys_assume_fixed_tick_interval "true"
 	cl_phys_enabled "true"
 	cl_phys_networked_start_sleep "true"
 	cl_phys_sleep_enable "true"
@@ -672,17 +672,7 @@
 	r_citadel_shadowdb "8"
 	r_citadel_ssao_denoise_passes "0"
 	r_citadel_ssao_radius "0"
-	r_draw_particle_children_with_parents "1"
 	r_enable_rigid_animation "false"
-	r_late_particle_job_sync "1"
-	r_lightmap_bicubic_filtering "1"
-	r_limit_particle_job_duration "true"
-	r_max_portal_render_targets "2"
-	r_particle_allowprerender "true"
-	r_particle_explicit_fetch "false"
-	r_particle_model_new "false"
-	r_particle_model_new8 "false"
-	r_particle_model_per_thread_count "64"
 	r_pixelvisibility_partial "false"
 	r_ssao_strength "0"
 	r_texture_budget_dynamic "1"
@@ -715,10 +705,10 @@
 	sc_instanced_mesh_enable "false"
 	sc_instanced_mesh_gpu_density_culling "false"
 	sc_layer_batch_threshold "256"
-	steam_inputhandler_enabled "true"
+	// steam_inputhandler_enabled "true"
 	// sv_hide_ent_in_pvs "1"
 	// sv_remove_ent_from_pvs "1"
-	tv_enable_delta_frames "false"
+	// tv_enable_delta_frames "false"
 	update_voices_low_priority "true"
 	violence_ablood "0"
 ////////////////////////////////////////////////////////////////////////////////////////////////
@@ -758,8 +748,8 @@
 		"citadel_camera_see_distance_max" "7000"
 
 		// NOTE: These line make it zoomed in
-		// "citadel_camera_soft_collision" "1"
-		// "citadel_camera_soft_collision_multi_thread" "0"
+		"citadel_camera_soft_collision" 0
+		"citadel_camera_soft_collision_multi_thread" 0
         // citadel_camera_soft_collision_angle "75"
 
 		"rpg_camera_yaw" "0"
@@ -817,8 +807,8 @@ r_aspectratio 2.5 // FOV: 1.33=70fov | 1.56=75fov | 1.75=80fov | 2.0=85fov | 2.1
 r_propsmaxdist 600 // Max prop draw distance (default 1200). Controls how far you see props
 r_size_cull_threshold 1.75 // remove obj/boxes/candles on the ground/trooper hp/etc far away (default 0.8), I play just fine on 1.75 so don't exceed 1.75, if you have problem with soul orb not showing at your prefered distance, lower the number.
 r_size_cull_threshold_shadow 1.0 // More aggressive shadow cull (default 0.2)
-r_farz 4900 // Far clipping plane override (default -1 = map-controlled, then this). Lower = more FPS + more popping. Vindicta players: try 5000-7000
-r_mapextents 4900 // Max map dimension for far clip (default 16384). Lower = sooner far-clip + popping. Raise if buildings pop
+r_farz 5000 // Far clipping plane override (default -1 = map-controlled, then this). Lower = more FPS + more popping. Vindicta players: try 5000-7000
+r_mapextents 5000 // Max map dimension for far clip (default 16384). Lower = sooner far-clip + popping. Raise if buildings pop
 sc_screen_size_lod_scale_override 0.000001 // triangle sinner Force lowest LOD on everything (default -1). Biggest LOD FPS gain
 
 //comment these outs if you want the shop portrait/ hero select/ dialogue player/ will lose FPS if you decide to do this
@@ -932,14 +922,49 @@ r_citadel_distancefield_down_sample 0 // DF downsample 0 (default 1). Reinforces
 
 
 // PARTICLES & EFFECTS (big CPU saver)
+r_late_particle_job_sync "1"
+citadel_enable_new_ping_particle "true"
+cl_particle_newinit "true"
+r_drawparticles "true"
+r_particle_cables_render_meshlets "0"
+r_particle_max_texture_layers 4
+r_particle_cables_culling "1"
+r_particle_enable_fastpath "1"
+r_particle_gpu_implicit "1"
+r_particle_timescale "1.1"
+// r_threaded_particle_creation "1"
+// r_threaded_particles "1"
+
+cl_particle_budget "0"
+// cl_particle_retire_cost "0.225"
+// cl_particle_simulate_parallel "1"
+r_particle_debug_filter "0"
+r_particle_depth_feathering "0"
+r_particle_lighting_enable "0"
+r_particle_low_res_render "1"
+r_particle_radius_cull "1"
+r_particle_shadows "0"
+r_particle_shadows_compute "0"
+r_particle_sim_spike_threshold_ms "10"
+r_particle_skip_update "1"
+r_particle_update_rate "2"
+r_draw_particle_children_with_parents "1"
+r_lightmap_bicubic_filtering "1"
+r_limit_particle_job_duration "true"
+r_max_portal_render_targets "2"
+r_particle_allowprerender "true"
+r_particle_explicit_fetch "false"
+r_particle_model_new "false"
+r_particle_model_new8 "false"
+// r_particle_model_per_thread_count "64"
 // Particles
 cl_aggregate_particles 1
 r_update_particles_on_render_only_frames 1
 "cl_aggregate_particles" "true"
 "r_particle_batch_collections" "1"
-r_particle_max_detail_level 0 // Only spawn lowest-detail particle systems (default -1)
+r_particle_max_detail_level 1 // Only spawn lowest-detail particle systems (default -1)
 r_particle_max_draw_distance 300000 // Reduce particle draw distance (default 1e6) oh yeah this one also cull the trooper hp bar for some reason
-r_particle_max_size_cull 256 // Lower threshold before particles skip culling (default 0 = no cull)
+// r_particle_max_size_cull 256 // Lower threshold before particles skip culling (default 0 = no cull)
 // ---- Effects and particles ---------------------------------------------------------------------------
 // Water splashes and metal sparks off, standard impact decal orientation.
 "cl_show_splashes" "0"
@@ -950,7 +975,7 @@ r_particle_cables_render 1 // Skip rendering cable/rope particle geometry (defau
 r_particle_cables_cast_shadows 0 // Cable particles don't cast shadows (default 1)
 r_particle_batch_collections 1 // Batch particle collections (devonly, default false). Fewer draw calls
 
-r_particle_min_timestep 0.00241 // Min particle sim timestep (default 0). Throttle particle sim frequency slightly (thanks sqooky)
+// r_particle_min_timestep 0.00241 // Min particle sim timestep (default 0). Throttle particle sim frequency slightly (thanks sqooky)
 r_particle_skip_postsim 1 // Skip particle post-sim step (devonly, default false). CPU saver
 r_physics_particle_op_spawn_scale 0 // Zero physics particle op spawn scale (devonly, default 1). Fewer physics-particle interactions
 r_particle_fixedrandomseeds 1 // Use fixed random seeds for particles (devonly, default false). Deterministic = cacheable, minor CPU saver
@@ -999,7 +1024,6 @@ r_force_thick_hair 0 // Don't force thick hair (cheaper)
 // MODEL LOD, GEOMETRY & CULLING
 citadel_player_model_force_highest_lod false
 
-skeleton_instance_lod_optimization 1 // Compute LOD mask internally (cheaper bone LOD, default false)
 r_morphing_enabled 0 // Disable vertex morph targets / facial expressions (cheat)
 r_smooth_morph_normals 0 // Disable smooth morph normals (cheaper)
 scene_clientflex 0 // Disable client-side flex (facial) animation (default true)
@@ -1023,7 +1047,7 @@ sc_force_materials_batchable 1 // Force materials to be batchable (cheat, defaul
 r_citadel_disable_particle_lights 1
 cl_disable_ragdolls 1 // Completely disable ragdolls (cheat, default false)
 cl_ragdoll_default_scale 0 // Scale ragdoll to 0 (devonly, default 1)
-cl_ragdoll_limit 0 // No client ragdolls (default 20). Dead units vanish instantly
+cl_ragdoll_limit -1 // No client ragdolls (default 20). Dead units vanish instantly
 //g_ragdoll_maxcount 0 // Max ragdoll count 0 (default 5, devonly sv/cl/rep)
 g_ragdoll_important_maxcount 2 // No important ragdolls (default 2, devonly sv/cl/rep)
 
@@ -1061,7 +1085,7 @@ r_citadel_clip_sphere_min_opacity 0 // Zero clip-sphere opacity (cheat, default 
 // FRAME RATE LIMITS & ENGINE SLEEP
 engine_no_focus_sleep 0 // Don't sleep when window loses focus (default 20). Mines CPU alt-tabbed; set 10 if you prefer
 engine_low_latency_sleep_after_client_tick 1 // Move low-latency sleep after client tick (release, default false). Better latency alignment
-engine_accurate_input_processing_delta_time "true"
+// engine_accurate_input_processing_delta_time "true"
 
 
 // AUDIO (reduce audio CPU) K
@@ -1073,37 +1097,37 @@ snd_mixahead 0.015 // x-ms audio mix buffer (default 0.001). 0.001 = lowest late
 //audio_enable_vmix_mastering 0 // Disable mastering DSP (cheat, default true). ⚠ May cause audio glitches — test before keeping
 // dsp_slow_cpu "1"
 // snd_mix_async "1"
-snd_occlusion_bounces "0"
-snd_spatialize_lerp "0"
-snd_steamaudio_enable_perspective_correction "0"
-snd_use_baked_occlusion "1"
-snd_disable_mixer_duck "1"
-snd_event_cone_debug "0"
-snd_occlusion_debug "0"
-snd_occlusion_rays "0"
-snd_sound_areas_debug "0"
-snd_steamaudio_enable_editor_profiling "0"
-snd_steamaudio_enable_occlusion_caching "1"
-snd_steamaudio_enable_ordertruncated_ambisonics_hrtf "0"
-snd_boxverb_simd "true"
-snd_diffusor_simd "true"
-snd_enable_subgraph_corenull_passthrough "false"
-snd_soundmixer_version "2"
-snd_steamaudio_ir_duration "1.0"
-snd_steamaudio_max_occlusion_samples "32"
-snd_steamaudio_num_diffuse_samples "512"
-snd_steamaudio_num_threads "4"
-snd_steamaudio_reverb_order_rendering "0"
-snd_steamaudio_reverb_update_rate "10"
+// snd_occlusion_bounces "0"
+// snd_occlusion_debug "0"
+// snd_occlusion_rays "0"
+// snd_spatialize_lerp "0"
+// snd_steamaudio_enable_perspective_correction "0"
+// snd_use_baked_occlusion "1"
+// snd_disable_mixer_duck "1"
+// snd_event_cone_debug "0"
+// snd_sound_areas_debug "0"
+// snd_steamaudio_enable_editor_profiling "0"
+// snd_steamaudio_enable_occlusion_caching "1"
+// snd_steamaudio_enable_ordertruncated_ambisonics_hrtf "0"
+// snd_boxverb_simd "true"
+// snd_diffusor_simd "true"
+// snd_enable_subgraph_corenull_passthrough "false"
+// snd_soundmixer_version "2"
+// snd_steamaudio_ir_duration "1.0"
+// snd_steamaudio_max_occlusion_samples "32"
+// snd_steamaudio_num_diffuse_samples "512"
+// snd_steamaudio_num_threads "4"
+// snd_steamaudio_reverb_order_rendering "0"
+// snd_steamaudio_reverb_update_rate "10"
 
 
 
 // PANO WORLD / UI  (menu/overlay render cost) I
 panorama_disable_blur 1 // Disable UI blur (devonly, default false). Removes blur GPU passes in menus
 panorama_disable_box_shadow 1 // Disable UI box shadows (devonly, default false)
-////// panorama_max_fps 30 // Cap Panorama menu FPS at 30 (devonly, default 120). CPU save in menus
-// panorama_max_overlay_fps 30 // Cap overlay UI FPS at 30 (devonly, default 60)
-// panorama_worldpanel_update_culling 1 // Cull updates for off-screen in-world UI panels (devonly cl, default false) could help with perf, need test
+panorama_max_fps 30 // Cap Panorama menu FPS at 30 (devonly, default 120). CPU save in menus
+panorama_max_overlay_fps 30 // Cap overlay UI FPS at 30 (devonly, default 60)
+panorama_worldpanel_update_culling 1 // Cull updates for off-screen in-world UI panels (devonly cl, default false) could help with perf, need test
 
 
 // MISC QUALITY KNOBS  (glow, HUD, damage numbers) Z
@@ -1159,15 +1183,14 @@ panorama_comp_layer_lru_lifetime 4       // default 1 — keeps cached compositi
 panorama_render_target_cache_max_size 134217728 // was 67108864  // 64 MB vs default 30 MB — cached UI layers survive between toggles
 //citadel_distance_mouse_move_for_minimap_drawing "1"
 r_nearz      "12"
-r_particle_max_texture_layers 4
-r_skip_precache_validation_check 1
+// r_skip_precache_validation_check 1
 r_renderdoc_auto_shader_pdbs 0
 citadel_bullet_shot_offset_fade_time 0
 csm_viewmodel_farz 1
 sparseshadowtree_leaf_precision_viewmodel 0
 csm_viewmodel_max_shadow_dist 1
 csm_viewmodel_max_visible_dist 1
-r_particle_newinput 1
+// r_particle_newinput 1
 cl_globallight_freeze 1
 
 //snd_disable_mixer_duck 1
@@ -1178,12 +1201,12 @@ csm_max_shadow_dist_override 1000
 //snd_steamaudio_load_materials_data 0
 anim_resource_validate_on_load 0 
 
-//r_dopixelvisibility 0 //will cause console spam
-//r_pixelvisibility_partial 0 //will cause console spam
+r_dopixelvisibility 1 //will cause console spam
+r_pixelvisibility_partial 1 //will cause console spam
 
 //CNS cvars
 
-minimap_trooper_update_rate_hz 2 //(default 5) — fewer minimap updates, server-side. 
+minimap_trooper_update_rate_hz 2 //(default 5) fewer minimap updates, server-side.
 
 
 citadel_death_ragdoll_duration 0
@@ -1202,11 +1225,11 @@ r_particle_mixed_resolution_viewstart 100
 r_texture_stream_throttle_count 1 //(default 3)
 r_texture_stream_throttle_amount 4 //(default 10) fewer streaming ops per frame, smaller individual hitches, slightly slower texture pop-in
 
-r_particle_gpu_implicit_lds_cache 1 //(default false) — caches implicit particle data in GPU LDS (on-chip), fewer VRAM round-trips per particle. Try it.
+// r_particle_gpu_implicit_lds_cache 1 //(default false) — caches implicit particle data in GPU LDS (on-chip), fewer VRAM round-trips per particle. Try it.
 
 r_animatable_mesh_shaders 1 //(default false, cheat) — animatable meshes via GPU shader path instead of CPU skinning. Experimental-sounding name, test in bot match, watch for deformed models.
 
-thread_pool_option 4 
+//thread_pool_option 4 
 
 citadel_melee_shake_duration 0
 
@@ -1230,8 +1253,8 @@ citadel_melee_shake_amplitude 0
 ///////////////////////////////////////////////////
 
 	ai_expression_optimization "1"
-	animgraph_enable_parallel_op_evaluation "1"
-	animgraph_enable_parallel_preupdate "1"
+	// animgraph_enable_parallel_op_evaluation "1"
+	//animgraph_enable_parallel_preupdate "1"
 	battery_saver "0"
 	citadel_camera_hero_fov "90"
 	citadel_cinematic_intro_duration_npc "0.01"
@@ -1253,8 +1276,8 @@ citadel_melee_shake_amplitude 0
 	citadel_minimap_use_canvas_for_shop "0"
 
 
-	cl_parallel_readpacketentities "1"
-	cl_parallel_readpacketentities_threshold "2"
+	// cl_parallel_readpacketentities "1"
+	// cl_parallel_readpacketentities_threshold "2"
 	cl_particle_max_count "0"
 	cl_phys_timescale "1"
 	cl_physics_highlight_active "0"
@@ -1272,7 +1295,7 @@ citadel_melee_shake_amplitude 0
 	mesh_calculate_curvature_smooth_pass_count "0"
 	mm_idle_enabled "false"
 	mm_idle_show_warning_at_s "999"
-	nav_pathfind_multithread "1"
+	// nav_pathfind_multithread "1"
 	net_async_clientconnect "1"
 
 	panorama_async_compute_mipgen "1"
@@ -1282,9 +1305,9 @@ citadel_melee_shake_amplitude 0
 	phys_expensive_shape_threshold "100"
 	phys_highlight_expensive_objects_strength "0"
 	phys_multithreading_enabled "1"
-	phys_threaded_cloth_bone_update "1"
-	phys_threaded_kinematic_bone_update "1"
-	phys_threaded_transform_update "1"
+	// phys_threaded_cloth_bone_update "1"
+	// phys_threaded_kinematic_bone_update "1"
+	// phys_threaded_transform_update "1"
 	pred_cloth_pos_max "0"
 	pred_cloth_pos_multiplier "0"
 	pred_cloth_pos_strength "0"
@@ -1306,7 +1329,6 @@ citadel_melee_shake_amplitude 0
 	r_decals_default_start_fade "0.001"
 	r_decals_max_on_deformables "0"
 	r_decals_overlap_threshold "5"
-	r_drawparticles "true"
 	r_flashlightbrightness "0"
 	r_flashlightfar "0"
 	r_flashlightshadowatten "0"
@@ -1315,19 +1337,18 @@ citadel_melee_shake_amplitude 0
 	r_light_sensitivity_mode "true"
 	r_low_latency "1"
 	r_muzzleflashbrightness "0.01"
-	r_particle_cables_render_meshlets "0"
 	r_pipeline_stats_use_flush_api "false"
 	r_render_portals "true"
 	r_translucent "true"
-	ragdoll_parallel_pose_control "1"
+	// ragdoll_parallel_pose_control "1"
 	sc_disable_baked_lighting "true"
 	sc_disable_shadow_materials "1"
 	sc_enable_discard "true"
 	sc_instanced_mesh_lod_bias_shadow "10"
 	sc_instanced_mesh_mesh_shader "false"
 	soundsystem_update_async "1"
-	sparseshadowtree_parallel_generation "2"
-	sv_parallel_sendsnapshot "2"
+	// sparseshadowtree_parallel_generation "2"
+	// sv_parallel_sendsnapshot "2"
 	sv_pvs_max_distance "8500"
 	sv_waterdist "0"
 	think_limit "10"
@@ -1342,14 +1363,14 @@ citadel_melee_shake_amplitude 0
 ///////////////////////////////////////////////////
     ai_disabled "0"
     ai_force_serverside_ragdoll "1"
-    ai_use_visibility_cache "1"
-    animgraph2_enable_parallel_update "1"
+    // ai_use_visibility_cache "1"
+    // animgraph2_enable_parallel_update "1"
     animgraph_draw_traces "0"
     animgraph_enable "1"
-    animgraph_parallel_postdataupdate "1"
+    // animgraph_parallel_postdataupdate "1"
     animgraph_record_all "0"
     audio_relevance_debug_enabled "0"
-    citadel_ag2_controller_parallel_update_enabled "1"
+    // citadel_ag2_controller_parallel_update_enabled "1"
     citadel_arrow_brightness "1"
     citadel_bot_brain_disable_attacks "0"
     citadel_bot_brain_disable_movement "0"
@@ -1379,9 +1400,8 @@ citadel_melee_shake_amplitude 0
     cl_interp "0"
     cl_lagcompensation "1"
     cl_maxpackets "128"
-    cl_particle_newinit "true"
     cl_pred_optimize "true"
-    cl_pred_parallel_postnetwork "true"
+    // cl_pred_parallel_postnetwork "true"
     cl_resendinterval "2"
     cl_resendtimeout "2"
     cl_skel_constraints_enable "0"
@@ -1397,10 +1417,10 @@ citadel_melee_shake_amplitude 0
     csm_sst_shadow_focus_region_maxz "-1000"
     csm_sst_shadow_focus_region_minz "-2000"
     csm_sst_vertical_depth_shear_enable "false"
-    // engine_allow_multiple_simulates_per_frame "false"
+    engine_allow_multiple_simulates_per_frame "false"
     engine_max_ticks_to_simulate -1
     frame_sync_enabled "0"
-    fs_async_threads "-1"
+    // fs_async_threads "-1"
     g_debug_ragdoll_visualize "0"
     g_ragdoll_fadespeed "999"
     g_ragdoll_maxcount "1"
@@ -1438,7 +1458,7 @@ citadel_melee_shake_amplitude 0
     panorama_draw_text_fast_path "1"
     panorama_draw_text_fast_path_text_shadow "1"
     panorama_hsbc_through_fast_path "1"
-    panorama_script_cache_enabled "1"
+    // panorama_script_cache_enabled "1"
     panorama_use_backbuffer_directly "1"
     phys_continuous_kinematic_update "0"
     phys_log_updaters "0"
@@ -1477,7 +1497,6 @@ citadel_melee_shake_amplitude 0
     r_debug_draw_safe_area_insets "0"
     r_debug_precipitation "0"
     r_dof_override "0"
-    r_dopixelvisibility "true"
     r_draw_instances "1"
     r_drawblankworld "0"
     r_drawdevvisualizers "0"
@@ -1505,10 +1524,6 @@ citadel_melee_shake_amplitude 0
     r_mipgen_compute_shader "1"
     r_mixed_shadows_fade_out_time "0.0001"
     r_opaque "1"
-    r_particle_cables_culling "1"
-    r_particle_enable_fastpath "1"
-    r_particle_gpu_implicit "1"
-    r_particle_timescale "1.1"
     r_pipeline_stats_command_flush "0"
     r_pipeline_stats_present_flush "0"
     r_pixelvisibility_spew "0"
@@ -1523,12 +1538,10 @@ citadel_melee_shake_amplitude 0
     r_size_cull_threshold_fade "0"
     r_skinning_enabled "1"
     r_suppress_redundant_state_changes "1"
-    r_texture_hookup_uses_threadpool "1"
+    // r_texture_hookup_uses_threadpool "1"
     r_texture_load_async "1"
     r_texture_stream_throttle_count_over_budget "0"
-    r_threaded_particle_creation "1"
-    r_threaded_particles "1"
-    r_threaded_scene_object_update "1"
+    // r_threaded_scene_object_update "1"
     r_use_memory_budget_model "true"
     r_vma_defrag_enabled "1"
     r_vulkan_sw_cmd_lists "1"
@@ -1583,10 +1596,6 @@ citadel_melee_shake_amplitude 0
 
     net_culloptimization "1"
     net_skip_redundant_change_callbacks "1"
-
-    cl_particle_budget "0"
-    cl_particle_retire_cost "0.225"
-    cl_particle_simulate_parallel "1"
     cl_phys_maxticks "3"
     cl_phys_props_enable "0"
     cl_phys_props_max "0"
@@ -1595,9 +1604,9 @@ citadel_melee_shake_amplitude 0
     cl_SetupAllBones "0"
     cl_show_bloodspray "0"
     cl_showhelp "0"
-    cl_threaded_bone_setup "1"
-    cl_threaded_bvs "1"
-    cl_threaded_client_leaf_system "1"
+    // cl_threaded_bone_setup "1"
+    // cl_threaded_bvs "1"
+    // cl_threaded_client_leaf_system "1"
 
 
     cl_async_usercmd_send_async "0"
@@ -1611,16 +1620,6 @@ citadel_melee_shake_amplitude 0
     r_occlusion "1"
     r_occlusion_culling "1"
     r_occlusionspew "0"
-    r_particle_debug_filter "0"
-    r_particle_depth_feathering "0"
-    r_particle_lighting_enable "0"
-    r_particle_low_res_render "1"
-    r_particle_radius_cull "1"
-    r_particle_shadows "0"
-    r_particle_shadows_compute "0"
-    r_particle_sim_spike_threshold_ms "10"
-    r_particle_skip_update "1"
-    r_particle_update_rate "2"
 
     shaderquality "0"
 
@@ -1719,7 +1718,7 @@ citadel_melee_shake_amplitude 0
         
         "audio_enclosure_calc_enabled"      "0"
 
-        "sc_layer_batch_threshold_fullsort" "20"
+        "sc_layer_batch_threshold_fullsort" "80"
 
         // Perf/Parallelism
         "iv_parallel_restore" "1"
