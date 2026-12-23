@@ -4,44 +4,28 @@ setlocal
 REM ============================================================
 REM  startup.bat - Deadlock / low-latency tuning
 REM  PC: Ryzen 5 4600G, GTX 1660, 8GB + 32GB RAM
-REM  Relaunches itself as admin if needed. Does NOT register any
-REM  startup task: run it from your own startup script.
+REM  Relaunches itself as admin if needed.
 REM  A reboot is needed for: bcdedit, memory compression,
-REM  network adapter properties.
+REM  network adapter properties, key remap, Raw Accel install.
 REM ============================================================
 
 REM ---------------- USER SETTINGS ----------------
 set "GAME_DIR=C:\Program Files (x86)\Steam\steamapps\common\Deadlock"
 
 REM 0 = keep Defender on and only exclude the game folder (recommended)
-REM 1 = turn Defender off via policy (turn Tamper Protection off first)
 set "DISABLE_DEFENDER=1"
-
-REM 0 = Windows Update stays available (recommended)
-REM 1 = disable the Windows Update service permanently (no security patches)
 set "DISABLE_WUPDATE_PERMANENT=1"
-
-REM 1 = turn off RAM compression (saves CPU, uses more RAM)
 set "DISABLE_MEMCOMPRESSION=0"
-
-REM Auto = hypervisor on (needed for WSL2/Hyper-V/VBS, costs a few percent CPU)
-REM Off  = hypervisor off (slightly faster games, WSL2 will not start)
 set "HYPERVISOR=Auto"
-
-REM Virtualization-based security / Memory Integrity (needs a reboot)
-REM 0 = leave Windows as it is (default)
-REM 1 = turn VBS + Memory Integrity off and the hypervisor off (fastest, less protection, breaks WSL2/Hyper-V)
-REM 2 = force VBS + Memory Integrity on (use this to switch back after testing)
+REM 0 = leave as is, 1 = VBS off (breaks WSL2), 2 = VBS on
 set "DISABLE_VBS=0"
 
-REM Folder and exe of the key remapper
-set "REMAPS_DIR=C:\ahk"
+set "STARTUP_DIR=C:\Startup"
+set "REMAPS_DIR=%STARTUP_DIR%"
 set "REMAPS_EXE=remaps.exe"
+set "ACCEL_DIR=%STARTUP_DIR%\accel"
 REM -----------------------------------------------
 
-REM ============================================================
-REM  Admin check (relaunches itself as admin if needed)
-REM ============================================================
 fltmc >nul 2>&1
 if errorlevel 1 (
     powershell -NoProfile -Command "Start-Process -FilePath '%~f0' -Verb RunAs"
@@ -49,10 +33,7 @@ if errorlevel 1 (
 )
 
 REM ============================================================
-REM  Remapper first, so a later failure can't stop it.
-REM  Set the working directory (/d): when a script is started at
-REM  logon or elevated, the current folder is System32, and
-REM  compiled AHK scripts fail if they use relative paths.
+REM  Remapper
 REM ============================================================
 taskkill /f /im %REMAPS_EXE% >nul 2>&1
 ping -n 2 127.0.0.1 >nul
@@ -65,24 +46,71 @@ if exist "%REMAPS_DIR%\%REMAPS_EXE%" (
 )
 
 REM ============================================================
-REM  QoS (DSCP 46). Only helps if your router honors DSCP tags.
-REM  Verify the real exe name in Task Manager > Details
+REM  Key remaps (apply after reboot)
+REM  Add one line per key:  call :map PHYSICAL_KEY SENDS_THIS
+REM  Use the 4-digit codes SharpKeys shows: 00_3A is 003A
+REM ============================================================
+set "MAP="
+set "COUNT=1"
+
+call :map 0028 0029 & REM  ' to `
+call :map 0035 0027 & REM  / to ;
+call :map 0027 0035 & REM  ; to /
+call :map 001A 000E & REM  [ to Backspace
+call :map 0029 0028 & REM  ` to '
+call :map E05D 0001 & REM  Application to Escape
+call :map 000E 001A & REM  Backspace to [
+call :map 003A 001D & REM  Caps Lock to Left Ctrl
+call :map 0056 E038 & REM  ISO extra to Right Alt
+call :map 001D 003A & REM  Left Ctrl to Caps Lock
+call :map E05B 000E & REM  Left Windows to Backspace
+call :map E01D E05B & REM  Right Ctrl to Left Windows
+
+REM Turn COUNT (entries + 1) into two hex digits
+set "HEX=0123456789ABCDEF"
+set /a HI=COUNT/16, LO=COUNT%%16
+call set "SIZE=%%HEX:~%HI%,1%%%%HEX:~%LO%,1%%"
+
+reg add "HKLM\SYSTEM\CurrentControlSet\Control\Keyboard Layout" /v "Scancode Map" /t REG_BINARY /d 0000000000000000%SIZE%000000%MAP%00000000 /f >nul
+
+REM ============================================================
+REM  Raw Accel: install if missing, otherwise apply settings
+REM ============================================================
+for %%F in (installer.exe writer.exe settings.json) do (
+    if not exist "%ACCEL_DIR%\%%F" (
+        echo ERROR: %ACCEL_DIR%\%%F not found.
+        timeout /t 3 >nul
+        goto accel_done
+    )
+)
+
+sc query rawaccel >nul 2>&1
+if errorlevel 1 (
+    pushd "%ACCEL_DIR%"
+    installer.exe
+    popd
+    echo Reboot to load the Raw Accel driver.
+) else (
+    "%ACCEL_DIR%\writer.exe" "%ACCEL_DIR%\settings.json" || (echo ERROR: writer.exe failed. & timeout /t 3 >nul)
+)
+:accel_done
+
+REM ============================================================
+REM  QoS (DSCP 46)
 REM ============================================================
 powershell -NoProfile -Command "Remove-NetQosPolicy -Name 'DeadlockQoS' -Confirm:$false -ErrorAction SilentlyContinue"
 powershell -NoProfile -Command "New-NetQosPolicy -Name 'DeadlockQoS' -AppPathNameMatchCondition 'deadlock.exe' -DSCPAction 46 | Out-Null"
-
 powershell -NoProfile -Command "Remove-NetQosPolicy -Name 'LeagueGameQoS' -Confirm:$false -ErrorAction SilentlyContinue"
 powershell -NoProfile -Command "New-NetQosPolicy -Name 'LeagueGameQoS' -AppPathNameMatchCondition 'League of Legends.exe' -DSCPAction 46 | Out-Null"
 
 REM ============================================================
-REM  Process priority through the registry (Above Normal = 6)
+REM  Process priority (Above Normal = 6)
 REM ============================================================
 reg add "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\deadlock.exe\PerfOptions" /v CpuPriorityClass /t REG_DWORD /d 6 /f >nul
 reg add "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\League of Legends.exe\PerfOptions" /v CpuPriorityClass /t REG_DWORD /d 6 /f >nul
 
 REM ============================================================
 REM  VBS / Memory Integrity (applies after reboot)
-REM  Runs before the boot configuration because it can change HYPERVISOR
 REM ============================================================
 if "%DISABLE_VBS%"=="1" (
     reg add "HKLM\SYSTEM\CurrentControlSet\Control\DeviceGuard" /v EnableVirtualizationBasedSecurity /t REG_DWORD /d 0 /f >nul
@@ -103,9 +131,7 @@ bcdedit /set disabledynamictick yes >nul 2>&1
 bcdedit /set hypervisorlaunchtype %HYPERVISOR% >nul 2>&1
 
 REM ============================================================
-REM  Keyboard (needs sign-out/sign-in to fully apply)
-REM  Flags 47 = Filter Keys ON (needed for the fast repeat values below)
-REM  Flags 122 = Filter Keys OFF
+REM  Keyboard (Flags 47 = Filter Keys ON, 122 = OFF)
 REM ============================================================
 reg add "HKCU\Control Panel\Accessibility\Keyboard Response" /v AutoRepeatDelay       /t REG_SZ /d 130 /f >nul
 reg add "HKCU\Control Panel\Accessibility\Keyboard Response" /v AutoRepeatRate        /t REG_SZ /d 45  /f >nul
@@ -113,8 +139,6 @@ reg add "HKCU\Control Panel\Accessibility\Keyboard Response" /v DelayBeforeAccep
 reg add "HKCU\Control Panel\Accessibility\Keyboard Response" /v BounceTime            /t REG_SZ /d 0   /f >nul
 reg add "HKCU\Control Panel\Accessibility\Keyboard Response" /v Flags                 /t REG_SZ /d 47  /f >nul
 reg add "HKCU\Control Panel\Accessibility\Keyboard Response" /v "On Off Feedback"     /t REG_SZ /d 0   /f >nul
-
-REM Disable Sticky Keys (Flags 0 also removes the 5x Shift hotkey)
 reg add "HKCU\Control Panel\Accessibility\StickyKeys" /v Flags /t REG_SZ /d 0 /f >nul
 
 REM ============================================================
@@ -140,20 +164,17 @@ reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Real-Time Protection"
 powershell -NoProfile -Command "Set-MpPreference -DisableRealtimeMonitoring $true" >nul 2>&1
 :defender_done
 
-REM Stop Defender scanning the game files
 if exist "%GAME_DIR%" powershell -NoProfile -Command "Add-MpPreference -ExclusionPath '%GAME_DIR%'" >nul 2>&1
 
 REM ============================================================
-REM  Services: stop for this session (not permanent)
+REM  Services
 REM ============================================================
 echo Stopping non-essential services...
-for %%S in (WSearch DoSvc CDPSvc RetailDemo Fax DiagTrack XblAuthManager XblGameSave XboxNetApiSvc) do sc stop %%S >nul 2>&1
+for %%S in (WSearch RetailDemo Fax DiagTrack XblAuthManager XblGameSave XboxNetApiSvc) do sc stop %%S >nul 2>&1
 
-REM Permanently disable indexing and telemetry service
 sc config WSearch start= disabled >nul 2>&1
 sc config DiagTrack start= disabled >nul 2>&1
 
-REM Windows Update service
 if "%DISABLE_WUPDATE_PERMANENT%"=="1" (
     sc config wuauserv start= disabled >nul 2>&1
 ) else (
@@ -161,22 +182,26 @@ if "%DISABLE_WUPDATE_PERMANENT%"=="1" (
 )
 
 REM ============================================================
-REM  Background apps and Game DVR
+REM  Notifications
 REM ============================================================
-reg add "HKCU\Software\Microsoft\Windows\CurrentVersion\BackgroundAccessApplications" /v GlobalUserDisabled /t REG_DWORD /d 1 /f >nul
-reg add "HKCU\Software\Microsoft\Windows\CurrentVersion\AppPrivacy" /v LetAppsRunInBackground /t REG_DWORD /d 2 /f >nul
+reg delete "HKCU\Software\Microsoft\Windows\CurrentVersion\BackgroundAccessApplications" /v GlobalUserDisabled /f >nul 2>&1
+reg delete "HKCU\Software\Microsoft\Windows\CurrentVersion\AppPrivacy" /v LetAppsRunInBackground /f >nul 2>&1
+reg add "HKCU\Software\Microsoft\Windows\CurrentVersion\PushNotifications" /v ToastEnabled /t REG_DWORD /d 1 /f >nul
+sc config WpnService start= auto >nul 2>&1
+sc start WpnService >nul 2>&1
+sc start CDPSvc >nul 2>&1
 
+REM ============================================================
+REM  Game DVR
+REM ============================================================
 reg add "HKCU\System\GameConfigStore" /v GameDVR_Enabled /t REG_DWORD /d 0 /f >nul
 reg add "HKCU\System\GameConfigStore" /v GameDVR_FSEBehaviorMode /t REG_DWORD /d 2 /f >nul
 reg add "HKCU\System\GameConfigStore" /v GameDVR_FSEBehavior /t REG_DWORD /d 2 /f >nul
 reg add "HKCU\Software\Microsoft\Windows\CurrentVersion\GameDVR" /v AppCaptureEnabled /t REG_DWORD /d 0 /f >nul
 reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\GameDVR" /v AllowGameDVR /t REG_DWORD /d 0 /f >nul
 
-REM HAGS (hardware GPU scheduling): results vary, test before enabling
-REM reg add "HKLM\SYSTEM\CurrentControlSet\Control\GraphicsDrivers" /v HwSchMode /t REG_DWORD /d 2 /f
-
 REM ============================================================
-REM  Network (gameplay traffic is UDP)
+REM  Network
 REM ============================================================
 netsh interface tcp set heuristics disabled >nul 2>&1
 netsh int tcp set global autotuninglevel=normal >nul 2>&1
@@ -184,7 +209,6 @@ netsh int tcp set global ecncapability=disabled >nul 2>&1
 netsh int tcp set global timestamps=disabled >nul 2>&1
 netsh int tcp set global rss=enabled >nul 2>&1
 netsh int tcp set global rsc=disabled >nul 2>&1
-
 netsh int udp set global uro=enabled >nul 2>&1
 netsh int udp set global uso=enabled >nul 2>&1
 
@@ -193,8 +217,7 @@ powershell -NoProfile -Command "Get-NetAdapter -Physical | Where-Object Status -
 reg add "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile" /v NetworkThrottlingIndex /t REG_DWORD /d 4294967295 /f >nul
 
 REM ============================================================
-REM  Memory compression off (SysMain must be startable for this,
-REM  that was the cause of error 1058). Takes effect after reboot.
+REM  Memory compression and SysMain
 REM ============================================================
 if not "%DISABLE_MEMCOMPRESSION%"=="1" goto skip_memcomp
 sc config SysMain start= demand >nul 2>&1
@@ -202,10 +225,6 @@ net start SysMain >nul 2>&1
 powershell -NoProfile -Command "Disable-MMAgent -MemoryCompression"
 :skip_memcomp
 
-REM ============================================================
-REM  SysMain (Superfetch) off: little benefit with 40GB RAM on an SSD.
-REM  If the game is installed on an HDD, remove these two lines.
-REM ============================================================
 net stop SysMain >nul 2>&1
 sc config SysMain start= disabled >nul 2>&1
 
@@ -222,49 +241,40 @@ REM  CPU scheduling
 REM ============================================================
 reg add "HKLM\SYSTEM\CurrentControlSet\Control\PriorityControl" /v Win32PrioritySeparation /t REG_DWORD /d 38 /f >nul
 reg delete "HKLM\SYSTEM\CurrentControlSet\Control\PriorityControl" /v DisableBoost /f >nul 2>&1
-
-REM Unhide the core parking setting in Power Options
 reg add "HKLM\SYSTEM\CurrentControlSet\Control\Power\PowerSettings\54533252-82be-4824-96c1-47b60b740d00\0cc5b647-c1df-4637-891a-dec35c318583" /v Attribute /t REG_DWORD /d 0 /f >nul
 
 REM ============================================================
-REM  Power plan
-REM  The old version ran "duplicatescheme" every time. That makes a
-REM  NEW plan with a random GUID, so "setactive e9a42b02..." pointed
-REM  at a plan that may not exist, and copies piled up each boot.
-REM  Fix: duplicate Ultimate Performance once into a FIXED GUID
-REM  (works on any Windows language), then use that GUID everywhere.
+REM  Power plan (fixed GUID so copies don't pile up)
 REM ============================================================
 set "PLAN=99999999-8888-7777-6666-555555555555"
-
-REM Creates the plan only if it doesn't exist yet (error is harmless otherwise)
 powercfg /list | find /i "%PLAN%" >nul 2>&1
 if errorlevel 1 powercfg /duplicatescheme e9a42b02-d5df-448d-aa00-03f14749eb61 %PLAN% >nul 2>&1
-
-REM Fallback: if Ultimate Performance can't be created, use High Performance
 powercfg /list | find /i "%PLAN%" >nul 2>&1
 if errorlevel 1 set "PLAN=8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c"
 
 powercfg /setactive %PLAN%
 if errorlevel 1 echo WARNING: could not activate power plan %PLAN%
 
-REM Full CPU clocks, no core parking (explicit plan GUID, not SCHEME_CURRENT)
 powercfg /setacvalueindex %PLAN% SUB_PROCESSOR PROCTHROTTLEMIN 100
 powercfg /setacvalueindex %PLAN% SUB_PROCESSOR CPMINCORES 100
 powercfg /setacvalueindex %PLAN% SUB_PROCESSOR CPMAXCORES 100
-
-REM USB selective suspend off (USB mouse never sleeps)
 powercfg /setacvalueindex %PLAN% 2a737441-1930-4402-8d77-b2bebba308a3 48e6b7a6-50f5-4782-a5d4-53bb8f07e226 0
-
-REM PCIe link power saving off
 powercfg /setacvalueindex %PLAN% SUB_PCIEXPRESS ASPM 0
-
-REM Re-apply the plan so the new values take effect
 powercfg /setactive %PLAN%
 
 echo.
 echo Active power plan:
 powercfg /getactivescheme
 echo.
-echo Finished. Reboot once so bcdedit, memory compression and adapter settings apply.
+echo Finished. Reboot once so boot, keyboard, driver and adapter settings apply.
 timeout /t 5 >nul
 endlocal
+exit /b
+
+REM Scancode entries are stored as: new key, physical key, low byte first
+:map
+set "FROM=%~1"
+set "TO=%~2"
+set "MAP=%MAP%%TO:~2,2%%TO:~0,2%%FROM:~2,2%%FROM:~0,2%"
+set /a COUNT+=1
+exit /b
